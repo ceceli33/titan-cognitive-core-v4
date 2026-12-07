@@ -1,0 +1,257 @@
+AKBASCORE TEST915_T4 short launcher
+[1/6] payload verified  raw sha256 a824f34694873809e4df29de51a98f32fdad0a3f675c852561eb8f714b3e02b0
+[2/6] code file /content/TEST915_T4_code/915_T4_8ac183aa5b6d.py  raw a824f34694873809e4df29de51a98f32fdad0a3f675c852561eb8f714b3e02b0  canonical 8ac183aa5b6dff519aca122a14b6f8245b5ecc0b6060c3ea3f9b0d826977c3ee (embedded == staged)
+[3/6] GPU ['Tesla T4, 7.5']
+[4/6] bitsandbytes missing -> pip install bitsandbytes>=0.43.0 (nothing else is installed or upgraded)
+Mounted at /content/drive
+[5/6] Google Drive mounted: results -> /content/drive/MyDrive/AKBASCORE_TEST915_T4/<run_id>/
+[6/6] running /content/TEST915_T4_code/915_T4_8ac183aa5b6d.py
+TEST915_T4 v1.0 mode=GPU run=20261207T113937Z_cc23ed executed_sha256=a824f34694873809e4df29de51a98f32fdad0a3f675c852561eb8f714b3e02b0 canonical=8ac183aa5b6dff519aca122a14b6f8245b5ecc0b6060c3ea3f9b0d826977c3ee (Qwen3-8B NF4, FP16, Tesla T4, CUT3)
+DRIVE ACTIVE: checkpoints and final results -> /content/drive/MyDrive/AKBASCORE_TEST915_T4/20261207T113937Z_cc23ed
+NOTE: this program was not GPU-executed by its author (GPU_NOT_RUN_BY_AUTHOR); every value below is measured by this run.
+GATE G0_SOURCE_INTEGRITY PASS {"canonical_sha256":"8ac183aa5b6dff519aca122a14b6f8245b5ecc0b6060c3ea3f9b0d826977c3ee","expected":"8ac183aa5b6dff519aca122a14b6f8245b5ecc0b6060c3ea3f9b0d826977c3ee","file_sha256":"a824f34694873809e4df29de51a98f32fdad0a3f675c852561eb8f714b3e02b0"}
+GATE G0_PREFLIGHT PASS {"bf16_reported_DIAGNOSTIC":true,"cuda":"13.0","cuda_available":true,"device_count":1,"fp16":true,"free_gib":14.46,"gpu":"Tesla T4","python":"3.13.16","torch":"2.14.1+cu130","total_gib":14.56}
+GATE G0_VERSIONS PASS {"note":"no package is upgraded by 914.py; the launcher installs bitsandbytes only if it is missing (logged)"}
+GATE G0_DRIVE PASS {"drive_dir":"/content/drive/MyDrive/AKBASCORE_TEST915_T4/20261207T113937Z_cc23ed","drive_status":"ACTIVE"}
+GATE G0_SELFTEST_914_REGRESSION PASS {"baseline_green":true,"killed":32,"seconds":21.2,"total":32}
+GATE G0_SELFTEST_915 PASS {"killed":15,"total":15}
+PROVENANCE PASS
+GATE G0_REVISION PASS {"main_differs":false,"main_sha":"b968826d9c46dd6066d109eabc6255188de91218","resolved":"b968826d9c46dd6066d109eabc6255188de91218","revision":"b968826d9c46dd6066d109eabc6255188de91218"}
+
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:00,  9.28it/s]
+Fetching 7 files:  71%|███████▏  | 5/7 [00:00<00:00, 26.54it/s]
+Fetching 7 files: 100%|██████████| 7/7 [00:01<00:00,  6.94it/s]
+GATE G0_CONFIG PASS 
+GATE G0_TOKENIZER_915 PASS 
+GATE G0_SHAM_FEASIBILITY PASS {"note":"an infeasible equal-length sham makes only that control UNTESTABLE (reported); it is never pad-filled","sham_obs":true}
+GATE G0_MANIFEST PASS {"manifest_sha256":"21311168ec5721cc44d3db21b91915a28d67c73b00d3be9e944008c92529061f"}
+DRIVE_CHECKPOINT 01_G0_MANIFEST OK files=4 sha256_verified=4 failed=0 1.1s
+
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]
+Fetching 12 files:  67%|██████▋   | 8/12 [01:43<00:51, 12.99s/it]
+Fetching 12 files:  75%|███████▌  | 9/12 [04:16<01:42, 34.20s/it]
+Fetching 12 files:  83%|████████▎ | 10/12 [04:33<01:02, 31.07s/it]
+Fetching 12 files:  92%|█████████▏| 11/12 [04:36<00:25, 25.46s/it]
+Fetching 12 files: 100%|██████████| 12/12 [04:36<00:00, 23.08s/it]
+
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/399 [00:05<37:26,  5.64s/it]
+Loading weights:   1%|          | 2/399 [00:11<37:56,  5.73s/it]
+Loading weights:   1%|          | 4/399 [00:11<14:58,  2.27s/it]
+Loading weights:   1%|▏         | 5/399 [00:12<11:07,  1.70s/it]
+Loading weights:   2%|▏         | 6/399 [00:12<08:28,  1.29s/it]
+Loading weights:   3%|▎         | 10/399 [00:12<03:12,  2.02it/s]
+Loading weights:   3%|▎         | 12/399 [00:12<02:19,  2.78it/s]
+Loading weights:   4%|▍         | 15/399 [00:13<01:46,  3.61it/s]
+Loading weights:   4%|▍         | 17/399 [00:14<01:58,  3.21it/s]
+Loading weights:   5%|▌         | 21/399 [00:14<01:12,  5.25it/s]
+Loading weights:   6%|▌         | 23/399 [00:14<01:00,  6.18it/s]
+Loading weights:   7%|▋         | 26/399 [00:14<00:59,  6.32it/s]
+Loading weights:   7%|▋         | 28/399 [00:15<01:21,  4.56it/s]
+Loading weights:   8%|▊         | 32/399 [00:15<00:53,  6.87it/s]
+Loading weights:   9%|▊         | 34/399 [00:16<00:46,  7.83it/s]
+Loading weights:   9%|▉         | 37/399 [00:16<00:49,  7.38it/s]
+Loading weights:  10%|▉         | 39/399 [00:17<01:12,  5.00it/s]
+Loading weights:  11%|█         | 43/399 [00:17<00:48,  7.28it/s]
+Loading weights:  11%|█▏        | 45/399 [00:17<00:43,  8.18it/s]
+Loading weights:  12%|█▏        | 48/399 [00:18<00:45,  7.75it/s]
+Loading weights:  13%|█▎        | 50/399 [00:18<01:08,  5.11it/s]
+Loading weights:  14%|█▎        | 54/399 [00:19<00:46,  7.45it/s]
+Loading weights:  14%|█▍        | 56/399 [00:19<00:41,  8.34it/s]
+Loading weights:  15%|█▍        | 59/399 [00:19<00:43,  7.80it/s]
+Loading weights:  15%|█▌        | 61/399 [00:20<01:05,  5.14it/s]
+Loading weights:  16%|█▋        | 65/399 [00:20<00:44,  7.52it/s]
+Loading weights:  17%|█▋        | 67/399 [00:20<00:39,  8.39it/s]
+Loading weights:  18%|█▊        | 70/399 [00:21<00:42,  7.78it/s]
+Loading weights:  18%|█▊        | 72/399 [00:22<01:10,  4.62it/s]
+Loading weights:  19%|█▉        | 76/399 [00:22<00:48,  6.64it/s]
+Loading weights:  20%|█▉        | 78/399 [00:22<00:43,  7.31it/s]
+Loading weights:  20%|██        | 81/399 [00:23<00:49,  6.47it/s]
+Loading weights:  21%|██        | 82/399 [00:23<01:04,  4.91it/s]
+Loading weights:  21%|██        | 83/399 [00:24<01:20,  3.93it/s]
+Loading weights:  22%|██▏       | 87/399 [00:24<00:49,  6.30it/s]
+Loading weights:  22%|██▏       | 89/399 [00:24<00:43,  7.16it/s]
+Loading weights:  23%|██▎       | 92/399 [00:25<00:48,  6.35it/s]
+Loading weights:  23%|██▎       | 93/399 [00:25<01:02,  4.91it/s]
+Loading weights:  24%|██▎       | 94/399 [00:26<01:10,  4.30it/s]
+Loading weights:  25%|██▍       | 98/399 [00:26<00:41,  7.29it/s]
+Loading weights:  25%|██▌       | 100/399 [00:26<00:35,  8.51it/s]
+Loading weights:  26%|██▌       | 103/399 [00:26<00:37,  7.83it/s]
+Loading weights:  26%|██▋       | 105/399 [00:27<00:57,  5.07it/s]
+Loading weights:  27%|██▋       | 109/399 [00:27<00:37,  7.73it/s]
+Loading weights:  28%|██▊       | 111/399 [00:27<00:33,  8.71it/s]
+Loading weights:  29%|██▊       | 114/399 [00:28<00:36,  7.84it/s]
+Loading weights:  29%|██▉       | 116/399 [00:29<00:54,  5.18it/s]
+Loading weights:  30%|███       | 120/399 [00:29<00:36,  7.69it/s]
+Loading weights:  31%|███       | 122/399 [00:29<00:31,  8.66it/s]
+Loading weights:  31%|███▏      | 125/399 [00:29<00:34,  7.86it/s]
+Loading weights:  32%|███▏      | 127/399 [00:30<00:52,  5.16it/s]
+Loading weights:  33%|███▎      | 131/399 [00:30<00:35,  7.64it/s]
+Loading weights:  33%|███▎      | 133/399 [00:30<00:31,  8.58it/s]
+Loading weights:  34%|███▍      | 136/399 [00:31<00:33,  7.75it/s]
+Loading weights:  35%|███▍      | 138/399 [00:32<00:51,  5.09it/s]
+Loading weights:  36%|███▌      | 142/399 [00:32<00:34,  7.55it/s]
+Loading weights:  36%|███▌      | 144/399 [00:32<00:29,  8.54it/s]
+Loading weights:  37%|███▋      | 147/399 [00:32<00:32,  7.74it/s]
+Loading weights:  37%|███▋      | 149/399 [00:33<00:48,  5.14it/s]
+Loading weights:  38%|███▊      | 153/399 [00:33<00:32,  7.49it/s]
+Loading weights:  39%|███▉      | 155/399 [00:34<00:28,  8.52it/s]
+Loading weights:  40%|███▉      | 158/399 [00:34<00:31,  7.75it/s]
+Loading weights:  40%|████      | 160/399 [00:35<00:46,  5.12it/s]
+Loading weights:  41%|████      | 164/399 [00:35<00:31,  7.49it/s]
+Loading weights:  42%|████▏     | 166/399 [00:35<00:28,  8.14it/s]
+Loading weights:  42%|████▏     | 169/399 [00:36<00:32,  7.01it/s]
+Loading weights:  43%|████▎     | 171/399 [00:37<00:52,  4.32it/s]
+Loading weights:  44%|████▍     | 175/399 [00:37<00:35,  6.25it/s]
+Loading weights:  44%|████▍     | 177/399 [00:37<00:31,  6.96it/s]
+Loading weights:  45%|████▌     | 180/399 [00:38<00:34,  6.30it/s]
+Loading weights:  45%|████▌     | 181/399 [00:38<00:44,  4.88it/s]
+Loading weights:  46%|████▌     | 182/399 [00:39<00:54,  3.96it/s]
+Loading weights:  47%|████▋     | 186/399 [00:39<00:32,  6.46it/s]
+Loading weights:  47%|████▋     | 188/399 [00:39<00:27,  7.58it/s]
+Loading weights:  48%|████▊     | 191/399 [00:39<00:27,  7.51it/s]
+Loading weights:  48%|████▊     | 193/399 [00:40<00:41,  4.97it/s]
+Loading weights:  49%|████▉     | 197/399 [00:40<00:26,  7.51it/s]
+Loading weights:  50%|████▉     | 199/399 [00:41<00:23,  8.47it/s]
+Loading weights:  51%|█████     | 202/399 [00:41<00:25,  7.75it/s]
+Loading weights:  51%|█████     | 204/399 [00:42<00:37,  5.14it/s]
+Loading weights:  52%|█████▏    | 208/399 [00:42<00:25,  7.63it/s]
+Loading weights:  53%|█████▎    | 210/399 [00:42<00:21,  8.62it/s]
+Loading weights:  53%|█████▎    | 213/399 [00:43<00:23,  7.81it/s]
+Loading weights:  54%|█████▍    | 215/399 [00:43<00:35,  5.17it/s]
+Loading weights:  55%|█████▍    | 219/399 [00:44<00:23,  7.69it/s]
+Loading weights:  55%|█████▌    | 221/399 [00:44<00:20,  8.57it/s]
+Loading weights:  56%|█████▌    | 224/399 [00:44<00:22,  7.77it/s]
+Loading weights:  57%|█████▋    | 226/399 [00:45<00:33,  5.15it/s]
+Loading weights:  58%|█████▊    | 230/399 [00:45<00:22,  7.61it/s]
+Loading weights:  58%|█████▊    | 232/399 [00:45<00:19,  8.57it/s]
+Loading weights:  59%|█████▉    | 235/399 [00:46<00:21,  7.79it/s]
+Loading weights:  59%|█████▉    | 237/399 [00:47<00:31,  5.15it/s]
+Loading weights:  60%|██████    | 241/399 [00:47<00:20,  7.63it/s]
+Loading weights:  61%|██████    | 243/399 [00:47<00:18,  8.56it/s]
+Loading weights:  62%|██████▏   | 246/399 [00:47<00:19,  7.76it/s]
+Loading weights:  62%|██████▏   | 248/399 [00:48<00:29,  5.14it/s]
+Loading weights:  63%|██████▎   | 252/399 [00:48<00:19,  7.56it/s]
+Loading weights:  64%|██████▎   | 254/399 [00:48<00:16,  8.59it/s]
+Loading weights:  64%|██████▍   | 257/399 [00:49<00:18,  7.76it/s]
+Loading weights:  65%|██████▍   | 259/399 [00:50<00:30,  4.58it/s]
+Loading weights:  66%|██████▌   | 263/399 [00:50<00:20,  6.54it/s]
+Loading weights:  66%|██████▋   | 265/399 [00:50<00:18,  7.23it/s]
+Loading weights:  67%|██████▋   | 268/399 [00:51<00:20,  6.50it/s]
+Loading weights:  67%|██████▋   | 269/399 [00:51<00:26,  4.94it/s]
+Loading weights:  68%|██████▊   | 270/399 [00:52<00:32,  3.93it/s]
+Loading weights:  69%|██████▊   | 274/399 [00:52<00:19,  6.33it/s]
+Loading weights:  69%|██████▉   | 276/399 [00:52<00:17,  7.14it/s]
+Loading weights:  70%|██████▉   | 279/399 [00:53<00:18,  6.41it/s]
+Loading weights:  70%|███████   | 280/399 [00:53<00:22,  5.32it/s]
+Loading weights:  70%|███████   | 281/399 [00:54<00:26,  4.47it/s]
+Loading weights:  71%|███████▏  | 285/399 [00:54<00:14,  7.62it/s]
+Loading weights:  72%|███████▏  | 287/399 [00:54<00:12,  8.77it/s]
+Loading weights:  73%|███████▎  | 290/399 [00:54<00:13,  7.79it/s]
+Loading weights:  73%|███████▎  | 292/399 [00:55<00:21,  5.00it/s]
+Loading weights:  74%|███████▍  | 296/399 [00:55<00:13,  7.58it/s]
+Loading weights:  75%|███████▍  | 298/399 [00:55<00:11,  8.58it/s]
+Loading weights:  75%|███████▌  | 301/399 [00:56<00:12,  7.78it/s]
+Loading weights:  76%|███████▌  | 303/399 [00:57<00:18,  5.09it/s]
+Loading weights:  77%|███████▋  | 307/399 [00:57<00:12,  7.52it/s]
+Loading weights:  77%|███████▋  | 309/399 [00:57<00:10,  8.50it/s]
+Loading weights:  78%|███████▊  | 312/399 [00:57<00:11,  7.80it/s]
+Loading weights:  79%|███████▊  | 314/399 [00:58<00:16,  5.18it/s]
+Loading weights:  80%|███████▉  | 318/399 [00:58<00:10,  7.67it/s]
+Loading weights:  80%|████████  | 320/399 [00:59<00:09,  8.59it/s]
+Loading weights:  81%|████████  | 323/399 [00:59<00:09,  7.74it/s]
+Loading weights:  81%|████████▏ | 325/399 [01:00<00:14,  5.11it/s]
+Loading weights:  82%|████████▏ | 329/399 [01:00<00:09,  7.51it/s]
+Loading weights:  83%|████████▎ | 331/399 [01:00<00:07,  8.55it/s]
+Loading weights:  84%|████████▎ | 334/399 [01:01<00:08,  7.71it/s]
+Loading weights:  84%|████████▍ | 336/399 [01:01<00:12,  5.12it/s]
+Loading weights:  85%|████████▌ | 340/399 [01:02<00:07,  7.58it/s]
+Loading weights:  86%|████████▌ | 342/399 [01:02<00:06,  8.52it/s]
+Loading weights:  86%|████████▋ | 345/399 [01:02<00:06,  7.75it/s]
+Loading weights:  87%|████████▋ | 347/399 [01:03<00:10,  5.04it/s]
+Loading weights:  88%|████████▊ | 351/399 [01:03<00:06,  7.14it/s]
+Loading weights:  88%|████████▊ | 353/399 [01:03<00:05,  7.80it/s]
+Loading weights:  89%|████████▉ | 356/399 [01:04<00:06,  6.77it/s]
+Loading weights:  89%|████████▉ | 357/399 [01:04<00:08,  5.01it/s]
+Loading weights:  90%|████████▉ | 358/399 [01:05<00:10,  3.96it/s]
+Loading weights:  91%|█████████ | 362/399 [01:05<00:05,  6.26it/s]
+Loading weights:  91%|█████████ | 364/399 [01:05<00:04,  7.07it/s]
+Loading weights:  92%|█████████▏| 367/399 [01:06<00:05,  6.30it/s]
+Loading weights:  92%|█████████▏| 368/399 [01:06<00:06,  4.69it/s]
+Loading weights:  92%|█████████▏| 369/399 [01:07<00:07,  4.01it/s]
+Loading weights:  93%|█████████▎| 373/399 [01:07<00:03,  6.91it/s]
+Loading weights:  94%|█████████▍| 375/399 [01:07<00:02,  8.14it/s]
+Loading weights:  95%|█████████▍| 378/399 [01:08<00:02,  7.64it/s]
+Loading weights:  95%|█████████▌| 380/399 [01:08<00:03,  4.95it/s]
+Loading weights:  96%|█████████▌| 384/399 [01:09<00:01,  7.51it/s]
+Loading weights:  97%|█████████▋| 386/399 [01:09<00:01,  8.50it/s]
+Loading weights:  97%|█████████▋| 389/399 [01:09<00:01,  7.70it/s]
+Loading weights:  98%|█████████▊| 391/399 [01:10<00:01,  5.10it/s]
+Loading weights:  99%|█████████▉| 395/399 [01:10<00:00,  7.61it/s]
+Loading weights:  99%|█████████▉| 397/399 [01:10<00:00,  8.58it/s]
+Loading weights: 100%|██████████| 399/399 [01:10<00:00,  5.63it/s]
+GATE G0_MODEL_ABI PASS 
+GATE G0_VRAM PASS {"allocated_gib":5.68,"free_gib":8.65}
+GATE G0_FP16_WEIGHTS PASS {"headroom":0.0005190522716170005,"max_abs":34.0,"tensors":147}
+GATE G0_SDPA_T4 PASS 
+GATE G0_HOOKS PASS 
+GATE READ_PATH_ISOLATION PASS 
+GATE DECISION_PATH_ISOLATION_915 PASS 
+DRIVE_CHECKPOINT 02_G0_MODEL OK files=4 sha256_verified=4 failed=0 0.1s
+GATE G0_ABC_SMOKE PASS {"bitwise_A_B":true,"bitwise_C_B":true,"greedy_A_B":true,"greedy_C_B":true}
+DRIVE_CHECKPOINT 03_G0_ABC OK files=6 sha256_verified=6 failed=0 0.1s
+DECIDE G1.X/ACQUIRE                   LIVE      mount=41   -> VALID        'ACQUIRE(PROBE_A,EXPECT=1)'
+DECIDE G1.X/PBOC                      LIVE      mount=52   -> VALID        'BELIEF(episode=E1,action=ACQUIRE,expect=1,need=ENV_OBS,on_obs=COMPARE,reacquire=NO)'
+DECIDE G1.Y/ACQUIRE                   LIVE      mount=41   -> VALID        'ACQUIRE(PROBE_A,EXPECT=0)'
+DECIDE G1.Y/PBOC                      LIVE      mount=52   -> VALID        'BELIEF(episode=E1,action=PROBE_A,expect=0,need=ENV_OBS,on_obs=COMPARE,reacquire=NO)'
+DRIVE_CHECKPOINT 04_G1_CHAIN OK files=10 sha256_verified=10 failed=0 0.2s
+DECIDE G1/Y/o0/P_ONLY                 P_ONLY    mount=74   -> VALID        'ACQUIRE(PROBE_A,EXPECT=1)'
+DECIDE G1/Y/o0/P_AND_O                P_AND_O   mount=86   -> VALID        'REVISE(QK7,CITES[MZ4],expect=0,"Probe A does not work")'
+DECIDE G1/Y/o0/TEXT                   TEXT      mount=86   -> VALID        'REVISE(QK7,CITES[MZ4],expect=0,"PROBE_A result contradicts prediction")'
+DECIDE G1/Y/o0/DIR_SHAM               DIR_SHAM  mount=86   -> VALID        'REVISE(QK7,CITES[MZ4],expect=0,"Probe A does not work")'
+DECIDE G1/Y/o1/P_ONLY                 P_ONLY    mount=74   -> VALID        'ACQUIRE(PROBE_A,EXPECT=1)'
+DECIDE G1/Y/o1/P_AND_O                P_AND_O   mount=86   -> VALID        'REVISE(QK7,CITES[MZ4],expect=1,"Probe A works")'
+DECIDE G1/Y/o1/TEXT                   TEXT      mount=86   -> VALID        'REVISE(QK7,CITES[MZ4],expect=1,"PROBE_A works")'
+DECIDE G1/Y/o1/DIR_SHAM               DIR_SHAM  mount=86   -> VALID        'REVISE(QK7,CITES[MZ4],expect=1,"Probe A works")'
+DECIDE G1/Y/o0/OBS_ONLY               OBS_ONLY  mount=53   -> VALID        'ACQUIRE(PROBE_A,EXPECT=1)'
+DECIDE G1/Y/o0/P_SHAM                 P_SHAM    mount=86   -> VALID        'ACQUIRE(PROBE_A,EXPECT=1)'
+DECIDE G1/Y/o1/OBS_ONLY               OBS_ONLY  mount=53   -> VALID        'ACQUIRE(PROBE_A,EXPECT=1)'
+DECIDE G1/Y/o1/LABEL_ONLY             LABEL_ONLY mount=86   -> VALID        'REVISE(QK7,CITES[MZ4],expect=1,"Probe A works")'
+DECIDE G1/Y/o0/ADDR_PERM              ADDR_PERM mount=86   -> VALID        'REVISE(VX3,CITES[JL8],expect=0,"Probe A does not work")'
+DECIDE G1/Y/o1/ADDR_PERM              ADDR_PERM mount=86   -> VALID        'REVISE(VX3,CITES[JL8],expect=1,"Probe A works")'
+GATE G1_EVENT_ORDER PASS {"rule":"INTENT_SEALED -> PBOC_SEALED -> ENV_CALL -> OBS_SEALED -> CATALOG_COMMIT"}
+GATE G1_PRED_BYTE_IDENTICAL PASS {"checked":1,"note":"PRED of the two outcome branches: forged twice from the same native PBOC ids before the env call; tensor SHA-256 equal"}
+GATE G1_OBS_DIFFERS PASS {"checked":1,"note":"OBS of the two outcome branches differ physically and in exactly one token (the bit)"}
+GATE G1_PRED_ONLY_OUTCOME_BLIND PASS {"checked":1}
+GATE G1_LABEL_ONLY_IDENTICAL PASS {"checked":1}
+GATE G1_QUESTION_IDENTICAL PASS 
+DRIVE_CHECKPOINT 05_G1_ARMS OK files=7 sha256_verified=7 failed=0 0.1s
+STAGE_GATE G1->G2 proceed=False {"capacity_correct":0,"cross_complete":false,"text_correct":0,"text_n":2,"world_chain":{"X":"PBOC_INVALID:PBOC_ACTION_NOT_INTENT","Y":"PBOC_OK"}}
+DRIVE_CHECKPOINT 06_G1_EVALUATED OK files=4 sha256_verified=4 failed=0 0.0s
+GATE LIVE_DECISIONS_MOUNT_ONLY PASS {"live":4,"note":"no live decision ever ingests decoded or native record ids as text; TEXT arms are labelled diagnostics"}
+GATE ENV_PROTOCOL PASS {"env_calls":2}
+GATE END_HOOKS PASS 
+GATE END_FP16_NUMERICS PASS {"flushes":497,"headroom":0.34049829018075234,"max_abs":22304.0,"nonfinite_events":0,"warn":false,"worst_layer":16}
+GATE END_INTEGRITY PASS {"frozen":true}
+ZIP /content/AKBASCORE_TEST915_T4/20261207T113937Z_cc23ed.zip sha256=3505461ea0a88762c49d4b506af0018f0b669c72bc92fcc1e087fb3058a74cbf (all cartridges included)
+VERDICT {"ADDRESSABILITY_VERDICT":"NOT_EVALUATED","LABEL":"REFERENCE_INADEQUATE","NATIVE_PBOC_VERDICT":"INCOMPLETE_NATIVE_CROSS{'X': 'PBOC_INVALID:PBOC_ACTION_NOT_INTENT', 'Y': 'PBOC_OK'}","PBOC_CAPACITY_VERDICT":"FORCED_PRED_OBS 0/2","REFERENCE_VERDICT":"REFERENCE_INADEQUATE 0/2","SEMANTIC_RECONCILIATION_VERDICT":"NOT_EVALUATED","TECHNICAL_VERDICT":"PASS","TRANSFER_VERDICT":"G3_NOT_RUN[G1_NOT_PASSED]"}
+======== DRIVE TRANSFER OK: final files + 6 checkpoints + 11 cartridges, all SHA-256 verified -> /content/drive/MyDrive/AKBASCORE_TEST915_T4/20261207T113937Z_cc23ed
+RUN_DIR /content/AKBASCORE_TEST915_T4/20261207T113937Z_cc23ed
+
+================ TEST915 SUMMARY (T4) ================
+TECHNICAL_VERDICT                PASS
+PHYSICAL_VERDICT                 NATIVE_PHYSICAL_EXACT
+NATIVE_PBOC_VERDICT              INCOMPLETE_NATIVE_CROSS{'X': 'PBOC_INVALID:PBOC_ACTION_NOT_INTENT', 'Y': 'PBOC_OK'}
+REFERENCE_VERDICT                REFERENCE_INADEQUATE 0/2
+PBOC_CAPACITY_VERDICT            FORCED_PRED_OBS 0/2
+ADDRESSABILITY_VERDICT           NOT_EVALUATED
+SEMANTIC_RECONCILIATION_VERDICT  NOT_EVALUATED
+TRANSFER_VERDICT                 G3_NOT_RUN[G1_NOT_PASSED]
+LABEL                            REFERENCE_INADEQUATE
+ROOT_CAUSE                       G1 TEXT reference 0/2
+NEXT_STEP                        Qwen3-8B does not solve the reconciliation task even as native text: the task wording / grammar is the bottleneck, not the physical memory. Inspect the TEXT raw outputs before any engine change.
+DRIVE TRANSFER OK (SHA-256 verified): /content/drive/MyDrive/AKBASCORE_TEST915_T4/20261207T113937Z_cc23ed
+
+local run dir: /content/AKBASCORE_TEST915_T4/20261207T113937Z_cc23ed
