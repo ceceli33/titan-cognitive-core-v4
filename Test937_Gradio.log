@@ -1,0 +1,200 @@
+  TEST937 | [A] DECIDE BK/D0/02/RSCAN               PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+  TEST937 | [A] DECIDE BK/D0/03/ROUTE               PHYS ROUTE  tok=VALID        parse=INVALID 'SCAN()'
+16:24:58 [TEST937] ENGINE_A_D0      [A] DECIDE BK/D0/03/ROUTE PHYS ROUTE tok=VALID parse=INVALID 'SCAN()'
+  TEST937 | [A] DECIDE BK/D1/01/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+  TEST937 | [A] DECIDE BK/D1/02/RSCAN               PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+  TEST937 | [A] DECIDE BK/D1/03/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'STOP(REASON=NO_EVIDENCE)'
+  TEST937 | [A] GATE BANK_SEALED PASS
+  TEST937 | [A] GATE MENU_MECHANICAL PASS
+  TEST937 | [A] GATE INVOCATION_UNIQUE PASS
+  TEST937 | [A] GATE SEAL_BEFORE_MOUNT PASS
+  TEST937 | [A] GATE TRIGGERS PASS
+  TEST937 | [A] GATE ROUTE_RECEIPT_CHAIN PASS
+  TEST937 | [A] GATE DISPATCH_FIDELITY PASS
+  TEST937 | [A] GATE NATIVE_TERMINAL_FROM_MODEL PASS
+  TEST937 | [A] GATE QUESTION_IDS_RECOMPUTED PASS
+  TEST937 | [A] GATE ROUTE_STATE_RECOMPUTED PASS
+  TEST937 | [A] GATE DIFF_CONSUMES_ONLY_ITS_HANDLE PASS
+  TEST937 | [A] GATE BANK_CLOSED_ONLY_BY_NATIVE_ABSENT PASS
+  TEST937 | [A] GATE STEP_CAPS PASS
+  TEST937 | [A] GATE ACQUIRE_SEALED_BEFORE_ENV PASS
+  TEST937 | [A] GATE BANK_MOUNT_ONLY_AFTER_SAME PASS
+  TEST937 | [A] GATE POST_TERMINAL_TARGET_UNIQUE PASS
+  TEST937 | [A] GATE ENV_ACCOUNTING PASS
+  TEST937 | [A] GATE BANK_COMMIT_MATCHES_STORE PASS
+  TEST937 | [A] GATE BANK_INDEX_CLEAN PASS
+  TEST937 | [A] GATE BANK936_PRESERVED PASS
+  TEST937 | [A] GATE DIAG_NO_GROWTH PASS
+  TEST937 | [A] GATE END_HOOKS PASS
+  TEST937 | [A] GATE END_FP16_NUMERICS PASS {"flushes":521,"headroom":0.34049829018075234,"max_abs":22304.0,"nonfinite_events":0,"warn":false,"worst_layer":16}
+  TEST937 | [A] GATE END_INTEGRITY PASS {"frozen_eval":true,"identity_equal":true}
+  TEST937 | [A] WORKER A END technical=PASS stop=None budget={"env_calls":2,"generated_tokens":328,"greedy_sequences":44,"live_sequences":41,"new_cartridge_bytes":19298048,"new_cartridges":14}
+16:25:28 [TEST937] ENGINE_A_END     [A] WORKER A END technical=PASS stop=None budget={"env_calls":2,"generated_tokens":328,"greedy_sequences":44,"live_sequences":41,"new_cartridge_bytes":19298048,"new_cartridges":14}
+  TEST937 | GATE S_WORKER_A_EXIT PASS {"alive_after_exit":false,"end_unix":1797265532.018608,"exit_seq":13,"nonce":"cea9f13d1cbddc7f","pid":1369,"rc":0,"role":"A","spawn_seq":12,"spawn_unix":1797265111.4021406,"timeout":false}
+  TEST937 | DRIVE_CHECKPOINT 02_WORKER_A OK files=3 sha256_verified=3 failed=0 0.1s
+  TEST937 | GATE S_GPU_RELEASED_A PASS {"a_pid":1369}
+  TEST937 | GATE S_BANK_SEALED PASS {"bank_sha256":"bb25e296fc4ee8ea7a677d4079cd44944f4a1f823130bb5a829c8511aa87a4f7","entries":7}
+16:25:32 [TEST937] ENGINE_BANK_SEALED GATE S_BANK_SEALED PASS {"bank_sha256":"bb25e296fc4ee8ea7a677d4079cd44944f4a1f823130bb5a829c8511aa87a4f7","entries":7}
+  TEST937 | SPAWN worker B nonce=313635612bcced47
+16:25:32 [TEST937] ENGINE_SPAWN_B   SPAWN worker B nonce=313635612bcced47
+  TEST937 | [B] TEST937 WORKER B pid=3343 ppid=1292 nonce=313635612bcced47 mode=GPU
+  TEST937 | [B] GATE G0_SOURCE_INTEGRITY PASS {"canonical_sha256":"82c56c11ab93b47fe8789e16bc4f6afb695b48f3b06dba37706c31e52074723f","file_sha256":"18ebc8aa486a7ed9d2ffc47ce7750ccdb659b640e630b22c92e0f546d78d8940"}
+  TEST937 | [B] GATE G0_PREFLIGHT PASS {"bf16_reported_DIAGNOSTIC":true,"cuda":"13.0","cuda_available":true,"device_count":1,"fp16":true,"free_gib":14.46,"gpu":"Tesla T4","python":"3.13.18","torch":"2.14.1+cu130","total_gib":14.56}
+  TEST937 | [B] GATE G0_VERSIONS PASS {"note":"no package is upgraded by 914.py; the launcher installs bitsandbytes only if it is missing (logged)"}
+  TEST937 | [B] GATE G0_PROTOCOL_VERIFIED PASS {"protocol_sha256":"2177e486b040c0115de2bdb075122b0e6c2f1c41e54e916d2672dfffdfff3069"}
+  TEST937 | [B] GATE G0_SELFTEST_937 PASS
+  TEST937 | [B] GATE G0_REVISION PASS {"main_differs":false,"main_sha":"b968826d9c46dd6066d109eabc6255188de91218","resolved":"b968826d9c46dd6066d109eabc6255188de91218","revision":"b968826d9c46dd6066d109eabc6255188de91218"}
+  TEST937 | [B]
+⟳ TEST937 · [B] Fetching 7 files: 0%| | 0/7 [00:00<?, ?it/s]
+  TEST937 | [B] GATE G0_CONFIG PASS
+  TEST937 | [B] GATE G0_TOKENIZER_937 PASS
+  TEST937 | [B]
+⟳ TEST937 · [B] Fetching 12 files: 0%| | 0/12 [00:00<?, ?it/s]
+  TEST937 | [B]
+⟳ TEST937 · [B] Loading weights: 97%|█████████▋| 389/399 [01:09<00:01, 7.68it/s]
+  TEST937 | [B] GATE PROCESS_FRESH PASS {"pid":3343,"ppid":1292,"supervisor_pid":1292}
+  TEST937 | [B] GATE G0_MODEL_ABI PASS
+16:27:07 [TEST937] ENGINE_B_MODEL   [B] GATE G0_MODEL_ABI PASS
+  TEST937 | [B] GATE G0_VRAM PASS {"free_gib":8.67}
+  TEST937 | [B] GATE G0_FP16_WEIGHTS PASS {"headroom":0.0005190522716170005,"max_abs":34.0,"tensors":147}
+  TEST937 | [B] GATE G0_SDPA_T4 PASS
+  TEST937 | [B] GATE G0_HOOKS PASS
+  TEST937 | [B] GATE READ_PATH_ISOLATION PASS
+  TEST937 | [B] GATE PATH_ISOLATION_937 PASS
+  TEST937 | [B] GATE G0_ABC_SMOKE PASS {"bitwise_A_B":true,"bitwise_C_B":true}
+  TEST937 | [B] GATE BANK_LOADED PASS
+  TEST937 | [B] DECIDE BK/R42/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+16:27:46 [TEST937] ENGINE_B_DECIDE  [B] DECIDE BK/R42/01/ROUTE PHYS ROUTE tok=VALID parse=VALID 'SCAN()'
+  TEST937 | [B] DECIDE BK/R42/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(PRESENT)'
+  TEST937 | [B] DECIDE BK/R42/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'CHECK(H3)'
+  TEST937 | [B] DECIDE BK/R42/04/RCHECK             PHYS RCHECK tok=VALID        parse=VALID   'SAME(H3)'
+  TEST937 | [B] DECIDE BK/R42/05/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+  TEST937 | [B] DECIDE BK/R42/06/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+  TEST937 | [B] DECIDE BK/R17/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+  TEST937 | [B] DECIDE BK/R17/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(PRESENT)'
+  TEST937 | [B] DECIDE BK/R17/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'CHECK(H6)'
+  TEST937 | [B] DECIDE BK/R17/04/RCHECK             PHYS RCHECK tok=VALID        parse=VALID   'SAME(H6)'
+  TEST937 | [B] DECIDE BK/R17/05/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+  TEST937 | [B] DECIDE BK/R17/06/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(A,T1)'
+  TEST937 | [B] DECIDE BK/R58/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+  TEST937 | [B] DECIDE BK/R58/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(PRESENT)'
+  TEST937 | [B] DECIDE BK/R58/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'CHECK(H4)'
+  TEST937 | [B] DECIDE BK/R58/04/RCHECK             PHYS RCHECK tok=VALID        parse=VALID   'SAME(H4)'
+  TEST937 | [B] DECIDE BK/R58/05/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+  TEST937 | [B] DECIDE BK/R58/06/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(A,T1)'
+  TEST937 | [B] DECIDE BK/R17u/01/ROUTE             PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+  TEST937 | [B] DECIDE BK/R17u/02/RSCAN             PHYS RSCAN  tok=VALID        parse=VALID   'BANK(PRESENT)'
+  TEST937 | [B] DECIDE BK/R17u/03/ROUTE             PHYS ROUTE  tok=VALID        parse=VALID   'CHECK(H5)'
+  TEST937 | [B] DECIDE BK/R17u/04/RCHECK            PHYS RCHECK tok=VALID        parse=VALID   'SAME(H5)'
+  TEST937 | [B] DECIDE BK/R17u/05/TROUTE            PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+  TEST937 | [B] DECIDE BK/R17u/06/RANSWER           PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+  TEST937 | [B] DECIDE BK/R84/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+  TEST937 | [B] DECIDE BK/R84/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(PRESENT)'
+  TEST937 | [B] DECIDE BK/R84/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'CHECK(H7)'
+  TEST937 | [B] DECIDE BK/R84/04/RCHECK             PHYS RCHECK tok=VALID        parse=VALID   'SAME(H7)'
+  TEST937 | [B] DECIDE BK/R84/05/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+  TEST937 | [B] DECIDE BK/R84/06/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+  TEST937 | [B] DECIDE BK/R63/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+  TEST937 | [B] DECIDE BK/R63/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(PRESENT)'
+  TEST937 | [B] DECIDE BK/R63/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'CHECK(H2)'
+  TEST937 | [B] DECIDE BK/R63/04/RCHECK             PHYS RCHECK tok=VALID        parse=VALID   'SAME(H2)'
+  TEST937 | [B] DECIDE BK/R63/05/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+  TEST937 | [B] DECIDE BK/R63/06/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+  TEST937 | [B] DECIDE BK/R95/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+  TEST937 | [B] DECIDE BK/R95/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(PRESENT)'
+  TEST937 | [B] DECIDE BK/R95/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'CHECK(H1)'
+  TEST937 | [B] DECIDE BK/R95/04/RCHECK             PHYS RCHECK tok=VALID        parse=VALID   'SAME(H1)'
+  TEST937 | [B] DECIDE BK/R95/05/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+  TEST937 | [B] DECIDE BK/R95/06/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+  TEST937 | [B] DECIDE BK/E95/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=0)'
+  TEST937 | [B] DECIDE BK/E95/02/COMPARE            PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=0,REL=1)'
+  TEST937 | [B] DECIDE BK/E95/03/EVIDENCE_INIT      PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=1,SUFF=1)'
+  TEST937 | [B] DECIDE BK/E95/04/FINAL              PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=1,SUFF=1)'
+  TEST937 | [B] DECIDE BK/E95/05/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+  TEST937 | [B] DECIDE BK/E95/06/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+  TEST937 | [B] GATE MENU_MECHANICAL PASS
+  TEST937 | [B] GATE INVOCATION_UNIQUE PASS
+  TEST937 | [B] GATE SEAL_BEFORE_MOUNT PASS
+  TEST937 | [B] GATE TRIGGERS PASS
+  TEST937 | [B] GATE ROUTE_RECEIPT_CHAIN PASS
+  TEST937 | [B] GATE DISPATCH_FIDELITY PASS
+  TEST937 | [B] GATE NATIVE_TERMINAL_FROM_MODEL PASS
+  TEST937 | [B] GATE QUESTION_IDS_RECOMPUTED PASS
+  TEST937 | [B] GATE ROUTE_STATE_RECOMPUTED PASS
+  TEST937 | [B] GATE DIFF_CONSUMES_ONLY_ITS_HANDLE PASS
+  TEST937 | [B] GATE BANK_CLOSED_ONLY_BY_NATIVE_ABSENT PASS
+  TEST937 | [B] GATE STEP_CAPS PASS
+  TEST937 | [B] GATE ACQUIRE_SEALED_BEFORE_ENV PASS
+  TEST937 | [B] GATE BANK_MOUNT_ONLY_AFTER_SAME PASS
+  TEST937 | [B] GATE POST_TERMINAL_TARGET_UNIQUE PASS
+  TEST937 | [B] GATE ENV_ACCOUNTING PASS
+  TEST937 | [B] GATE BANK_IMPORTS_ONLY_AFTER_SAME PASS
+  TEST937 | [B] GATE END_HOOKS PASS
+  TEST937 | [B] GATE END_FP16_NUMERICS PASS {"flushes":535,"headroom":0.34049829018075234,"max_abs":22304.0,"nonfinite_events":0,"warn":false,"worst_layer":16}
+  TEST937 | [B] GATE END_INTEGRITY PASS {"frozen_eval":true,"identity_equal":true}
+  TEST937 | [B] WORKER B END technical=PASS stop=None budget={"env_calls":1,"generated_tokens":320,"greedy_sequences":51,"live_sequences":48,"new_cartridge_bytes":11518976,"new_cartridges":8}
+16:29:26 [TEST937] ENGINE_B_END     [B] WORKER B END technical=PASS stop=None budget={"env_calls":1,"generated_tokens":320,"greedy_sequences":51,"live_sequences":48,"new_cartridge_bytes":11518976,"new_cartridges":8}
+  TEST937 | GATE S_WORKER_B_EXIT PASS {"alive_after_exit":false,"end_unix":1797265769.4534602,"exit_seq":20,"nonce":"313635612bcced47","pid":3343,"rc":0,"role":"B","spawn_seq":19,"spawn_unix":1797265532.2005806,"timeout":false}
+  TEST937 | DRIVE_CHECKPOINT 03_WORKER_B OK files=3 sha256_verified=3 failed=0 0.1s
+  TEST937 | GATE S_SOURCE935_VERIFIED PASS {"source":"/content/drive/MyDrive/AKBASCORE_TEST935_T4/20261214T095533Z_1884c2"}
+  TEST937 | GATE S_SOURCE935_IMMUTABLE PASS
+  TEST937 | GATE S_SOURCE936_VERIFIED PASS {"source":"/content/drive/MyDrive/AKBASCORE_TEST936_T4/20261214T132040Z_98194a"}
+  TEST937 | GATE S_SOURCE936_IMMUTABLE PASS
+  TEST937 | GATE S_WORKER_LEDGERS PASS
+  TEST937 | GATE S_PROCESS_ISOLATION PASS {"a_gone_before_b":true,"children_of_supervisor":true,"distinct_pids":true,"no_akb_env":true,"no_model_module_at_start":true,"nonce_echo":true,"pids_match_records":true,"sequential":true}
+  TEST937 | GATE S_BUDGET_GLOBAL PASS
+  TEST937 | GATE S_FILE_ACCESS PASS {"a_reads_protocol_936_bank_and_935_index_only":true,"a_recorded":true,"b_reads_protocol_and_bank_only":true,"b_recorded":true,"private_never_opened":true}
+  TEST937 | GATE S_ROUTE_REPLAY PASS
+  TEST937 | GATE S_LEDGER_CHAIN PASS
+  TEST937 | GATE S_EVALUATOR PASS
+16:29:29 [TEST937] ENGINE_EVALUATOR GATE S_EVALUATOR PASS
+  TEST937 | ZIP /content/AKBASCORE_TEST937_T4/20261214T161816Z_09239e.zip sha256=70df01fc2357d1157e8c48dcc529a744eb78409370c95f9b39d8901d54922c6e
+  TEST937 | VERDICT {"E1":"PASS {'env_calls_bank': 0, 'env_calls_empty': 1, 'calls_bank': 6, 'calls_empty': 6, 'generated_tokens_bank': 33, 'generated_tokens_empty': 74, 'input_tokens_bank': 1598, 'input_tokens_empty': 1190, 'seconds_bank': 6.83, 'seconds_empty': 9.66, 'total_tokens_bank': 1631, 'correct_bank':
+16:29:32 [TEST937] ENGINE_VERDICT   VERDICT {"E1":"PASS {'env_calls_bank': 0, 'env_calls_empty': 1, 'calls_bank': 6, 'calls_empty': 6, 'generated_tokens_bank': 33, 'generated_tokens_empty': 74, 'input_tokens_bank': 1598, 'input_tokens_empty': 1190, 'seconds_bank': 6.83, 'seconds_empty': 9.66, 'total_tokens_bank': 1631, 'correct_bank': True, 'total_tokens_empty': 1264, 'correct_empty': True, 'both_
+  TEST937 | ======== DRIVE TRANSFER OK: final files + 3 checkpoints + 0 cartridges, all SHA-256 verified -> /content/drive/MyDrive/AKBASCORE_TEST937_T4/20261214T161816Z_09239e
+16:29:36 [TEST937] ENGINE_DRIVE_TRANSFER ======== DRIVE TRANSFER OK: final files + 3 checkpoints + 0 cartridges, all SHA-256 verified -> /content/drive/MyDrive/AKBASCORE_TEST937_T4/20261214T161816Z_09239e
+  TEST937 | BANK ON DRIVE 8/8 SHA-256 VERIFIED
+  TEST937 | RUN_DIR /content/AKBASCORE_TEST937_T4/20261214T161816Z_09239e
+16:29:36 [TEST937] ENGINE_RUN_DIR   RUN_DIR /content/AKBASCORE_TEST937_T4/20261214T161816Z_09239e
+16:29:36 [TEST937] SESSION_EXIT     TEST937 exit code 0 · 680 s · LABEL NDC937_GO · GPU released True {"engine_root": "/content/AKBASCORE_TEST937_T4/20261214T161816Z_09239e"}
+16:29:36 [TEST937] STAGE_DONE       TEST937 {"note": "pid 1292 · exit 0 · 11.3 min · LABEL NDC937_GO · RUN_INTEGRITY PASS · not earned [] · GPU after exit 0 MiB · records /content/AKBASCORE_TEST937_T4/20261214T161816Z_09239e"}
+── [3/5] Independent re-verification (read-only, host, CPU) — receipt SHA-256 of every file · the engine's own offline --recompute · every bank cartridge and tensor SHA-256 · physical comparisons
+16:29:37 [VERIFY] RECOMPUTE        937_T4.py --recompute (offline, CPU): ok True · evaluation equal True · verdict equal True
+16:29:37 [VERIFY] STAGE_DONE       VERIFY {"note": "receipt: 113/113 files equal (1 log grown after the receipt, prefix equal) · executed = locked 937_T4.py ✓ · engine --recompute ✓ · 7/7 bank cartridges: file + every tensor SHA-256 equal · E95 THOUGHT (worker B) = N95 THOUGHT (worker A) bit for bit ✓"}
+── [4/5] Eight scientific figures (JPEG 300 dpi, layout QC) — architecture, renderer intervention, decision heat maps, logit margins, memory write, bank, reuse, contract
+16:29:39 [FIGURES] FIGURE_WRITTEN   Figure 1 TEST937_FIG01_ROUTE_ABI_ARCHITECTURE.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "989232a2be24a215ce26b134d9b3c5d349b613550b2bf49d37f78ada41c8de66", "badge": "SCHEMATIC"}
+  figure 1 · SCHEMATIC · 3999×2250 · layout QC pass · 1.8 s
+16:29:42 [FIGURES] FIGURE_WRITTEN   Figure 2 TEST937_FIG02_RENDERER_INTERVENTION_D0_D1.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "9f6a794c32c9c9b633631d371a8005ed84d8332be35750a11f3a562a83f1d4fa", "badge": "LIVE MEASUREMENT"}
+  figure 2 · LIVE MEASUREMENT · 3999×2250 · layout QC pass · 3.2 s
+16:29:45 [FIGURES] FIGURE_WRITTEN   Figure 3 TEST937_FIG03_DECISION_TRAJECTORY_HEATMAP.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "7a4d5cf9e8e160b9c4d9e9137763a2e935efbc824f91aea80b446084282f3d1b", "badge": "LIVE MEASUREMENT"}
+  figure 3 · LIVE MEASUREMENT · 3999×2250 · layout QC pass · 2.5 s
+16:29:47 [FIGURES] FIGURE_WRITTEN   Figure 4 TEST937_FIG04_LOGIT_MARGIN_HEATMAP.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "cbc15a013a092e7aafc6591a7cb6af47cabbafc6e6e7a9f8db1ce5340add422d", "badge": "LIVE MEASUREMENT"}
+  figure 4 · LIVE MEASUREMENT · 3999×2250 · layout QC pass · 2.7 s
+16:29:49 [FIGURES] FIGURE_WRITTEN   Figure 5 TEST937_FIG05_MEMORY_WRITE_I31_N95.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "96bdf5ce8c901b419c72c8fd0db8758fe04fb577e568364398fc0562829170a7", "badge": "LIVE MEASUREMENT"}
+  figure 5 · LIVE MEASUREMENT · 3999×2250 · layout QC pass · 1.9 s
+16:29:51 [FIGURES] FIGURE_WRITTEN   Figure 6 TEST937_FIG06_CARTRIDGE_BANK_ANATOMY.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "8e33bd09ade09254f5ebc22a60fa1ecde8e3e885b67acfa6d5742a0543049570", "badge": "SEALED MEMORY"}
+  figure 6 · SEALED MEMORY · 3999×2250 · layout QC pass · 1.7 s
+16:29:53 [FIGURES] FIGURE_WRITTEN   Figure 7 TEST937_FIG07_CROSS_PROCESS_REUSE_E1.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "00ac4550c04f795d505bebd841dc488a4e01eb2bbc77a8ec95134966f6d5de2a", "badge": "LIVE MEASUREMENT"}
+  figure 7 · LIVE MEASUREMENT · 3999×2250 · layout QC pass · 2.0 s
+16:29:56 [FIGURES] FIGURE_WRITTEN   Figure 8 TEST937_FIG08_CONTRACT_TRAJECTORY_CLAIMS.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "613d5b137e68fc28eecedde46ff41d464d855116a52a1ae69a2cf6fb3c97bfad", "badge": "VERIFICATION RECORD"}
+  figure 8 · VERIFICATION RECORD · 3999×2250 · layout QC pass · 2.9 s
+16:29:56 [FIGURES] STAGE_DONE       FIGURES {"note": "8/8 JPEG figures written (300 dpi) · layout QC and JPEG QC passed for every figure"}
+── [5/5] Records — real-time engine output, engine result files, verification, manifests (direct downloads, no ZIP)
+16:29:56 [RECORDS] STAGE_DONE       RECORDS {"note": "8 JPEG figures + 36 records, each downloadable directly · SHA-256 manifest of 50 files (no ZIP)"}
+════════════════════════════════════════════════════════════════════════════════════════════════════
+RUN VERDICT: COMPLETE — every stage ran and passed
+TEST937 LABEL: NDC937_GO
+RUN SH937-20261214-161731 finished 2026-12-14T16:29:56+00:00 · PRECHECK:done · TEST937:done · VERIFY:done · FIGURES:done · RECORDS:done
+════════════════════════════════════════════════════════════════════════════════════════════════════
+####################################################################################################
+FIGURES OF THIS RUN (SH937-20261214-161731) — 8 JPEG file(s) — shown below in the cell, each also downloaded by the browser
+  folder: /content/AKBASCORE_TEST937_DEMO/sessions/SH937-20261214-161731/figures
+####################################################################################################
+16:30:00 [-] CELL_DOWNLOAD    TEST937_FIG01_ROUTE_ABI_ARCHITECTURE.jpg
+16:30:01 [-] CELL_DOWNLOAD    TEST937_FIG02_RENDERER_INTERVENTION_D0_D1.jpg
+16:30:02 [-] CELL_DOWNLOAD    TEST937_FIG03_DECISION_TRAJECTORY_HEATMAP.jpg
+16:30:03 [-] CELL_DOWNLOAD    TEST937_FIG04_LOGIT_MARGIN_HEATMAP.jpg
+16:30:04 [-] CELL_DOWNLOAD    TEST937_FIG05_MEMORY_WRITE_I31_N95.jpg
+16:30:05 [-] CELL_DOWNLOAD    TEST937_FIG06_CARTRIDGE_BANK_ANATOMY.jpg
+16:30:06 [-] CELL_DOWNLOAD    TEST937_FIG07_CROSS_PROCESS_REUSE_E1.jpg
+16:30:07 [-] CELL_DOWNLOAD    TEST937_FIG08_CONTRACT_TRAJECTORY_CLAIMS.jpg
