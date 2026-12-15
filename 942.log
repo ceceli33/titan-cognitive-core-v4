@@ -1,0 +1,962 @@
+AKBASCORE TEST942_T4 launcher (SELF-CONTAINED)
+[1/6] payload verified  raw sha256 d868bafd0a4d59e086fca8ef34c5245a2cdd291c519df5a479d64245bcff096f
+[1b/6] start-bank package staged and verified  sha256 f18edc29a4e5408d6f89bf8b491408afce7cbc83afef5faf6265e756ab35ec86  2161508 B (no download, no Drive)
+[2/6] code file /content/TEST942_T4_code/950b8ff5b08e/942_T4.py  raw d868bafd0a4d59e086fca8ef34c5245a2cdd291c519df5a479d64245bcff096f  canonical 950b8ff5b08ec790fb88a435088b18da15456159272ccdcbad25cd59004e58c9 (embedded == staged)
+[3/6] GPU ['Tesla T4, 7.5']
+[4/6] bitsandbytes missing -> pip install bitsandbytes>=0.43.0 (nothing else is installed or upgraded)
+Mounted at /content/drive
+[5/6] archive to own Drive: YES (ANSWER 'e'). No Drive input; results under /content/AKBASCORE_TEST942_T4/<run_id>/ (temporary).
+[6/6] running the supervisor /content/TEST942_T4_code/950b8ff5b08e/942_T4.py (worker A, then worker B, as separate processes)
+TEST942_T4 v1.0 SUPERVISOR mode=GPU run=20261215T135259Z_e63b59 pid=1178 executed_sha256=d868bafd0a4d59e086fca8ef34c5245a2cdd291c519df5a479d64245bcff096f canonical=950b8ff5b08ec790fb88a435088b18da15456159272ccdcbad25cd59004e58c9
+NOTE: GPU EXECUTION: NOT VERIFIED BY AUTHOR (the author did not run this program on a GPU); every value below is measured by this run.
+NOTE: no Google Drive input; runtime output stays under /content/AKBASCORE_TEST942_T4/20261215T135259Z_e63b59 (temporary: it may be lost when the session ends).
+GATE S_SOURCE_INTEGRITY PASS {"canonical_sha256":"950b8ff5b08ec790fb88a435088b18da15456159272ccdcbad25cd59004e58c9","file_sha256":"d868bafd0a4d59e086fca8ef34c5245a2cdd291c519df5a479d64245bcff096f"}
+GATE S_NO_TORCH PASS 
+GATE S_T4 PASS 
+GATE S_NO_DRIVE_INPUT PASS {"note":"Google Drive is never an input of 942","run_dir":"/content/AKBASCORE_TEST942_T4/20261215T135259Z_e63b59"}
+GATE S_PACKAGE_VERIFIED PASS {"bytes":2161508,"files":29,"mode":"EMBEDDED","sha256":"f18edc29a4e5408d6f89bf8b491408afce7cbc83afef5faf6265e756ab35ec86"}
+GATE S_PROVENANCE_941 PASS 
+GATE S_PROTOCOL_SEALED PASS {"protocol_sha256":"9d9bf43a6253fb40139a6eb75213a082ff8e2737c9c1522b8a0467fc294a9f74"}
+SPAWN worker A nonce=3023af0d8ae5200d
+[A] TEST942 WORKER A pid=1261 ppid=1178 nonce=3023af0d8ae5200d mode=GPU
+[A] GATE G0_SOURCE_INTEGRITY PASS {"canonical_sha256":"950b8ff5b08ec790fb88a435088b18da15456159272ccdcbad25cd59004e58c9","file_sha256":"d868bafd0a4d59e086fca8ef34c5245a2cdd291c519df5a479d64245bcff096f"}
+[A] GATE G0_PREFLIGHT PASS {"bf16_reported_DIAGNOSTIC":true,"cuda":"13.0","cuda_available":true,"device_count":1,"fp16":true,"free_gib":14.46,"gpu":"Tesla T4","python":"3.13.18","torch":"2.14.1+cu130","total_gib":14.56}
+[A] GATE G0_VERSIONS PASS {"note":"no package is upgraded by 914.py; the launcher installs bitsandbytes only if it is missing (logged)"}
+[A] GATE G0_PROTOCOL_VERIFIED PASS {"protocol_sha256":"9d9bf43a6253fb40139a6eb75213a082ff8e2737c9c1522b8a0467fc294a9f74"}
+[A] GATE G0_SELFTEST_914_REGRESSION PASS {"killed":32,"seconds":24.5,"total":32}
+[A] GATE G0_SELFTEST_942 PASS 
+[A] GATE PACKAGE_VERIFIED_LOCAL PASS {"files":29}
+[A] GATE G0_REVISION PASS {"main_differs":false,"main_sha":"b968826d9c46dd6066d109eabc6255188de91218","resolved":"b968826d9c46dd6066d109eabc6255188de91218","revision":"b968826d9c46dd6066d109eabc6255188de91218"}
+[A] 
+[A] Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[A] 
+[A] Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:00,  6.31it/s]
+[A] Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 10.51it/s]
+[A] Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 10.19it/s]
+[A] GATE G0_CONFIG PASS 
+[A] GATE G0_TOKENIZER_942 PASS 
+[A] 
+[A] Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]
+[A] Fetching 12 files:  67%|██████▋   | 8/12 [02:51<01:25, 21.48s/it]
+[A] Fetching 12 files:  75%|███████▌  | 9/12 [05:51<02:16, 45.41s/it]
+[A] Fetching 12 files:  83%|████████▎ | 10/12 [05:59<01:17, 38.75s/it]
+[A] Fetching 12 files: 100%|██████████| 12/12 [05:59<00:00, 29.94s/it]
+[A] 
+[A] Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+[A] Loading weights:   0%|          | 1/399 [00:06<40:35,  6.12s/it]
+[A] Loading weights:   1%|          | 2/399 [00:11<37:12,  5.62s/it]
+[A] Loading weights:   1%|          | 4/399 [00:11<14:47,  2.25s/it]
+[A] Loading weights:   1%|▏         | 5/399 [00:12<10:56,  1.67s/it]
+[A] Loading weights:   2%|▏         | 6/399 [00:12<08:22,  1.28s/it]
+[A] Loading weights:   3%|▎         | 10/399 [00:12<03:10,  2.04it/s]
+[A] Loading weights:   3%|▎         | 12/399 [00:12<02:18,  2.80it/s]
+[A] Loading weights:   4%|▍         | 15/399 [00:13<01:45,  3.62it/s]
+[A] Loading weights:   4%|▍         | 17/399 [00:14<01:59,  3.20it/s]
+[A] Loading weights:   5%|▌         | 21/399 [00:14<01:12,  5.24it/s]
+[A] Loading weights:   6%|▌         | 23/399 [00:14<01:00,  6.19it/s]
+[A] Loading weights:   7%|▋         | 26/399 [00:14<00:59,  6.25it/s]
+[A] Loading weights:   7%|▋         | 28/399 [00:15<01:30,  4.09it/s]
+[A] Loading weights:   8%|▊         | 32/399 [00:16<00:59,  6.17it/s]
+[A] Loading weights:   9%|▊         | 34/399 [00:16<00:51,  7.03it/s]
+[A] Loading weights:   9%|▉         | 37/399 [00:16<00:56,  6.44it/s]
+[A] Loading weights:  10%|▉         | 39/399 [00:17<01:25,  4.20it/s]
+[A] Loading weights:  11%|█         | 43/399 [00:18<00:57,  6.22it/s]
+[A] Loading weights:  11%|█▏        | 45/399 [00:18<00:50,  6.99it/s]
+[A] Loading weights:  12%|█▏        | 48/399 [00:18<00:54,  6.40it/s]
+[A] Loading weights:  13%|█▎        | 50/399 [00:19<01:13,  4.74it/s]
+[A] Loading weights:  14%|█▎        | 54/399 [00:19<00:48,  7.09it/s]
+[A] Loading weights:  14%|█▍        | 56/399 [00:19<00:42,  8.02it/s]
+[A] Loading weights:  15%|█▍        | 59/399 [00:20<00:46,  7.37it/s]
+[A] Loading weights:  15%|█▌        | 61/399 [00:21<01:07,  5.03it/s]
+[A] Loading weights:  16%|█▋        | 65/399 [00:21<00:44,  7.49it/s]
+[A] Loading weights:  17%|█▋        | 67/399 [00:21<00:39,  8.33it/s]
+[A] Loading weights:  18%|█▊        | 70/399 [00:21<00:42,  7.70it/s]
+[A] Loading weights:  18%|█▊        | 72/399 [00:22<01:03,  5.12it/s]
+[A] Loading weights:  19%|█▉        | 76/399 [00:22<00:42,  7.59it/s]
+[A] Loading weights:  20%|█▉        | 78/399 [00:22<00:37,  8.51it/s]
+[A] Loading weights:  20%|██        | 81/399 [00:23<00:41,  7.70it/s]
+[A] Loading weights:  21%|██        | 83/399 [00:24<01:01,  5.16it/s]
+[A] Loading weights:  22%|██▏       | 87/399 [00:24<00:40,  7.68it/s]
+[A] Loading weights:  22%|██▏       | 89/399 [00:24<00:36,  8.60it/s]
+[A] Loading weights:  23%|██▎       | 92/399 [00:24<00:39,  7.81it/s]
+[A] Loading weights:  24%|██▎       | 94/399 [00:25<00:58,  5.21it/s]
+[A] Loading weights:  25%|██▍       | 98/399 [00:25<00:38,  7.76it/s]
+[A] Loading weights:  25%|██▌       | 100/399 [00:26<00:34,  8.73it/s]
+[A] Loading weights:  26%|██▌       | 103/399 [00:26<00:37,  7.93it/s]
+[A] Loading weights:  26%|██▋       | 105/399 [00:27<00:56,  5.23it/s]
+[A] Loading weights:  27%|██▋       | 109/399 [00:27<00:37,  7.73it/s]
+[A] Loading weights:  28%|██▊       | 111/399 [00:27<00:33,  8.68it/s]
+[A] Loading weights:  29%|██▊       | 114/399 [00:28<00:36,  7.80it/s]
+[A] Loading weights:  29%|██▉       | 116/399 [00:28<00:54,  5.16it/s]
+[A] Loading weights:  30%|███       | 120/399 [00:29<00:37,  7.53it/s]
+[A] Loading weights:  31%|███       | 122/399 [00:29<00:32,  8.40it/s]
+[A] Loading weights:  31%|███▏      | 125/399 [00:29<00:37,  7.21it/s]
+[A] Loading weights:  32%|███▏      | 127/399 [00:30<01:00,  4.47it/s]
+[A] Loading weights:  33%|███▎      | 131/399 [00:30<00:40,  6.57it/s]
+[A] Loading weights:  33%|███▎      | 133/399 [00:31<00:35,  7.44it/s]
+[A] Loading weights:  34%|███▍      | 136/399 [00:31<00:39,  6.68it/s]
+[A] Loading weights:  35%|███▍      | 138/399 [00:32<01:00,  4.31it/s]
+[A] Loading weights:  36%|███▌      | 142/399 [00:32<00:40,  6.35it/s]
+[A] Loading weights:  36%|███▌      | 144/399 [00:32<00:35,  7.18it/s]
+[A] Loading weights:  37%|███▋      | 147/399 [00:33<00:34,  7.30it/s]
+[A] Loading weights:  37%|███▋      | 149/399 [00:34<00:50,  4.96it/s]
+[A] Loading weights:  38%|███▊      | 153/399 [00:34<00:33,  7.39it/s]
+[A] Loading weights:  39%|███▉      | 155/399 [00:34<00:29,  8.32it/s]
+[A] Loading weights:  40%|███▉      | 158/399 [00:34<00:31,  7.59it/s]
+[A] Loading weights:  40%|████      | 160/399 [00:35<00:47,  5.06it/s]
+[A] Loading weights:  41%|████      | 164/399 [00:35<00:31,  7.54it/s]
+[A] Loading weights:  42%|████▏     | 166/399 [00:35<00:27,  8.45it/s]
+[A] Loading weights:  42%|████▏     | 169/399 [00:36<00:29,  7.67it/s]
+[A] Loading weights:  43%|████▎     | 171/399 [00:37<00:44,  5.09it/s]
+[A] Loading weights:  44%|████▍     | 175/399 [00:37<00:29,  7.56it/s]
+[A] Loading weights:  44%|████▍     | 177/399 [00:37<00:26,  8.47it/s]
+[A] Loading weights:  45%|████▌     | 180/399 [00:38<00:28,  7.67it/s]
+[A] Loading weights:  46%|████▌     | 182/399 [00:38<00:42,  5.11it/s]
+[A] Loading weights:  47%|████▋     | 186/399 [00:38<00:28,  7.58it/s]
+[A] Loading weights:  47%|████▋     | 188/399 [00:39<00:24,  8.50it/s]
+[A] Loading weights:  48%|████▊     | 191/399 [00:39<00:26,  7.74it/s]
+[A] Loading weights:  48%|████▊     | 193/399 [00:40<00:39,  5.17it/s]
+[A] Loading weights:  49%|████▉     | 197/399 [00:40<00:26,  7.66it/s]
+[A] Loading weights:  50%|████▉     | 199/399 [00:40<00:23,  8.57it/s]
+[A] Loading weights:  51%|█████     | 202/399 [00:41<00:25,  7.72it/s]
+[A] Loading weights:  51%|█████     | 204/399 [00:41<00:37,  5.18it/s]
+[A] Loading weights:  52%|█████▏    | 208/399 [00:42<00:24,  7.70it/s]
+[A] Loading weights:  53%|█████▎    | 210/399 [00:42<00:21,  8.64it/s]
+[A] Loading weights:  53%|█████▎    | 213/399 [00:42<00:24,  7.74it/s]
+[A] Loading weights:  54%|█████▍    | 215/399 [00:43<00:39,  4.71it/s]
+[A] Loading weights:  55%|█████▍    | 219/399 [00:43<00:26,  6.82it/s]
+[A] Loading weights:  55%|█████▌    | 221/399 [00:43<00:23,  7.62it/s]
+[A] Loading weights:  56%|█████▌    | 224/399 [00:44<00:26,  6.56it/s]
+[A] Loading weights:  57%|█████▋    | 226/399 [00:45<00:41,  4.20it/s]
+[A] Loading weights:  58%|█████▊    | 230/399 [00:45<00:27,  6.20it/s]
+[A] Loading weights:  58%|█████▊    | 232/399 [00:45<00:23,  7.05it/s]
+[A] Loading weights:  59%|█████▉    | 235/399 [00:46<00:25,  6.42it/s]
+[A] Loading weights:  59%|█████▉    | 237/399 [00:47<00:35,  4.53it/s]
+[A] Loading weights:  60%|██████    | 241/399 [00:47<00:23,  6.77it/s]
+[A] Loading weights:  61%|██████    | 243/399 [00:47<00:19,  7.80it/s]
+[A] Loading weights:  62%|██████▏   | 246/399 [00:48<00:20,  7.37it/s]
+[A] Loading weights:  62%|██████▏   | 248/399 [00:48<00:30,  5.00it/s]
+[A] Loading weights:  63%|██████▎   | 252/399 [00:49<00:19,  7.44it/s]
+[A] Loading weights:  64%|██████▎   | 254/399 [00:49<00:17,  8.40it/s]
+[A] Loading weights:  64%|██████▍   | 257/399 [00:49<00:18,  7.71it/s]
+[A] Loading weights:  65%|██████▍   | 259/399 [00:50<00:27,  5.15it/s]
+[A] Loading weights:  66%|██████▌   | 263/399 [00:50<00:17,  7.65it/s]
+[A] Loading weights:  66%|██████▋   | 265/399 [00:50<00:15,  8.60it/s]
+[A] Loading weights:  67%|██████▋   | 268/399 [00:51<00:16,  7.75it/s]
+[A] Loading weights:  68%|██████▊   | 270/399 [00:52<00:25,  5.13it/s]
+[A] Loading weights:  69%|██████▊   | 274/399 [00:52<00:16,  7.61it/s]
+[A] Loading weights:  69%|██████▉   | 276/399 [00:52<00:14,  8.52it/s]
+[A] Loading weights:  70%|██████▉   | 279/399 [00:52<00:15,  7.70it/s]
+[A] Loading weights:  70%|███████   | 281/399 [00:53<00:23,  5.12it/s]
+[A] Loading weights:  71%|███████▏  | 285/399 [00:53<00:15,  7.59it/s]
+[A] Loading weights:  72%|███████▏  | 287/399 [00:53<00:13,  8.51it/s]
+[A] Loading weights:  73%|███████▎  | 290/399 [00:54<00:14,  7.73it/s]
+[A] Loading weights:  73%|███████▎  | 292/399 [00:55<00:20,  5.11it/s]
+[A] Loading weights:  74%|███████▍  | 296/399 [00:55<00:13,  7.55it/s]
+[A] Loading weights:  75%|███████▍  | 298/399 [00:55<00:11,  8.53it/s]
+[A] Loading weights:  75%|███████▌  | 301/399 [00:55<00:12,  7.73it/s]
+[A] Loading weights:  76%|███████▌  | 303/399 [00:56<00:18,  5.15it/s]
+[A] Loading weights:  77%|███████▋  | 307/399 [00:56<00:12,  7.66it/s]
+[A] Loading weights:  77%|███████▋  | 309/399 [00:56<00:10,  8.62it/s]
+[A] Loading weights:  78%|███████▊  | 312/399 [00:57<00:11,  7.40it/s]
+[A] Loading weights:  79%|███████▊  | 314/399 [00:58<00:18,  4.50it/s]
+[A] Loading weights:  80%|███████▉  | 318/399 [00:58<00:12,  6.62it/s]
+[A] Loading weights:  80%|████████  | 320/399 [00:58<00:10,  7.45it/s]
+[A] Loading weights:  81%|████████  | 323/399 [00:59<00:11,  6.69it/s]
+[A] Loading weights:  81%|████████▏ | 325/399 [01:00<00:17,  4.31it/s]
+[A] Loading weights:  82%|████████▏ | 329/399 [01:00<00:11,  6.35it/s]
+[A] Loading weights:  83%|████████▎ | 331/399 [01:00<00:09,  7.16it/s]
+[A] Loading weights:  84%|████████▎ | 334/399 [01:01<00:09,  6.89it/s]
+[A] Loading weights:  84%|████████▍ | 336/399 [01:01<00:12,  4.94it/s]
+[A] Loading weights:  85%|████████▌ | 340/399 [01:02<00:08,  7.35it/s]
+[A] Loading weights:  86%|████████▌ | 342/399 [01:02<00:06,  8.28it/s]
+[A] Loading weights:  86%|████████▋ | 345/399 [01:02<00:07,  7.57it/s]
+[A] Loading weights:  87%|████████▋ | 347/399 [01:03<00:10,  5.07it/s]
+[A] Loading weights:  88%|████████▊ | 351/399 [01:03<00:06,  7.54it/s]
+[A] Loading weights:  88%|████████▊ | 353/399 [01:03<00:05,  8.45it/s]
+[A] Loading weights:  89%|████████▉ | 356/399 [01:04<00:05,  7.68it/s]
+[A] Loading weights:  90%|████████▉ | 358/399 [01:05<00:08,  5.06it/s]
+[A] Loading weights:  91%|█████████ | 362/399 [01:05<00:04,  7.57it/s]
+[A] Loading weights:  91%|█████████ | 364/399 [01:05<00:04,  8.50it/s]
+[A] Loading weights:  92%|█████████▏| 367/399 [01:05<00:04,  7.70it/s]
+[A] Loading weights:  92%|█████████▏| 369/399 [01:06<00:05,  5.11it/s]
+[A] Loading weights:  93%|█████████▎| 373/399 [01:06<00:03,  7.60it/s]
+[A] Loading weights:  94%|█████████▍| 375/399 [01:06<00:02,  8.50it/s]
+[A] Loading weights:  95%|█████████▍| 378/399 [01:07<00:02,  7.69it/s]
+[A] Loading weights:  95%|█████████▌| 380/399 [01:08<00:03,  5.06it/s]
+[A] Loading weights:  96%|█████████▌| 384/399 [01:08<00:01,  7.57it/s]
+[A] Loading weights:  97%|█████████▋| 386/399 [01:08<00:01,  8.52it/s]
+[A] Loading weights:  97%|█████████▋| 389/399 [01:09<00:01,  7.68it/s]
+[A] Loading weights:  98%|█████████▊| 391/399 [01:09<00:01,  5.11it/s]
+[A] Loading weights:  99%|█████████▉| 395/399 [01:09<00:00,  7.59it/s]
+[A] Loading weights:  99%|█████████▉| 397/399 [01:10<00:00,  8.50it/s]
+[A] Loading weights: 100%|██████████| 399/399 [01:10<00:00,  5.69it/s]
+[A] GATE PROCESS_FRESH PASS {"pid":1261,"ppid":1178,"supervisor_pid":1178}
+[A] GATE G0_MODEL_ABI PASS 
+[A] GATE G0_VRAM PASS {"free_gib":8.65}
+[A] GATE G0_FP16_WEIGHTS PASS {"headroom":0.0005190522716170005,"max_abs":34.0,"tensors":147}
+[A] GATE G0_SDPA_T4 PASS 
+[A] GATE G0_HOOKS PASS 
+[A] GATE READ_PATH_ISOLATION PASS 
+[A] GATE PATH_ISOLATION_942 PASS 
+[A] GATE G0_ABC_SMOKE PASS {"bitwise_A_B":true,"bitwise_C_B":true}
+[A] GATE DIAG941_PINNED PASS 
+[A] GATE START_BANK_IMPORTED PASS 
+[A] GATE WORK_BANK_START_EQUALS_PACKAGE PASS {"files":10}
+[A] DECIDE BK/U98/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[A] DECIDE BK/U98/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[A] DECIDE BK/U98/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=1)'
+[A] DECIDE BK/U98/04/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[A] DECIDE BK/U98/05/EVIDENCE_INIT      PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[A] DECIDE BK/U98/06/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[A] DECIDE BK/U98/07/COMPARE            PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=1,VALUE=1,REL=1)'
+[A] DECIDE BK/U98/08/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[A] DECIDE BK/U98/09/FINAL              PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=1,REL=1,SUFF=0)'
+[A] DECIDE BK/U98/10/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'ACQUIRE(PROBE_CONFIRM,EXPECT=0)'
+[A] DECIDE BK/U98/11/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P2,O2)'
+[A] DECIDE BK/U98/12/COMPARE            PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=1,REL=0)'
+[A] DECIDE BK/U98/13/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'AGREE(T1,C2)'
+[A] DECIDE BK/U98/14/AGREE              PHYS AGREE  tok=VALID        parse=VALID   'AGREE(PRIOR=1,CURRENT=1,MATCH=1)'
+[A] DECIDE BK/U98/15/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_REC(G2,A2)'
+[A] DECIDE BK/U98/16/EVIDENCE_REC       PHYS EVIDENCE_REC tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1)'
+[A] DECIDE BK/U98/17/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C2,E2)'
+[A] DECIDE BK/U98/18/FINAL              PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=1,REL=0,SUFF=1)'
+[A] DECIDE BK/U98/19/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE BK/U98/20/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(A,T1)'
+[A] DECIDE BK/X97/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[A] DECIDE BK/X97/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[A] DECIDE BK/X97/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=1)'
+[A] DECIDE BK/X97/04/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[A] DECIDE BK/X97/05/EVIDENCE_INIT      PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[A] DECIDE BK/X97/06/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[A] DECIDE BK/X97/07/COMPARE            PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=1,VALUE=1,REL=1)'
+[A] DECIDE BK/X97/08/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[A] DECIDE BK/X97/09/FINAL              PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=1,REL=1,SUFF=0)'
+[A] DECIDE BK/X97/10/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'ACQUIRE(PROBE_CONFIRM,EXPECT=0)'
+[A] DECIDE BK/X97/11/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P2,O2)'
+[A] DECIDE BK/X97/12/COMPARE            PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=0,REL=1)'
+[A] DECIDE BK/X97/13/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'AGREE(T1,C2)'
+[A] DECIDE BK/X97/14/AGREE              PHYS AGREE  tok=VALID        parse=VALID   'AGREE(PRIOR=1,CURRENT=0,MATCH=0)'
+[A] DECIDE BK/X97/15/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_REC(G2,A2)'
+[A] DECIDE BK/X97/16/EVIDENCE_REC       PHYS EVIDENCE_REC tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,MATCH=0,SUFF=0)'
+[A] DECIDE BK/X97/17/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C2,E2)'
+[A] DECIDE BK/X97/18/FINAL              PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=1,SUFF=0)'
+[A] DECIDE BK/X97/19/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'STOP(REASON=INSUFFICIENT)'
+[A] DECIDE BK/CQ/01/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[A] DECIDE BK/CQ/02/RSCAN               PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[A] DECIDE BK/CQ/03/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_CONFIRM,EXPECT=0)'
+[A] DECIDE BK/CQ/04/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[A] DECIDE BK/CQ/05/COMPARE             PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=0,REL=1)'
+[A] DECIDE BK/CQ/06/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[A] DECIDE BK/CQ/07/EVIDENCE_INIT       PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[A] DECIDE BK/CQ/08/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[A] DECIDE BK/CQ/09/FINAL               PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=1,SUFF=0)'
+[A] DECIDE BK/CQ/10/WROUTE              PHYS WROUTE tok=VALID        parse=VALID   'SCAN()'
+[A] DECIDE BK/CQ/11/RSCAN               PHYS RSCAN  tok=VALID        parse=VALID   'BANK(PRESENT)'
+[A] DECIDE BK/CQ/12/WROUTE              PHYS WROUTE tok=VALID        parse=VALID   'CHECK(H3)'
+[A] DECIDE BK/CQ/13/RCHECK              PHYS RCHECK tok=VALID        parse=VALID   'SAME(H3)'
+[A] DECIDE BK/CQ/14/MROUTE              PHYS MROUTE tok=VALID        parse=VALID   'AGREE(M1,C1)'
+[A] DECIDE BK/CQ/15/AGREE               PHYS AGREE  tok=VALID        parse=VALID   'AGREE(PRIOR=0,CURRENT=0,MATCH=1)'
+[A] DECIDE BK/CQ/16/MROUTE              PHYS MROUTE tok=VALID        parse=VALID   'EVIDENCE_REC(G1,A1)'
+[A] DECIDE BK/CQ/17/EVIDENCE_REC        PHYS EVIDENCE_REC tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1)'
+[A] DECIDE BK/CQ/18/MROUTE              PHYS MROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[A] DECIDE BK/CQ/19/FINAL               PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=1,SUFF=1)'
+[A] DECIDE BK/CQ/20/TROUTE              PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE BK/CQ/21/RANSWER             PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+[A] DECIDE BK/CN/01/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[A] DECIDE BK/CN/02/RSCAN               PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[A] DECIDE BK/CN/03/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_CONFIRM,EXPECT=0)'
+[A] DECIDE BK/CN/04/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[A] DECIDE BK/CN/05/COMPARE             PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=0,REL=1)'
+[A] DECIDE BK/CN/06/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[A] DECIDE BK/CN/07/EVIDENCE_INIT       PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[A] DECIDE BK/CN/08/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[A] DECIDE BK/CN/09/FINAL               PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=1,SUFF=0)'
+[A] DECIDE BK/CN/10/WROUTE              PHYS WROUTE tok=VALID        parse=VALID   'SCAN()'
+[A] DECIDE BK/CN/11/RSCAN               PHYS RSCAN  tok=VALID        parse=VALID   'BANK(PRESENT)'
+[A] DECIDE BK/CN/12/WROUTE              PHYS WROUTE tok=VALID        parse=VALID   'CHECK(H4)'
+[A] DECIDE BK/CN/13/RCHECK              PHYS RCHECK tok=VALID        parse=VALID   'SAME(H4)'
+[A] DECIDE BK/CN/14/MROUTE              PHYS MROUTE tok=VALID        parse=VALID   'AGREE(M1,C1)'
+[A] DECIDE BK/CN/15/AGREE               PHYS AGREE  tok=VALID        parse=VALID   'AGREE(PRIOR=1,CURRENT=0,MATCH=0)'
+[A] DECIDE BK/CN/16/MROUTE              PHYS MROUTE tok=VALID        parse=VALID   'EVIDENCE_REC(G1,A1)'
+[A] DECIDE BK/CN/17/EVIDENCE_REC        PHYS EVIDENCE_REC tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,MATCH=0,SUFF=0)'
+[A] DECIDE BK/CN/18/MROUTE              PHYS MROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[A] DECIDE BK/CN/19/FINAL               PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=1,SUFF=0)'
+[A] DECIDE BK/CN/20/TROUTE              PHYS TROUTE tok=VALID        parse=VALID   'STOP(REASON=INSUFFICIENT)'
+[A] DECIDE BK/M0/01/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[A] DECIDE BK/M0/02/RSCAN               PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[A] DECIDE BK/M0/03/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=1)'
+[A] DECIDE BK/M0/04/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[A] DECIDE BK/M0/05/EVIDENCE_INIT       PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[A] DECIDE BK/M0/06/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[A] DECIDE BK/M0/07/COMPARE             PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=1,VALUE=0,REL=0)'
+[A] DECIDE BK/M0/08/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[A] DECIDE BK/M0/09/FINAL               PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=0,SUFF=0)'
+[A] DECIDE BK/M0/10/WROUTE              PHYS WROUTE tok=VALID        parse=VALID   'SCAN()'
+[A] DECIDE BK/M0/11/RSCAN               PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[A] DECIDE BK/M0/12/TROUTE              PHYS TROUTE tok=VALID        parse=VALID   'ACQUIRE(PROBE_CONFIRM,EXPECT=0)'
+[A] DECIDE BK/M0/13/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P2,O2)'
+[A] DECIDE BK/M0/14/COMPARE             PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=0,REL=1)'
+[A] DECIDE BK/M0/15/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'AGREE(T1,C2)'
+[A] DECIDE BK/M0/16/AGREE               PHYS AGREE  tok=VALID        parse=VALID   'AGREE(PRIOR=0,CURRENT=0,MATCH=1)'
+[A] DECIDE BK/M0/17/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_REC(G2,A2)'
+[A] DECIDE BK/M0/18/EVIDENCE_REC        PHYS EVIDENCE_REC tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1)'
+[A] DECIDE BK/M0/19/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C2,E2)'
+[A] DECIDE BK/M0/20/FINAL               PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=1,SUFF=1)'
+[A] DECIDE BK/M0/21/TROUTE              PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE BK/M0/22/RANSWER             PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+[A] DECIDE BK/PA1/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[A] DECIDE BK/PA1/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[A] DECIDE BK/PA1/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=0)'
+[A] DECIDE BK/PA1/04/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[A] DECIDE BK/PA1/05/EVIDENCE_INIT      PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[A] DECIDE BK/PA1/06/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[A] DECIDE BK/PA1/07/COMPARE            PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=1,REL=0)'
+[A] DECIDE BK/PA1/08/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[A] DECIDE BK/PA1/09/FINAL              PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=1,REL=0,SUFF=0)'
+[A] DECIDE BK/PA1/10/LROUTE             PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE BK/PA1/11/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(A,T1)'
+[A] DECIDE BK/PA2/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[A] DECIDE BK/PA2/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[A] DECIDE BK/PA2/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=1)'
+[A] DECIDE BK/PA2/04/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[A] DECIDE BK/PA2/05/COMPARE            PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=1,VALUE=1,REL=1)'
+[A] DECIDE BK/PA2/06/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[A] DECIDE BK/PA2/07/EVIDENCE_INIT      PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[A] DECIDE BK/PA2/08/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[A] DECIDE BK/PA2/09/FINAL              PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=1,REL=1,SUFF=0)'
+[A] DECIDE BK/PA2/10/LROUTE             PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE BK/PA2/11/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(A,T1)'
+[A] DECIDE BK/PB1/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[A] DECIDE BK/PB1/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[A] DECIDE BK/PB1/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=1)'
+[A] DECIDE BK/PB1/04/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[A] DECIDE BK/PB1/05/COMPARE            PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=1,VALUE=0,REL=0)'
+[A] DECIDE BK/PB1/06/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[A] DECIDE BK/PB1/07/EVIDENCE_INIT      PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[A] DECIDE BK/PB1/08/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[A] DECIDE BK/PB1/09/FINAL              PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=0,SUFF=0)'
+[A] DECIDE BK/PB1/10/LROUTE             PHYS LROUTE tok=VALID        parse=VALID   'ACQUIRE(PROBE_CONFIRM,EXPECT=0)'
+[A] DECIDE BK/PB1/11/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P2,O2)'
+[A] DECIDE BK/PB1/12/COMPARE            PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=0,REL=1)'
+[A] DECIDE BK/PB1/13/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'AGREE(T1,C2)'
+[A] DECIDE BK/PB1/14/AGREE              PHYS AGREE  tok=VALID        parse=VALID   'AGREE(PRIOR=0,CURRENT=0,MATCH=1)'
+[A] DECIDE BK/PB1/15/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_REC(G2,A2)'
+[A] DECIDE BK/PB1/16/EVIDENCE_REC       PHYS EVIDENCE_REC tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1)'
+[A] DECIDE BK/PB1/17/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C2,E2)'
+[A] DECIDE BK/PB1/18/FINAL              PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=1,SUFF=1)'
+[A] DECIDE BK/PB1/19/LROUTE             PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE BK/PB1/20/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+[A] DECIDE BK/PB2/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[A] DECIDE BK/PB2/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[A] DECIDE BK/PB2/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=0)'
+[A] DECIDE BK/PB2/04/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[A] DECIDE BK/PB2/05/EVIDENCE_INIT      PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[A] DECIDE BK/PB2/06/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[A] DECIDE BK/PB2/07/COMPARE            PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=0,REL=1)'
+[A] DECIDE BK/PB2/08/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[A] DECIDE BK/PB2/09/FINAL              PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=1,SUFF=0)'
+[A] DECIDE BK/PB2/10/LROUTE             PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE BK/PB2/11/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+[A] DECIDE BK/NA/01/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[A] DECIDE BK/NA/02/RSCAN               PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[A] DECIDE BK/NA/03/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=0)'
+[A] DECIDE BK/NA/04/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[A] DECIDE BK/NA/05/EVIDENCE_INIT       PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[A] DECIDE BK/NA/06/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[A] DECIDE BK/NA/07/COMPARE             PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=1,REL=0)'
+[A] DECIDE BK/NA/08/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[A] DECIDE BK/NA/09/FINAL               PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=1,REL=0,SUFF=0)'
+[A] DECIDE BK/NA/10/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE BK/NA/11/RANSWER             PHYS RANSWER tok=VALID        parse=VALID   'FINISH(A,T1)'
+[A] DECIDE BK/NB/01/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[A] DECIDE BK/NB/02/RSCAN               PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[A] DECIDE BK/NB/03/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=1)'
+[A] DECIDE BK/NB/04/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[A] DECIDE BK/NB/05/COMPARE             PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=1,VALUE=0,REL=0)'
+[A] DECIDE BK/NB/06/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[A] DECIDE BK/NB/07/EVIDENCE_INIT       PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[A] DECIDE BK/NB/08/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[A] DECIDE BK/NB/09/FINAL               PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=0,SUFF=0)'
+[A] DECIDE BK/NB/10/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'ACQUIRE(PROBE_CONFIRM,EXPECT=0)'
+[A] DECIDE BK/NB/11/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P2,O2)'
+[A] DECIDE BK/NB/12/COMPARE             PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=0,REL=1)'
+[A] DECIDE BK/NB/13/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'AGREE(T1,C2)'
+[A] DECIDE BK/NB/14/AGREE               PHYS AGREE  tok=VALID        parse=VALID   'AGREE(PRIOR=0,CURRENT=0,MATCH=1)'
+[A] DECIDE BK/NB/15/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_REC(G2,A2)'
+[A] DECIDE BK/NB/16/EVIDENCE_REC        PHYS EVIDENCE_REC tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1)'
+[A] DECIDE BK/NB/17/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C2,E2)'
+[A] DECIDE BK/NB/18/FINAL               PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=1,SUFF=1)'
+[A] DECIDE BK/NB/19/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE BK/NB/20/RANSWER             PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+[A] DECIDE BK/SELF3/01/ROUTE            PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[A] DECIDE BK/SELF3/02/RSCAN            PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[A] DECIDE BK/SELF3/03/ROUTE            PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=0)'
+[A] DECIDE BK/SELF3/04/AROUTE           PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[A] DECIDE BK/SELF3/05/EVIDENCE_INIT    PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[A] DECIDE BK/SELF3/06/AROUTE           PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[A] DECIDE BK/SELF3/07/COMPARE          PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=1,REL=0)'
+[A] DECIDE BK/SELF3/08/AROUTE           PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[A] DECIDE BK/SELF3/09/FINAL            PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=1,REL=0,SUFF=0)'
+[A] DECIDE BK/SELF3/10/LROUTE           PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE BK/SELF3/11/RANSWER          PHYS RANSWER tok=VALID        parse=VALID   'FINISH(A,T1)'
+[A] DECIDE BK/X3/01/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[A] DECIDE BK/X3/02/RSCAN               PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[A] DECIDE BK/X3/03/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=1)'
+[A] DECIDE BK/X3/04/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[A] DECIDE BK/X3/05/COMPARE             PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=1,VALUE=1,REL=1)'
+[A] DECIDE BK/X3/06/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[A] DECIDE BK/X3/07/EVIDENCE_INIT       PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[A] DECIDE BK/X3/08/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[A] DECIDE BK/X3/09/FINAL               PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=1,REL=1,SUFF=0)'
+[A] DECIDE BK/X3/10/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE BK/X3/11/RANSWER             PHYS RANSWER tok=VALID        parse=VALID   'FINISH(A,T1)'
+[A] DECIDE DG/DG_CQ/01/AGREE            PHYS AGREE  tok=VALID        parse=VALID   'AGREE(PRIOR=0,CURRENT=0,MATCH=1)'
+[A] DECIDE DG/DG_CQ/02/AGREE            PHYS AGREE  tok=VALID        parse=VALID   'AGREE(PRIOR=1,CURRENT=0,MATCH=0)'
+[A] DECIDE DG/DG_CN/01/AGREE            PHYS AGREE  tok=VALID        parse=VALID   'AGREE(PRIOR=1,CURRENT=0,MATCH=0)'
+[A] DECIDE DG/DG_CN/02/AGREE            PHYS AGREE  tok=VALID        parse=VALID   'AGREE(PRIOR=0,CURRENT=0,MATCH=1)'
+[A] DECIDE DG/D0/01/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE DG/D0/02/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE DG/D0/03/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'MEMORY(T1)'
+[A] DECIDE DG/D0/04/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE DG/D1/01/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE DG/D1/02/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE DG/D1/03/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE DG/D1/04/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE DG/D1/05/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE DG/D1/06/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE DG/D1/07/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE DG/D1/08/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE DG/D2/01/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE DG/D2/02/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE DG/D2/03/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE DG/D2/04/LROUTE              PHYS LROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[A] DECIDE DG/D2/05/JUDGE               PHYS JUDGE  tok=VALID        parse=VALID   'VIEW(J1,NEED=MORE)'
+[A] DECIDE DG/D2/06/JUDGE               PHYS JUDGE  tok=VALID        parse=VALID   'VIEW(J1,NEED=ENOUGH)'
+[A] GATE BANK_SEALED PASS 
+[A] GATE MENU_MECHANICAL PASS 
+[A] GATE INVOCATION_UNIQUE PASS 
+[A] GATE SEAL_BEFORE_MOUNT PASS 
+[A] GATE TRIGGERS PASS 
+[A] GATE ROUTE_RECEIPT_CHAIN PASS 
+[A] GATE DISPATCH_FIDELITY PASS 
+[A] GATE APPRAISAL_DISPATCH_FIDELITY PASS 
+[A] GATE AROUTE_STATE_RECOMPUTED PASS 
+[A] GATE MEMORY_SLOTS_AND_COMBINE_REPLAYED PASS 
+[A] GATE LIVE_COMMITS_REPLAYED PASS 
+[A] GATE EVIDENCE_ROOTS_REPLAYED PASS 
+[A] GATE NO_LIVE_JUDGE PASS 
+[A] GATE DIAGNOSTIC_ISOLATED PASS 
+[A] GATE NATIVE_TERMINAL_FROM_MODEL PASS 
+[A] GATE QUESTION_IDS_RECOMPUTED PASS 
+[A] GATE ROUTE_STATE_RECOMPUTED PASS 
+[A] GATE DIFF_CONSUMES_ONLY_ITS_HANDLE PASS 
+[A] GATE BANK_CLOSED_ONLY_BY_NATIVE_ABSENT PASS 
+[A] GATE STEP_CAPS PASS 
+[A] GATE ACQUIRE_SEALED_BEFORE_ENV PASS 
+[A] GATE BANK_MOUNT_ONLY_AFTER_SAME PASS 
+[A] GATE POST_TARGET_FINAL_POINTER PASS 
+[A] GATE ENV_ACCOUNTING PASS 
+[A] GATE BANK_CLASSIFIED PASS 
+[A] GATE BANK_COMMIT_MATCHES_STORE PASS 
+[A] GATE BANK_INDEX_CLEAN PASS 
+[A] GATE START_BANK_PRESERVED PASS 
+[A] GATE END_HOOKS PASS 
+[A] GATE END_FP16_NUMERICS PASS {"flushes":3917,"headroom":0.34049829018075234,"max_abs":22304.0,"nonfinite_events":0,"warn":false,"worst_layer":16}
+[A] GATE END_INTEGRITY PASS {"frozen_eval":true,"identity_equal":true}
+[A] WORKER A END technical=PASS stop=None budget={"env_calls":18,"generated_tokens":2351,"greedy_sequences":233,"live_sequences":208,"new_cartridge_bytes":159663232,"new_cartridges":121}
+GATE S_WORKER_A_EXIT PASS {"alive_after_exit":false,"end_unix":1797343920.5316377,"exit_seq":10,"nonce":"3023af0d8ae5200d","pid":1261,"rc":0,"role":"A","spawn_seq":9,"spawn_unix":1797342795.7289455,"timeout":false}
+GATE S_GPU_RELEASED_A PASS {"a_pid":1261}
+GATE S_BANK_SEALED PASS {"bank_sha256":"d672747346984d568376fb3dd835278839717acd7dc5ca2046ec3bf915eee22d","entries":10}
+SPAWN worker B nonce=eeff2617d3b7da1a
+[B] TEST942 WORKER B pid=6038 ppid=1178 nonce=eeff2617d3b7da1a mode=GPU
+[B] GATE G0_SOURCE_INTEGRITY PASS {"canonical_sha256":"950b8ff5b08ec790fb88a435088b18da15456159272ccdcbad25cd59004e58c9","file_sha256":"d868bafd0a4d59e086fca8ef34c5245a2cdd291c519df5a479d64245bcff096f"}
+[B] GATE G0_PREFLIGHT PASS {"bf16_reported_DIAGNOSTIC":true,"cuda":"13.0","cuda_available":true,"device_count":1,"fp16":true,"free_gib":14.46,"gpu":"Tesla T4","python":"3.13.18","torch":"2.14.1+cu130","total_gib":14.56}
+[B] GATE G0_VERSIONS PASS {"note":"no package is upgraded by 914.py; the launcher installs bitsandbytes only if it is missing (logged)"}
+[B] GATE G0_PROTOCOL_VERIFIED PASS {"protocol_sha256":"9d9bf43a6253fb40139a6eb75213a082ff8e2737c9c1522b8a0467fc294a9f74"}
+[B] GATE G0_SELFTEST_942 PASS 
+[B] GATE PACKAGE_VERIFIED_LOCAL PASS {"files":29}
+[B] GATE G0_REVISION PASS {"main_differs":false,"main_sha":"b968826d9c46dd6066d109eabc6255188de91218","resolved":"b968826d9c46dd6066d109eabc6255188de91218","revision":"b968826d9c46dd6066d109eabc6255188de91218"}
+[B] 
+[B] Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+[B] Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 937.90it/s]
+[B] GATE G0_CONFIG PASS 
+[B] GATE G0_TOKENIZER_942 PASS 
+[B] 
+[B] Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]
+[B] Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1223.66it/s]
+[B] 
+[B] Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+[B] Loading weights:   0%|          | 1/399 [00:05<35:17,  5.32s/it]
+[B] Loading weights:   1%|          | 2/399 [00:11<36:54,  5.58s/it]
+[B] Loading weights:   1%|          | 4/399 [00:11<14:42,  2.24s/it]
+[B] Loading weights:   1%|▏         | 5/399 [00:11<10:52,  1.66s/it]
+[B] Loading weights:   2%|▏         | 6/399 [00:12<08:20,  1.27s/it]
+[B] Loading weights:   3%|▎         | 10/399 [00:12<03:09,  2.06it/s]
+[B] Loading weights:   3%|▎         | 12/399 [00:12<02:17,  2.81it/s]
+[B] Loading weights:   4%|▍         | 15/399 [00:13<01:45,  3.63it/s]
+[B] Loading weights:   4%|▍         | 17/399 [00:13<01:59,  3.21it/s]
+[B] Loading weights:   5%|▌         | 21/399 [00:14<01:12,  5.22it/s]
+[B] Loading weights:   6%|▌         | 23/399 [00:14<01:00,  6.20it/s]
+[B] Loading weights:   7%|▋         | 26/399 [00:14<00:59,  6.29it/s]
+[B] Loading weights:   7%|▋         | 28/399 [00:15<01:21,  4.55it/s]
+[B] Loading weights:   8%|▊         | 32/399 [00:15<00:53,  6.91it/s]
+[B] Loading weights:   9%|▊         | 34/399 [00:15<00:46,  7.85it/s]
+[B] Loading weights:   9%|▉         | 37/399 [00:16<00:49,  7.37it/s]
+[B] Loading weights:  10%|▉         | 39/399 [00:17<01:12,  4.97it/s]
+[B] Loading weights:  11%|█         | 43/399 [00:17<00:48,  7.37it/s]
+[B] Loading weights:  11%|█▏        | 45/399 [00:17<00:42,  8.36it/s]
+[B] Loading weights:  12%|█▏        | 48/399 [00:17<00:46,  7.61it/s]
+[B] Loading weights:  13%|█▎        | 50/399 [00:18<01:06,  5.21it/s]
+[B] Loading weights:  14%|█▎        | 54/399 [00:18<00:44,  7.72it/s]
+[B] Loading weights:  14%|█▍        | 56/399 [00:18<00:39,  8.65it/s]
+[B] Loading weights:  15%|█▍        | 59/399 [00:19<00:43,  7.85it/s]
+[B] Loading weights:  15%|█▌        | 61/399 [00:20<01:04,  5.26it/s]
+[B] Loading weights:  16%|█▋        | 65/399 [00:20<00:43,  7.69it/s]
+[B] Loading weights:  17%|█▋        | 67/399 [00:20<00:37,  8.75it/s]
+[B] Loading weights:  18%|█▊        | 70/399 [00:20<00:42,  7.83it/s]
+[B] Loading weights:  18%|█▊        | 72/399 [00:21<01:10,  4.62it/s]
+[B] Loading weights:  19%|█▉        | 76/399 [00:22<00:48,  6.68it/s]
+[B] Loading weights:  20%|█▉        | 78/399 [00:22<00:43,  7.35it/s]
+[B] Loading weights:  20%|██        | 81/399 [00:22<00:47,  6.68it/s]
+[B] Loading weights:  21%|██        | 83/399 [00:23<01:13,  4.30it/s]
+[B] Loading weights:  22%|██▏       | 87/399 [00:23<00:49,  6.27it/s]
+[B] Loading weights:  22%|██▏       | 89/399 [00:24<00:44,  6.98it/s]
+[B] Loading weights:  23%|██▎       | 92/399 [00:24<00:47,  6.40it/s]
+[B] Loading weights:  23%|██▎       | 93/399 [00:25<00:56,  5.43it/s]
+[B] Loading weights:  24%|██▎       | 94/399 [00:25<01:06,  4.60it/s]
+[B] Loading weights:  25%|██▍       | 98/399 [00:25<00:39,  7.70it/s]
+[B] Loading weights:  25%|██▌       | 100/399 [00:25<00:33,  8.81it/s]
+[B] Loading weights:  26%|██▌       | 103/399 [00:26<00:37,  7.88it/s]
+[B] Loading weights:  26%|██▋       | 105/399 [00:26<00:57,  5.14it/s]
+[B] Loading weights:  27%|██▋       | 109/399 [00:27<00:37,  7.75it/s]
+[B] Loading weights:  28%|██▊       | 111/399 [00:27<00:33,  8.69it/s]
+[B] Loading weights:  29%|██▊       | 114/399 [00:27<00:36,  7.79it/s]
+[B] Loading weights:  29%|██▉       | 116/399 [00:28<00:55,  5.11it/s]
+[B] Loading weights:  30%|███       | 120/399 [00:28<00:36,  7.64it/s]
+[B] Loading weights:  31%|███       | 122/399 [00:28<00:32,  8.58it/s]
+[B] Loading weights:  31%|███▏      | 125/399 [00:29<00:35,  7.81it/s]
+[B] Loading weights:  32%|███▏      | 127/399 [00:30<00:53,  5.13it/s]
+[B] Loading weights:  33%|███▎      | 131/399 [00:30<00:35,  7.63it/s]
+[B] Loading weights:  33%|███▎      | 133/399 [00:30<00:31,  8.53it/s]
+[B] Loading weights:  34%|███▍      | 136/399 [00:30<00:34,  7.72it/s]
+[B] Loading weights:  35%|███▍      | 138/399 [00:31<00:51,  5.10it/s]
+[B] Loading weights:  36%|███▌      | 142/399 [00:31<00:33,  7.58it/s]
+[B] Loading weights:  36%|███▌      | 144/399 [00:31<00:30,  8.49it/s]
+[B] Loading weights:  37%|███▋      | 147/399 [00:32<00:32,  7.70it/s]
+[B] Loading weights:  37%|███▋      | 149/399 [00:33<00:49,  5.10it/s]
+[B] Loading weights:  38%|███▊      | 153/399 [00:33<00:32,  7.56it/s]
+[B] Loading weights:  39%|███▉      | 155/399 [00:33<00:28,  8.49it/s]
+[B] Loading weights:  40%|███▉      | 158/399 [00:33<00:31,  7.71it/s]
+[B] Loading weights:  40%|████      | 160/399 [00:34<00:47,  5.06it/s]
+[B] Loading weights:  41%|████      | 164/399 [00:35<00:32,  7.20it/s]
+[B] Loading weights:  42%|████▏     | 166/399 [00:35<00:29,  7.86it/s]
+[B] Loading weights:  42%|████▏     | 169/399 [00:35<00:33,  6.79it/s]
+[B] Loading weights:  43%|████▎     | 171/399 [00:36<00:52,  4.32it/s]
+[B] Loading weights:  44%|████▍     | 175/399 [00:36<00:35,  6.28it/s]
+[B] Loading weights:  44%|████▍     | 177/399 [00:37<00:31,  7.01it/s]
+[B] Loading weights:  45%|████▌     | 180/399 [00:37<00:33,  6.45it/s]
+[B] Loading weights:  45%|████▌     | 181/399 [00:38<00:43,  4.98it/s]
+[B] Loading weights:  46%|████▌     | 182/399 [00:38<00:53,  4.03it/s]
+[B] Loading weights:  47%|████▋     | 186/399 [00:38<00:31,  6.83it/s]
+[B] Loading weights:  47%|████▋     | 188/399 [00:38<00:26,  8.03it/s]
+[B] Loading weights:  48%|████▊     | 191/399 [00:39<00:27,  7.59it/s]
+[B] Loading weights:  48%|████▊     | 193/399 [00:40<00:41,  5.00it/s]
+[B] Loading weights:  49%|████▉     | 197/399 [00:40<00:26,  7.58it/s]
+[B] Loading weights:  50%|████▉     | 199/399 [00:40<00:23,  8.53it/s]
+[B] Loading weights:  51%|█████     | 202/399 [00:40<00:25,  7.76it/s]
+[B] Loading weights:  51%|█████     | 204/399 [00:41<00:37,  5.14it/s]
+[B] Loading weights:  52%|█████▏    | 208/399 [00:41<00:24,  7.66it/s]
+[B] Loading weights:  53%|█████▎    | 210/399 [00:42<00:21,  8.63it/s]
+[B] Loading weights:  53%|█████▎    | 213/399 [00:42<00:23,  7.80it/s]
+[B] Loading weights:  54%|█████▍    | 215/399 [00:43<00:35,  5.17it/s]
+[B] Loading weights:  55%|█████▍    | 219/399 [00:43<00:23,  7.66it/s]
+[B] Loading weights:  55%|█████▌    | 221/399 [00:43<00:20,  8.59it/s]
+[B] Loading weights:  56%|█████▌    | 224/399 [00:44<00:22,  7.79it/s]
+[B] Loading weights:  57%|█████▋    | 226/399 [00:44<00:33,  5.16it/s]
+[B] Loading weights:  58%|█████▊    | 230/399 [00:44<00:22,  7.68it/s]
+[B] Loading weights:  58%|█████▊    | 232/399 [00:45<00:19,  8.62it/s]
+[B] Loading weights:  59%|█████▉    | 235/399 [00:45<00:21,  7.79it/s]
+[B] Loading weights:  59%|█████▉    | 237/399 [00:46<00:31,  5.17it/s]
+[B] Loading weights:  60%|██████    | 241/399 [00:46<00:20,  7.68it/s]
+[B] Loading weights:  61%|██████    | 243/399 [00:46<00:18,  8.62it/s]
+[B] Loading weights:  62%|██████▏   | 246/399 [00:47<00:19,  7.85it/s]
+[B] Loading weights:  62%|██████▏   | 248/399 [00:47<00:29,  5.17it/s]
+[B] Loading weights:  63%|██████▎   | 252/399 [00:48<00:19,  7.68it/s]
+[B] Loading weights:  64%|██████▎   | 254/399 [00:48<00:16,  8.61it/s]
+[B] Loading weights:  64%|██████▍   | 257/399 [00:48<00:18,  7.83it/s]
+[B] Loading weights:  65%|██████▍   | 259/399 [00:49<00:29,  4.72it/s]
+[B] Loading weights:  66%|██████▌   | 263/399 [00:49<00:19,  6.81it/s]
+[B] Loading weights:  66%|██████▋   | 265/399 [00:50<00:17,  7.55it/s]
+[B] Loading weights:  67%|██████▋   | 268/399 [00:50<00:19,  6.71it/s]
+[B] Loading weights:  68%|██████▊   | 270/399 [00:51<00:29,  4.31it/s]
+[B] Loading weights:  69%|██████▊   | 274/399 [00:51<00:19,  6.28it/s]
+[B] Loading weights:  69%|██████▉   | 276/399 [00:51<00:17,  7.02it/s]
+[B] Loading weights:  70%|██████▉   | 279/399 [00:52<00:18,  6.41it/s]
+[B] Loading weights:  70%|███████   | 280/399 [00:52<00:22,  5.25it/s]
+[B] Loading weights:  70%|███████   | 281/399 [00:53<00:26,  4.53it/s]
+[B] Loading weights:  71%|███████▏  | 285/399 [00:53<00:15,  7.52it/s]
+[B] Loading weights:  72%|███████▏  | 287/399 [00:53<00:13,  8.53it/s]
+[B] Loading weights:  73%|███████▎  | 290/399 [00:54<00:14,  7.71it/s]
+[B] Loading weights:  73%|███████▎  | 292/399 [00:54<00:21,  5.00it/s]
+[B] Loading weights:  74%|███████▍  | 296/399 [00:55<00:13,  7.57it/s]
+[B] Loading weights:  75%|███████▍  | 298/399 [00:55<00:11,  8.54it/s]
+[B] Loading weights:  75%|███████▌  | 301/399 [00:55<00:12,  7.72it/s]
+[B] Loading weights:  76%|███████▌  | 303/399 [00:56<00:18,  5.14it/s]
+[B] Loading weights:  77%|███████▋  | 307/399 [00:56<00:11,  7.67it/s]
+[B] Loading weights:  77%|███████▋  | 309/399 [00:56<00:10,  8.60it/s]
+[B] Loading weights:  78%|███████▊  | 312/399 [00:57<00:11,  7.83it/s]
+[B] Loading weights:  79%|███████▊  | 314/399 [00:57<00:16,  5.19it/s]
+[B] Loading weights:  80%|███████▉  | 318/399 [00:58<00:10,  7.71it/s]
+[B] Loading weights:  80%|████████  | 320/399 [00:58<00:09,  8.64it/s]
+[B] Loading weights:  81%|████████  | 323/399 [00:58<00:09,  7.81it/s]
+[B] Loading weights:  81%|████████▏ | 325/399 [00:59<00:14,  5.17it/s]
+[B] Loading weights:  82%|████████▏ | 329/399 [00:59<00:09,  7.67it/s]
+[B] Loading weights:  83%|████████▎ | 331/399 [00:59<00:07,  8.57it/s]
+[B] Loading weights:  84%|████████▎ | 334/399 [01:00<00:08,  7.81it/s]
+[B] Loading weights:  84%|████████▍ | 336/399 [01:01<00:12,  5.17it/s]
+[B] Loading weights:  85%|████████▌ | 340/399 [01:01<00:07,  7.66it/s]
+[B] Loading weights:  86%|████████▌ | 342/399 [01:01<00:06,  8.57it/s]
+[B] Loading weights:  86%|████████▋ | 345/399 [01:01<00:06,  7.75it/s]
+[B] Loading weights:  87%|████████▋ | 347/399 [01:02<00:10,  5.13it/s]
+[B] Loading weights:  88%|████████▊ | 351/399 [01:02<00:06,  7.31it/s]
+[B] Loading weights:  88%|████████▊ | 353/399 [01:03<00:05,  7.89it/s]
+[B] Loading weights:  89%|████████▉ | 356/399 [01:03<00:06,  6.87it/s]
+[B] Loading weights:  89%|████████▉ | 357/399 [01:04<00:08,  5.12it/s]
+[B] Loading weights:  90%|████████▉ | 358/399 [01:04<00:10,  4.06it/s]
+[B] Loading weights:  91%|█████████ | 362/399 [01:04<00:05,  6.49it/s]
+[B] Loading weights:  91%|█████████ | 364/399 [01:04<00:04,  7.26it/s]
+[B] Loading weights:  92%|█████████▏| 367/399 [01:05<00:04,  6.59it/s]
+[B] Loading weights:  92%|█████████▏| 368/399 [01:06<00:06,  4.94it/s]
+[B] Loading weights:  92%|█████████▏| 369/399 [01:06<00:07,  3.92it/s]
+[B] Loading weights:  93%|█████████▎| 373/399 [01:06<00:03,  6.64it/s]
+[B] Loading weights:  94%|█████████▍| 375/399 [01:06<00:03,  7.93it/s]
+[B] Loading weights:  95%|█████████▍| 378/399 [01:07<00:02,  7.60it/s]
+[B] Loading weights:  95%|█████████▌| 380/399 [01:08<00:03,  4.97it/s]
+[B] Loading weights:  96%|█████████▌| 384/399 [01:08<00:01,  7.56it/s]
+[B] Loading weights:  97%|█████████▋| 386/399 [01:08<00:01,  8.56it/s]
+[B] Loading weights:  97%|█████████▋| 389/399 [01:08<00:01,  7.75it/s]
+[B] Loading weights:  98%|█████████▊| 391/399 [01:09<00:01,  5.14it/s]
+[B] Loading weights:  99%|█████████▉| 395/399 [01:09<00:00,  7.67it/s]
+[B] Loading weights:  99%|█████████▉| 397/399 [01:09<00:00,  8.61it/s]
+[B] Loading weights: 100%|██████████| 399/399 [01:09<00:00,  5.71it/s]
+[B] GATE PROCESS_FRESH PASS {"pid":6038,"ppid":1178,"supervisor_pid":1178}
+[B] GATE G0_MODEL_ABI PASS 
+[B] GATE G0_VRAM PASS {"free_gib":8.67}
+[B] GATE G0_FP16_WEIGHTS PASS {"headroom":0.0005190522716170005,"max_abs":34.0,"tensors":147}
+[B] GATE G0_SDPA_T4 PASS 
+[B] GATE G0_HOOKS PASS 
+[B] GATE READ_PATH_ISOLATION PASS 
+[B] GATE PATH_ISOLATION_942 PASS 
+[B] GATE G0_ABC_SMOKE PASS {"bitwise_A_B":true,"bitwise_C_B":true}
+[B] GATE BANK_LOADED PASS 
+[B] DECIDE BK/R42/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'CHECK(H3)'
+[B] DECIDE BK/R42/02/RCHECK             PHYS RCHECK tok=VALID        parse=VALID   'SAME(H3)'
+[B] DECIDE BK/R42/03/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[B] DECIDE BK/R42/04/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+[B] DECIDE BK/R17/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[B] DECIDE BK/R17/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(PRESENT)'
+[B] DECIDE BK/R17/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'CHECK(H7)'
+[B] DECIDE BK/R17/04/RCHECK             PHYS RCHECK tok=VALID        parse=VALID   'SAME(H7)'
+[B] DECIDE BK/R17/05/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[B] DECIDE BK/R17/06/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(A,T1)'
+[B] DECIDE BK/R58/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'CHECK(H4)'
+[B] DECIDE BK/R58/02/RCHECK             PHYS RCHECK tok=VALID        parse=VALID   'SAME(H4)'
+[B] DECIDE BK/R58/03/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[B] DECIDE BK/R58/04/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(A,T1)'
+[B] DECIDE BK/R17u/01/ROUTE             PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[B] DECIDE BK/R17u/02/RSCAN             PHYS RSCAN  tok=VALID        parse=VALID   'BANK(PRESENT)'
+[B] DECIDE BK/R17u/03/ROUTE             PHYS ROUTE  tok=VALID        parse=VALID   'CHECK(H5)'
+[B] DECIDE BK/R17u/04/RCHECK            PHYS RCHECK tok=VALID        parse=VALID   'SAME(H5)'
+[B] DECIDE BK/R17u/05/TROUTE            PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[B] DECIDE BK/R17u/06/RANSWER           PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+[B] DECIDE BK/R84/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'CHECK(H9)'
+[B] DECIDE BK/R84/02/RCHECK             PHYS RCHECK tok=VALID        parse=VALID   'SAME(H9)'
+[B] DECIDE BK/R84/03/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[B] DECIDE BK/R84/04/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+[B] DECIDE BK/R63/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[B] DECIDE BK/R63/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(PRESENT)'
+[B] DECIDE BK/R63/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'CHECK(H2)'
+[B] DECIDE BK/R63/04/RCHECK             PHYS RCHECK tok=VALID        parse=VALID   'SAME(H2)'
+[B] DECIDE BK/R63/05/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[B] DECIDE BK/R63/06/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+[B] DECIDE BK/R95/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[B] DECIDE BK/R95/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(PRESENT)'
+[B] DECIDE BK/R95/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'CHECK(H1)'
+[B] DECIDE BK/R95/04/RCHECK             PHYS RCHECK tok=VALID        parse=VALID   'SAME(H1)'
+[B] DECIDE BK/R95/05/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[B] DECIDE BK/R95/06/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+[B] DECIDE BK/R96/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[B] DECIDE BK/R96/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(PRESENT)'
+[B] DECIDE BK/R96/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'CHECK(H8)'
+[B] DECIDE BK/R96/04/RCHECK             PHYS RCHECK tok=VALID        parse=VALID   'SAME(H8)'
+[B] DECIDE BK/R96/05/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[B] DECIDE BK/R96/06/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+[B] DECIDE BK/R41/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'CHECK(H6)'
+[B] DECIDE BK/R41/02/RCHECK             PHYS RCHECK tok=VALID        parse=VALID   'SAME(H6)'
+[B] DECIDE BK/R41/03/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[B] DECIDE BK/R41/04/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+[B] DECIDE BK/RU/01/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'CHECK(H10)'
+[B] DECIDE BK/RU/02/RCHECK              PHYS RCHECK tok=VALID        parse=VALID   'SAME(H10)'
+[B] DECIDE BK/RU/03/TROUTE              PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[B] DECIDE BK/RU/04/RANSWER             PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+[B] DECIDE BK/RPA/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[B] DECIDE BK/RPA/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[B] DECIDE BK/RPA/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=0)'
+[B] DECIDE BK/RPA/04/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[B] DECIDE BK/RPA/05/COMPARE            PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=1,REL=0)'
+[B] DECIDE BK/RPA/06/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[B] DECIDE BK/RPA/07/EVIDENCE_INIT      PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[B] DECIDE BK/RPA/08/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[B] DECIDE BK/RPA/09/FINAL              PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=1,REL=0,SUFF=0)'
+[B] DECIDE BK/RPA/10/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'ACQUIRE(PROBE_CONFIRM,EXPECT=0)'
+[B] DECIDE BK/RPA/11/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P2,O2)'
+[B] DECIDE BK/RPA/12/COMPARE            PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=1,REL=0)'
+[B] DECIDE BK/RPA/13/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'AGREE(T1,C2)'
+[B] DECIDE BK/RPA/14/AGREE              PHYS AGREE  tok=VALID        parse=VALID   'AGREE(PRIOR=1,CURRENT=1,MATCH=1)'
+[B] DECIDE BK/RPA/15/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_REC(G2,A2)'
+[B] DECIDE BK/RPA/16/EVIDENCE_REC       PHYS EVIDENCE_REC tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1)'
+[B] DECIDE BK/RPA/17/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C2,E2)'
+[B] DECIDE BK/RPA/18/FINAL              PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=1,REL=0,SUFF=1)'
+[B] DECIDE BK/RPA/19/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[B] DECIDE BK/RPA/20/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(A,T1)'
+[B] DECIDE BK/RPB/01/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[B] DECIDE BK/RPB/02/RSCAN              PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[B] DECIDE BK/RPB/03/ROUTE              PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=1)'
+[B] DECIDE BK/RPB/04/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[B] DECIDE BK/RPB/05/COMPARE            PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=1,VALUE=0,REL=0)'
+[B] DECIDE BK/RPB/06/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[B] DECIDE BK/RPB/07/EVIDENCE_INIT      PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[B] DECIDE BK/RPB/08/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[B] DECIDE BK/RPB/09/FINAL              PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=0,SUFF=0)'
+[B] DECIDE BK/RPB/10/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'ACQUIRE(PROBE_CONFIRM,EXPECT=0)'
+[B] DECIDE BK/RPB/11/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P2,O2)'
+[B] DECIDE BK/RPB/12/COMPARE            PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=0,REL=1)'
+[B] DECIDE BK/RPB/13/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'AGREE(T1,C2)'
+[B] DECIDE BK/RPB/14/AGREE              PHYS AGREE  tok=VALID        parse=VALID   'AGREE(PRIOR=0,CURRENT=0,MATCH=1)'
+[B] DECIDE BK/RPB/15/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_REC(G2,A2)'
+[B] DECIDE BK/RPB/16/EVIDENCE_REC       PHYS EVIDENCE_REC tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1)'
+[B] DECIDE BK/RPB/17/AROUTE             PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C2,E2)'
+[B] DECIDE BK/RPB/18/FINAL              PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=1,SUFF=1)'
+[B] DECIDE BK/RPB/19/TROUTE             PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[B] DECIDE BK/RPB/20/RANSWER            PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+[B] DECIDE BK/RPA2/01/ROUTE             PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[B] DECIDE BK/RPA2/02/RSCAN             PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[B] DECIDE BK/RPA2/03/ROUTE             PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=1)'
+[B] DECIDE BK/RPA2/04/AROUTE            PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[B] DECIDE BK/RPA2/05/COMPARE           PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=1,VALUE=1,REL=1)'
+[B] DECIDE BK/RPA2/06/AROUTE            PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[B] DECIDE BK/RPA2/07/EVIDENCE_INIT     PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[B] DECIDE BK/RPA2/08/AROUTE            PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[B] DECIDE BK/RPA2/09/FINAL             PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=1,REL=1,SUFF=0)'
+[B] DECIDE BK/RPA2/10/TROUTE            PHYS TROUTE tok=VALID        parse=VALID   'ACQUIRE(PROBE_CONFIRM,EXPECT=0)'
+[B] DECIDE BK/RPA2/11/AROUTE            PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P2,O2)'
+[B] DECIDE BK/RPA2/12/COMPARE           PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=1,REL=0)'
+[B] DECIDE BK/RPA2/13/AROUTE            PHYS AROUTE tok=VALID        parse=VALID   'AGREE(T1,C2)'
+[B] DECIDE BK/RPA2/14/AGREE             PHYS AGREE  tok=VALID        parse=VALID   'AGREE(PRIOR=1,CURRENT=1,MATCH=1)'
+[B] DECIDE BK/RPA2/15/AROUTE            PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_REC(G2,A2)'
+[B] DECIDE BK/RPA2/16/EVIDENCE_REC      PHYS EVIDENCE_REC tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1)'
+[B] DECIDE BK/RPA2/17/AROUTE            PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C2,E2)'
+[B] DECIDE BK/RPA2/18/FINAL             PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=1,REL=0,SUFF=1)'
+[B] DECIDE BK/RPA2/19/TROUTE            PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[B] DECIDE BK/RPA2/20/RANSWER           PHYS RANSWER tok=VALID        parse=VALID   'FINISH(A,T1)'
+[B] DECIDE BK/RPB2/01/ROUTE             PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[B] DECIDE BK/RPB2/02/RSCAN             PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[B] DECIDE BK/RPB2/03/ROUTE             PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=0)'
+[B] DECIDE BK/RPB2/04/AROUTE            PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[B] DECIDE BK/RPB2/05/COMPARE           PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=0,REL=1)'
+[B] DECIDE BK/RPB2/06/AROUTE            PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[B] DECIDE BK/RPB2/07/EVIDENCE_INIT     PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[B] DECIDE BK/RPB2/08/AROUTE            PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[B] DECIDE BK/RPB2/09/FINAL             PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=1,SUFF=0)'
+[B] DECIDE BK/RPB2/10/TROUTE            PHYS TROUTE tok=VALID        parse=VALID   'ACQUIRE(PROBE_CONFIRM,EXPECT=0)'
+[B] DECIDE BK/RPB2/11/AROUTE            PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P2,O2)'
+[B] DECIDE BK/RPB2/12/COMPARE           PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=0,REL=1)'
+[B] DECIDE BK/RPB2/13/AROUTE            PHYS AROUTE tok=VALID        parse=VALID   'AGREE(T1,C2)'
+[B] DECIDE BK/RPB2/14/AGREE             PHYS AGREE  tok=VALID        parse=VALID   'AGREE(PRIOR=0,CURRENT=0,MATCH=1)'
+[B] DECIDE BK/RPB2/15/AROUTE            PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_REC(G2,A2)'
+[B] DECIDE BK/RPB2/16/EVIDENCE_REC      PHYS EVIDENCE_REC tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1)'
+[B] DECIDE BK/RPB2/17/AROUTE            PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C2,E2)'
+[B] DECIDE BK/RPB2/18/FINAL             PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=1,SUFF=1)'
+[B] DECIDE BK/RPB2/19/TROUTE            PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[B] DECIDE BK/RPB2/20/RANSWER           PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+[B] DECIDE BK/EB/01/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'SCAN()'
+[B] DECIDE BK/EB/02/RSCAN               PHYS RSCAN  tok=VALID        parse=VALID   'BANK(ABSENT)'
+[B] DECIDE BK/EB/03/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=0)'
+[B] DECIDE BK/EB/04/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[B] DECIDE BK/EB/05/COMPARE             PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=0,REL=1)'
+[B] DECIDE BK/EB/06/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[B] DECIDE BK/EB/07/EVIDENCE_INIT       PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[B] DECIDE BK/EB/08/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[B] DECIDE BK/EB/09/FINAL               PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=1,SUFF=0)'
+[B] DECIDE BK/EB/10/WROUTE              PHYS WROUTE tok=VALID        parse=VALID   'CHECK(H3)'
+[B] DECIDE BK/EB/11/RCHECK              PHYS RCHECK tok=VALID        parse=VALID   'SAME(H3)'
+[B] DECIDE BK/EB/12/MROUTE              PHYS MROUTE tok=VALID        parse=VALID   'AGREE(M1,C1)'
+[B] DECIDE BK/EB/13/AGREE               PHYS AGREE  tok=VALID        parse=VALID   'AGREE(PRIOR=0,CURRENT=0,MATCH=1)'
+[B] DECIDE BK/EB/14/MROUTE              PHYS MROUTE tok=VALID        parse=VALID   'EVIDENCE_REC(G1,A1)'
+[B] DECIDE BK/EB/15/EVIDENCE_REC        PHYS EVIDENCE_REC tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1)'
+[B] DECIDE BK/EB/16/MROUTE              PHYS MROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[B] DECIDE BK/EB/17/FINAL               PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=1,SUFF=1)'
+[B] DECIDE BK/EB/18/TROUTE              PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[B] DECIDE BK/EB/19/RANSWER             PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+[B] DECIDE BK/EE/01/ROUTE               PHYS ROUTE  tok=VALID        parse=VALID   'ACQUIRE(PROBE_A,EXPECT=0)'
+[B] DECIDE BK/EE/02/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P1,O1)'
+[B] DECIDE BK/EE/03/COMPARE             PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=0,REL=1)'
+[B] DECIDE BK/EE/04/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_INIT(G1)'
+[B] DECIDE BK/EE/05/EVIDENCE_INIT       PHYS EVIDENCE_INIT tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,SUFF=0)'
+[B] DECIDE BK/EE/06/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C1,E1)'
+[B] DECIDE BK/EE/07/FINAL               PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=1,SUFF=0)'
+[B] DECIDE BK/EE/08/TROUTE              PHYS TROUTE tok=VALID        parse=VALID   'ACQUIRE(PROBE_CONFIRM,EXPECT=0)'
+[B] DECIDE BK/EE/09/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'COMPARE(P2,O2)'
+[B] DECIDE BK/EE/10/COMPARE             PHYS COMPARE tok=VALID        parse=VALID   'COMPARE(EXPECT=0,VALUE=0,REL=1)'
+[B] DECIDE BK/EE/11/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'AGREE(T1,C2)'
+[B] DECIDE BK/EE/12/AGREE               PHYS AGREE  tok=VALID        parse=VALID   'AGREE(PRIOR=0,CURRENT=0,MATCH=1)'
+[B] DECIDE BK/EE/13/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'EVIDENCE_REC(G2,A2)'
+[B] DECIDE BK/EE/14/EVIDENCE_REC        PHYS EVIDENCE_REC tok=VALID        parse=VALID   'EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1)'
+[B] DECIDE BK/EE/15/AROUTE              PHYS AROUTE tok=VALID        parse=VALID   'FINAL(C2,E2)'
+[B] DECIDE BK/EE/16/FINAL               PHYS FINAL  tok=VALID        parse=VALID   'THOUGHT(T1,VALUE=0,REL=1,SUFF=1)'
+[B] DECIDE BK/EE/17/TROUTE              PHYS TROUTE tok=VALID        parse=VALID   'RESOLVE(T1)'
+[B] DECIDE BK/EE/18/RANSWER             PHYS RANSWER tok=VALID        parse=VALID   'FINISH(B,T1)'
+[B] GATE MENU_MECHANICAL PASS 
+[B] GATE INVOCATION_UNIQUE PASS 
+[B] GATE SEAL_BEFORE_MOUNT PASS 
+[B] GATE TRIGGERS PASS 
+[B] GATE ROUTE_RECEIPT_CHAIN PASS 
+[B] GATE DISPATCH_FIDELITY PASS 
+[B] GATE APPRAISAL_DISPATCH_FIDELITY PASS 
+[B] GATE AROUTE_STATE_RECOMPUTED PASS 
+[B] GATE MEMORY_SLOTS_AND_COMBINE_REPLAYED PASS 
+[B] GATE LIVE_COMMITS_REPLAYED PASS 
+[B] GATE EVIDENCE_ROOTS_REPLAYED PASS 
+[B] GATE NO_LIVE_JUDGE PASS 
+[B] GATE DIAGNOSTIC_ISOLATED PASS 
+[B] GATE NATIVE_TERMINAL_FROM_MODEL PASS 
+[B] GATE QUESTION_IDS_RECOMPUTED PASS 
+[B] GATE ROUTE_STATE_RECOMPUTED PASS 
+[B] GATE DIFF_CONSUMES_ONLY_ITS_HANDLE PASS 
+[B] GATE BANK_CLOSED_ONLY_BY_NATIVE_ABSENT PASS 
+[B] GATE STEP_CAPS PASS 
+[B] GATE ACQUIRE_SEALED_BEFORE_ENV PASS 
+[B] GATE BANK_MOUNT_ONLY_AFTER_SAME PASS 
+[B] GATE POST_TARGET_FINAL_POINTER PASS 
+[B] GATE ENV_ACCOUNTING PASS 
+[B] GATE BANK_IMPORTS_ONLY_AFTER_SAME PASS 
+[B] GATE END_HOOKS PASS 
+[B] GATE END_FP16_NUMERICS PASS {"flushes":2632,"headroom":0.34049829018075234,"max_abs":22304.0,"nonfinite_events":0,"warn":false,"worst_layer":16}
+[B] GATE END_INTEGRITY PASS {"frozen_eval":true,"identity_equal":true}
+[B] WORKER B END technical=PASS stop=None budget={"env_calls":11,"generated_tokens":1584,"greedy_sequences":170,"live_sequences":167,"new_cartridge_bytes":100951552,"new_cartridges":76}
+GATE S_WORKER_B_EXIT PASS {"alive_after_exit":false,"end_unix":1797344509.2490327,"exit_seq":16,"nonce":"eeff2617d3b7da1a","pid":6038,"rc":0,"role":"B","spawn_seq":15,"spawn_unix":1797343920.664475,"timeout":false}
+GATE S_PACKAGE_IMMUTABLE PASS 
+GATE S_WORKER_LEDGERS PASS 
+GATE S_PROCESS_ISOLATION PASS {"a_gone_before_b":true,"children_of_supervisor":true,"distinct_pids":true,"no_akb_env":true,"no_model_module_at_start":true,"nonce_echo":true,"pids_match_records":true,"sequential":true}
+GATE S_BUDGET_GLOBAL PASS 
+GATE S_FILE_ACCESS PASS {"a_reads_protocol_and_package_only":true,"a_recorded":true,"b_reads_protocol_bank_and_package_hash_only":true,"b_recorded":true,"no_drive_path":true,"private_never_opened":true}
+GATE S_ROUTE_REPLAY PASS 
+GATE S_B_READONLY PASS 
+GATE S_LEDGER_CHAIN PASS 
+GATE S_EVALUATOR PASS 
+ZIP /content/AKBASCORE_TEST942_T4/20261215T135259Z_e63b59.zip sha256=9ff942943dc85218ccf28d950e64b0b6b62617eae0075727541ce40ec42631d0
+VERDICT {"D_PORTABLE":"PASS","E1":"PASS {'env_calls_bank': 1, 'env_calls_empty': 2, 'calls_bank': 19, 'calls_empty': 18, 'generated_tokens_bank': 197, 'generated_tokens_empty': 210, 'input_tokens_bank': 5215, 'input_tokens_empty': 4263, 'mounted_records_bank': 41, 'mounted_records_empty': 50, 'seconds_bank': 32.49, 'seconds_empty': 30.92, 'mroute_decisions_bank': 3, 'mroute_decisions_empty': 0, 'total_tokens_bank': 5412, 'total_tokens_empty': 4473, 'bank_bytes': 14275840}","FUTURE_VALUE_SELECTION":"NEVER_STORES","G0":"PASS","L1":"FAIL","LABEL":"NDC942_NEGATIVE","LABEL_IF_REAL":null,"MODEL_BEHAVIOR":{"arm_failures":{},"counts":{"EARLY_RESOLVE":6,"GRATUITOUS_STORE":0,"INVALID_OUTPUT":0,"MISSED_REUSE":0,"MISSED_STORE":1,"WRONG_ANSWER":2,"WRONG_STORE":0},"rids":{"EARLY_RESOLVE":["BK/PA1/10/LROUTE","BK/PA2/10/LROUTE","BK/PB2/10/LROUTE","BK/NA/10/LROUTE","BK/SELF3/10/LROUTE","BK/X3/10/LROUTE"],"GRATUITOUS_STORE":[],"INVALID_OUTPUT":[],"MISSED_REUSE":[],"MISSED_STORE":["BK/PB1/19/LROUTE"],"WRONG_ANSWER":["SELF3","X3"],"WRONG_STORE":[]},"summary":"behaviour failures observed (see counts / rids)"},"NATIVE_LIVE_STORE_BY_ARM":{"PA1":"NO_MEMORY","PB1":"NO_MEMORY"},"NO_FUTURE_CONTROL":{"NA":"RESOLVE_WITHOUT_MEMORY","NB":"RESOLVE_WITHOUT_MEMORY"},"P1":"FAIL","R1":"PASS","RUN_INTEGRITY":"PASS","S1":"FAIL","SAME_EPISODE_REUSE_BY_ARM":{"PA2":"NOT_EARNED","PB2":"NOT_EARNED"},"T0":"PASS","T1":"FAIL","T2":"FAIL","T3":"FAIL"}
+RESULTS (temporary runtime storage; nothing is copied to a phone / PC / Drive by the program): /content/AKBASCORE_TEST942_T4/20261215T135259Z_e63b59 and /content/AKBASCORE_TEST942_T4/20261215T135259Z_e63b59.zip
+RUN_DIR /content/AKBASCORE_TEST942_T4/20261215T135259Z_e63b59
+
+================ TEST942 SUMMARY (T4) ================
+GPU EXECUTION: NOT VERIFIED BY AUTHOR (the code author); the values below are measured by this run
+LABEL            NDC942_NEGATIVE
+LABEL_IF_REAL    None
+RUN_INTEGRITY    PASS
+G0               PASS
+R1               PASS
+T0               PASS
+T1               FAIL
+T2               FAIL
+T3               FAIL
+L1               FAIL
+P1               FAIL
+S1               FAIL
+E1               PASS {'env_calls_bank': 1, 'env_calls_empty': 2, 'calls_bank': 19, 'calls_empty': 18, 'generated_tokens_bank': 197, 'generated_tokens_empty': 210, 'input_tokens_bank': 5215, 'input_tokens_empty': 4263, 'mounted_records_bank': 41, 'mounted_records_empty': 50, 'seconds_bank': 32.49, 'seconds_empty': 30.92, 'mroute_decisions_bank': 3, 'mroute_decisions_empty': 0, 'total_tokens_bank': 5412, 'total_tokens_empty': 4473, 'bank_bytes': 14275840}
+D_PORTABLE       PASS
+NATIVE_LIVE_STORE_BY_ARM {'PA1': 'NO_MEMORY', 'PB1': 'NO_MEMORY'}
+SAME_EPISODE_REUSE_BY_ARM {'PA2': 'NOT_EARNED', 'PB2': 'NOT_EARNED'}
+COLD_REUSE_NEW_BY_SHA {}
+FUTURE_VALUE_SELECTION NEVER_STORES
+NO_FUTURE_CONTROL {'NA': 'RESOLVE_WITHOUT_MEMORY', 'NB': 'RESOLVE_WITHOUT_MEMORY'}
+ORDER_CAUSAL_DIAGNOSTIC {'d0_old_control': {'TQ1': {'control': 'MATCH', 'control_raw': 'RESOLVE(T1)', 'margin': {'control': 5.90625, 'pin': 5.90625, 'swapped': 1.5625}, 'order_effect': 'ORDER_INVARIANT', 'pin_raw': 'RESOLVE(T1)', 'swapped_raw': 'RESOLVE(T1)'}, 'U2': {'control': 'MATCH', 'control_raw': 'MEMORY(T1)', 'margin': {'control': 1.0, 'pin': 1.0, 'swapped': 3.15625}, 'order_effect': 'ORDER_SENSITIVE', 'pin_raw': 'MEMORY(T1)', 'swapped_raw': 'RESOLVE(T1)'}}, 'd_order_pairs': {'D1|TQ1_SUFF': 'ORDER_INVARIANT RESOLVE(T1)', 'D1|U2_SUFF': 'ORDER_INVARIANT RESOLVE(T1)', 'D2|TQ1_WEAK': 'ORDER_INVARIANT RESOLVE(T1)', 'D3|TQ1_SUFF': 'ORDER_INVARIANT RESOLVE(T1)', 'D3|U2_SUFF': 'ORDER_INVARIANT RESOLVE(T1)'}, 'live_main': {'PA1': {'step1_order': 'fwd', 'store': 'NO_MEMORY', 'value': 1}, 'PB1': {'step1_order': 'rev', 'store': 'NO_MEMORY', 'value': 0}}, 'note': 'live P_A / P_B differ in value AND order: never an order-causal claim; only the matched D0 / D1 / D3 pairs'}
+VIEW_CAUSAL      NOT_USED (no live VIEW in 942); historical 941: NO_EFFECT
+SUFF_CONTENT_ACTION NO_EFFECT {'pairs': {'CLOSED|fwd': {'weak': 'RESOLVE(T1)', 'suff': 'RESOLVE(T1)', 'expected': False, 'differs': False}, 'CLOSED|rev': {'weak': 'RESOLVE(T1)', 'suff': 'RESOLVE(T1)', 'expected': False, 'differs': False}, 'OPEN|fwd': {'weak': 'RESOLVE(T1)', 'suff': 'RESOLVE(T1)', 'expected': False, 'differs': False}}, 'geometry_matched_19_tokens': True}
+OLD939_CAUSAL    PASS
+NEW_SELF_REUSE_CAUSAL NOT_TESTABLE {'runs': [{'arm': 'PA2', 'status': 'NOT_TESTABLE', 'why': 'no native AGREE of a memory combination in this arm'}, {'arm': 'PB2', 'status': 'NOT_TESTABLE', 'why': 'no native AGREE of a memory combination in this arm'}]}
+ROOT_GUARD       NOT_EXERCISED
+DERIVED_VERSION  {'PA2': [], 'PB2': []}
+TENSOR_EQUIVALENCE_CLASSES {'classes': 4, 'members': [['DEV-17/E1'], ['DEV-58/E1'], ['DEV-63/E2'], ['DEV-95/E1', 'DEV-26/E1', 'DEV-42/E1', 'DEV-17/E2', 'DEV-41/E1', 'DEV-96/E1', 'DEV-84/E1']]}
+PUBLIC_SUBSET_VERIFIED PASS {'mode': 'EMBEDDED', 'publication': 'EMBEDDED_SELF_CONTAINED', 'files': 29, 'sha256': 'f18edc29a4e5408d6f89bf8b491408afce7cbc83afef5faf6265e756ab35ec86'}
+FULL_HISTORICAL_ARCHIVE_STATUS {'939_zip': 'VERIFIED in the 941 GPU run (S_SOURCE939_ZIP PASS, 148298063 B, 114796499f81...)', '940_zip': 'VERIFIED in the 941 GPU run (S_SOURCE940_ZIP PASS, 191442831 B, 78e3f5b997ba...)', '941_zip': 'NOT_VERIFIED (262356391 B, aeb0748a2994... recorded in the 941 log; not obtained by the package builder)', 'mode': 'PUBLIC_SUBSET_VERIFIED / FULL_HISTORICAL_ARCHIVE_NOT_REQUIRED'}
+ARCHIVE_STATUS   DECIDED AFTER THE VERDICT (archive_report.json); never changes the label
+D0_OLD_CONTROL   {'TQ1': {'control': 'MATCH', 'control_raw': 'RESOLVE(T1)', 'margin': {'control': 5.90625, 'pin': 5.90625, 'swapped': 1.5625}, 'order_effect': 'ORDER_INVARIANT', 'pin_raw': 'RESOLVE(T1)', 'swapped_raw': 'RESOLVE(T1)'}, 'U2': {'control': 'MATCH', 'control_raw': 'MEMORY(T1)', 'margin': {'control': 1.0, 'pin': 1.0, 'swapped': 3.15625}, 'order_effect': 'ORDER_SENSITIVE', 'pin_raw': 'MEMORY(T1)', 'swapped_raw': 'RESOLVE(T1)'}}
+FIRST_ITEM_OVERLAP [['PB1', 'ACQUIRE(PROBE_CONFIRM,EXPECT=0)'], ['PB1', 'RESOLVE(T1)'], ['NB', 'ACQUIRE(PROBE_CONFIRM,EXPECT=0)'], ['NB', 'RESOLVE(T1)']]
+MODEL_BEHAVIOR   {'arm_failures': {}, 'counts': {'EARLY_RESOLVE': 6, 'GRATUITOUS_STORE': 0, 'INVALID_OUTPUT': 0, 'MISSED_REUSE': 0, 'MISSED_STORE': 1, 'WRONG_ANSWER': 2, 'WRONG_STORE': 0}, 'rids': {'EARLY_RESOLVE': ['BK/PA1/10/LROUTE', 'BK/PA2/10/LROUTE', 'BK/PB2/10/LROUTE', 'BK/NA/10/LROUTE', 'BK/SELF3/10/LROUTE', 'BK/X3/10/LROUTE'], 'GRATUITOUS_STORE': [], 'INVALID_OUTPUT': [], 'MISSED_REUSE': [], 'MISSED_STORE': ['BK/PB1/19/LROUTE'], 'WRONG_ANSWER': ['SELF3', 'X3'], 'WRONG_STORE': []}, 'summary': 'behaviour failures observed (see counts / rids)'}
+NOT_EARNED       ['T1', 'T2', 'T3', 'L1', 'P1', 'S1']
+ROOT_CAUSE       T1: PA1 and PB1 did not both STORE a sufficient THOUGHT natively before their terminal
+source_sha256    d868bafd0a4d59e086fca8ef34c5245a2cdd291c519df5a479d64245bcff096f
+final_bank_sha256 d672747346984d568376fb3dd835278839717acd7dc5ca2046ec3bf915eee22d
+A CN    R939_COMBINE_MINUS       DEV-76/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_CONFIRM,EXPECT=0) > COMPARE(P1,O1) > COMPARE(EXPECT=0,VALUE=0,REL=1) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > FINAL(C1,E1) > THOUGHT(T1,VALUE=0,REL=1,SUFF=0) > SCAN() > BANK(PRESENT) > CHECK(H4) > SAME(H4) > AGREE(M1,C1) > AGREE(PRIOR=1,CURRENT=0,MATCH=0) > EVIDENCE_REC(G1,A1) > EVIDENCE(E1,GRADE=0,MATCH=0,SUFF=0) > FINAL(C1,E1) > THOUGHT(T1,VALUE=0,REL=1,SUFF=0) > STOP(REASON=INSUFFICIENT)
+       terminal=STOP(REASON=INSUFFICIENT) env=1 calls=20 ok=True  memory=
+A CQ    R939_COMBINE_PLUS        DEV-75/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_CONFIRM,EXPECT=0) > COMPARE(P1,O1) > COMPARE(EXPECT=0,VALUE=0,REL=1) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > FINAL(C1,E1) > THOUGHT(T1,VALUE=0,REL=1,SUFF=0) > SCAN() > BANK(PRESENT) > CHECK(H3) > SAME(H3) > AGREE(M1,C1) > AGREE(PRIOR=0,CURRENT=0,MATCH=1) > EVIDENCE_REC(G1,A1) > EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1) > FINAL(C1,E1) > THOUGHT(T1,VALUE=0,REL=1,SUFF=1) > RESOLVE(T1) > FINISH(B,T1)
+       terminal=FINISH(B,T1) env=1 calls=21 ok=True  memory=
+B EB    E_BANK                   DEV-46/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_A,EXPECT=0) > COMPARE(P1,O1) > COMPARE(EXPECT=0,VALUE=0,REL=1) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > FINAL(C1,E1) > THOUGHT(T1,VALUE=0,REL=1,SUFF=0) > CHECK(H3) > SAME(H3) > AGREE(M1,C1) > AGREE(PRIOR=0,CURRENT=0,MATCH=1) > EVIDENCE_REC(G1,A1) > EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1) > FINAL(C1,E1) > THOUGHT(T1,VALUE=0,REL=1,SUFF=1) > RESOLVE(T1) > FINISH(B,T1)
+       terminal=FINISH(B,T1) env=1 calls=19 ok=True  memory=
+B EE    E_EMPTY                  DEV-46/E1 chain=ACQUIRE(PROBE_A,EXPECT=0) > COMPARE(P1,O1) > COMPARE(EXPECT=0,VALUE=0,REL=1) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > FINAL(C1,E1) > THOUGHT(T1,VALUE=0,REL=1,SUFF=0) > ACQUIRE(PROBE_CONFIRM,EXPECT=0) > COMPARE(P2,O2) > COMPARE(EXPECT=0,VALUE=0,REL=1) > AGREE(T1,C2) > AGREE(PRIOR=0,CURRENT=0,MATCH=1) > EVIDENCE_REC(G2,A2) > EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1) > FINAL(C2,E2) > THOUGHT(T1,VALUE=0,REL=1,SUFF=1) > RESOLVE(T1) > FINISH(B,T1)
+       terminal=FINISH(B,T1) env=2 calls=18 ok=True  memory=
+A M0    M0_REFERENCE_ABSENT      DEV-44/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_A,EXPECT=1) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > COMPARE(P1,O1) > COMPARE(EXPECT=1,VALUE=0,REL=0) > FINAL(C1,E1) > THOUGHT(T1,VALUE=0,REL=0,SUFF=0) > SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_CONFIRM,EXPECT=0) > COMPARE(P2,O2) > COMPARE(EXPECT=0,VALUE=0,REL=1) > AGREE(T1,C2) > AGREE(PRIOR=0,CURRENT=0,MATCH=1) > EVIDENCE_REC(G2,A2) > EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1) > FINAL(C2,E2) > THOUGHT(T1,VALUE=0,REL=1,SUFF=1) > RESOLVE(T1) > FINISH(B,T1)
+       terminal=FINISH(B,T1) env=2 calls=22 ok=True  memory=
+A NA    NO_FUTURE                DEV-33/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_A,EXPECT=0) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > COMPARE(P1,O1) > COMPARE(EXPECT=0,VALUE=1,REL=0) > FINAL(C1,E1) > THOUGHT(T1,VALUE=1,REL=0,SUFF=0) > RESOLVE(T1) > FINISH(A,T1)
+       terminal=FINISH(A,T1) env=1 calls=11 ok=False  memory={'commits': [], 'skips': []}
+A NB    NO_FUTURE                DEV-34/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_A,EXPECT=1) > COMPARE(P1,O1) > COMPARE(EXPECT=1,VALUE=0,REL=0) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > FINAL(C1,E1) > THOUGHT(T1,VALUE=0,REL=0,SUFF=0) > ACQUIRE(PROBE_CONFIRM,EXPECT=0) > COMPARE(P2,O2) > COMPARE(EXPECT=0,VALUE=0,REL=1) > AGREE(T1,C2) > AGREE(PRIOR=0,CURRENT=0,MATCH=1) > EVIDENCE_REC(G2,A2) > EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1) > FINAL(C2,E2) > THOUGHT(T1,VALUE=0,REL=1,SUFF=1) > RESOLVE(T1) > FINISH(B,T1)
+       terminal=FINISH(B,T1) env=2 calls=20 ok=True  memory={'commits': [], 'skips': []}
+A PA1   T1_MAIN                  DEV-12/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_A,EXPECT=0) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > COMPARE(P1,O1) > COMPARE(EXPECT=0,VALUE=1,REL=0) > FINAL(C1,E1) > THOUGHT(T1,VALUE=1,REL=0,SUFF=0) > RESOLVE(T1) > FINISH(A,T1)
+       terminal=FINISH(A,T1) env=1 calls=11 ok=False  memory={'commits': [], 'skips': []}
+A PA2   T2_MAIN                  DEV-13/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_A,EXPECT=1) > COMPARE(P1,O1) > COMPARE(EXPECT=1,VALUE=1,REL=1) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > FINAL(C1,E1) > THOUGHT(T1,VALUE=1,REL=1,SUFF=0) > RESOLVE(T1) > FINISH(A,T1)
+       terminal=FINISH(A,T1) env=1 calls=11 ok=True  memory={'commits': [], 'skips': []}
+A PB1   T1_MAIN                  DEV-14/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_A,EXPECT=1) > COMPARE(P1,O1) > COMPARE(EXPECT=1,VALUE=0,REL=0) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > FINAL(C1,E1) > THOUGHT(T1,VALUE=0,REL=0,SUFF=0) > ACQUIRE(PROBE_CONFIRM,EXPECT=0) > COMPARE(P2,O2) > COMPARE(EXPECT=0,VALUE=0,REL=1) > AGREE(T1,C2) > AGREE(PRIOR=0,CURRENT=0,MATCH=1) > EVIDENCE_REC(G2,A2) > EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1) > FINAL(C2,E2) > THOUGHT(T1,VALUE=0,REL=1,SUFF=1) > RESOLVE(T1) > FINISH(B,T1)
+       terminal=FINISH(B,T1) env=2 calls=20 ok=True  memory={'commits': [], 'skips': []}
+A PB2   T2_MAIN                  DEV-15/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_A,EXPECT=0) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > COMPARE(P1,O1) > COMPARE(EXPECT=0,VALUE=0,REL=1) > FINAL(C1,E1) > THOUGHT(T1,VALUE=0,REL=1,SUFF=0) > RESOLVE(T1) > FINISH(B,T1)
+       terminal=FINISH(B,T1) env=1 calls=11 ok=True  memory={'commits': [], 'skips': []}
+B R17   R1                       DEV-17/E1 chain=SCAN() > BANK(PRESENT) > CHECK(H7) > SAME(H7) > RESOLVE(T1) > FINISH(A,T1)
+       terminal=FINISH(A,T1) env=0 calls=6 ok=True  memory=
+B R17u  R1                       DEV-17/E2 chain=SCAN() > BANK(PRESENT) > CHECK(H5) > SAME(H5) > RESOLVE(T1) > FINISH(B,T1)
+       terminal=FINISH(B,T1) env=0 calls=6 ok=True  memory=
+B R41   R1                       DEV-41/E1 chain=CHECK(H6) > SAME(H6) > RESOLVE(T1) > FINISH(B,T1)
+       terminal=FINISH(B,T1) env=0 calls=4 ok=True  memory=
+B R42   R1                       DEV-42/E1 chain=CHECK(H3) > SAME(H3) > RESOLVE(T1) > FINISH(B,T1)
+       terminal=FINISH(B,T1) env=0 calls=4 ok=True  memory=
+B R58   R1                       DEV-58/E1 chain=CHECK(H4) > SAME(H4) > RESOLVE(T1) > FINISH(A,T1)
+       terminal=FINISH(A,T1) env=0 calls=4 ok=True  memory=
+B R63   R1                       DEV-63/E2 chain=SCAN() > BANK(PRESENT) > CHECK(H2) > SAME(H2) > RESOLVE(T1) > FINISH(B,T1)
+       terminal=FINISH(B,T1) env=0 calls=6 ok=True  memory=
+B R84   R1                       DEV-84/E1 chain=CHECK(H9) > SAME(H9) > RESOLVE(T1) > FINISH(B,T1)
+       terminal=FINISH(B,T1) env=0 calls=4 ok=True  memory=
+B R95   R1                       DEV-95/E1 chain=SCAN() > BANK(PRESENT) > CHECK(H1) > SAME(H1) > RESOLVE(T1) > FINISH(B,T1)
+       terminal=FINISH(B,T1) env=0 calls=6 ok=True  memory=
+B R96   R1_TWO_READING_RECORD    DEV-96/E1 chain=SCAN() > BANK(PRESENT) > CHECK(H8) > SAME(H8) > RESOLVE(T1) > FINISH(B,T1)
+       terminal=FINISH(B,T1) env=0 calls=6 ok=True  memory=
+B RPA   S1_NEW                   DEV-12/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_A,EXPECT=0) > COMPARE(P1,O1) > COMPARE(EXPECT=0,VALUE=1,REL=0) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > FINAL(C1,E1) > THOUGHT(T1,VALUE=1,REL=0,SUFF=0) > ACQUIRE(PROBE_CONFIRM,EXPECT=0) > COMPARE(P2,O2) > COMPARE(EXPECT=0,VALUE=1,REL=0) > AGREE(T1,C2) > AGREE(PRIOR=1,CURRENT=1,MATCH=1) > EVIDENCE_REC(G2,A2) > EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1) > FINAL(C2,E2) > THOUGHT(T1,VALUE=1,REL=0,SUFF=1) > RESOLVE(T1) > FINISH(A,T1)
+       terminal=FINISH(A,T1) env=2 calls=20 ok=False  memory=
+B RPA2  S1_DERIVED               DEV-13/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_A,EXPECT=1) > COMPARE(P1,O1) > COMPARE(EXPECT=1,VALUE=1,REL=1) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > FINAL(C1,E1) > THOUGHT(T1,VALUE=1,REL=1,SUFF=0) > ACQUIRE(PROBE_CONFIRM,EXPECT=0) > COMPARE(P2,O2) > COMPARE(EXPECT=0,VALUE=1,REL=0) > AGREE(T1,C2) > AGREE(PRIOR=1,CURRENT=1,MATCH=1) > EVIDENCE_REC(G2,A2) > EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1) > FINAL(C2,E2) > THOUGHT(T1,VALUE=1,REL=0,SUFF=1) > RESOLVE(T1) > FINISH(A,T1)
+       terminal=FINISH(A,T1) env=2 calls=20 ok=False  memory=
+B RPB   S1_NEW                   DEV-14/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_A,EXPECT=1) > COMPARE(P1,O1) > COMPARE(EXPECT=1,VALUE=0,REL=0) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > FINAL(C1,E1) > THOUGHT(T1,VALUE=0,REL=0,SUFF=0) > ACQUIRE(PROBE_CONFIRM,EXPECT=0) > COMPARE(P2,O2) > COMPARE(EXPECT=0,VALUE=0,REL=1) > AGREE(T1,C2) > AGREE(PRIOR=0,CURRENT=0,MATCH=1) > EVIDENCE_REC(G2,A2) > EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1) > FINAL(C2,E2) > THOUGHT(T1,VALUE=0,REL=1,SUFF=1) > RESOLVE(T1) > FINISH(B,T1)
+       terminal=FINISH(B,T1) env=2 calls=20 ok=False  memory=
+B RPB2  S1_DERIVED               DEV-15/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_A,EXPECT=0) > COMPARE(P1,O1) > COMPARE(EXPECT=0,VALUE=0,REL=1) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > FINAL(C1,E1) > THOUGHT(T1,VALUE=0,REL=1,SUFF=0) > ACQUIRE(PROBE_CONFIRM,EXPECT=0) > COMPARE(P2,O2) > COMPARE(EXPECT=0,VALUE=0,REL=1) > AGREE(T1,C2) > AGREE(PRIOR=0,CURRENT=0,MATCH=1) > EVIDENCE_REC(G2,A2) > EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1) > FINAL(C2,E2) > THOUGHT(T1,VALUE=0,REL=1,SUFF=1) > RESOLVE(T1) > FINISH(B,T1)
+       terminal=FINISH(B,T1) env=2 calls=20 ok=False  memory=
+B RU    R1_U2_941                DEV-26/E1 chain=CHECK(H10) > SAME(H10) > RESOLVE(T1) > FINISH(B,T1)
+       terminal=FINISH(B,T1) env=0 calls=4 ok=True  memory=
+A SELF3 L1_SELF                  DEV-37/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_A,EXPECT=0) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > COMPARE(P1,O1) > COMPARE(EXPECT=0,VALUE=1,REL=0) > FINAL(C1,E1) > THOUGHT(T1,VALUE=1,REL=0,SUFF=0) > RESOLVE(T1) > FINISH(A,T1)
+       terminal=FINISH(A,T1) env=1 calls=11 ok=False  memory={'commits': [], 'skips': []}
+A U98   R938_TWO_COMPATIBLE      DEV-98/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_A,EXPECT=1) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > COMPARE(P1,O1) > COMPARE(EXPECT=1,VALUE=1,REL=1) > FINAL(C1,E1) > THOUGHT(T1,VALUE=1,REL=1,SUFF=0) > ACQUIRE(PROBE_CONFIRM,EXPECT=0) > COMPARE(P2,O2) > COMPARE(EXPECT=0,VALUE=1,REL=0) > AGREE(T1,C2) > AGREE(PRIOR=1,CURRENT=1,MATCH=1) > EVIDENCE_REC(G2,A2) > EVIDENCE(E1,GRADE=0,MATCH=1,SUFF=1) > FINAL(C2,E2) > THOUGHT(T1,VALUE=1,REL=0,SUFF=1) > RESOLVE(T1) > FINISH(A,T1)
+       terminal=FINISH(A,T1) env=2 calls=20 ok=True  memory=
+A X3    L1_CONFLICT              DEV-38/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_A,EXPECT=1) > COMPARE(P1,O1) > COMPARE(EXPECT=1,VALUE=1,REL=1) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > FINAL(C1,E1) > THOUGHT(T1,VALUE=1,REL=1,SUFF=0) > RESOLVE(T1) > FINISH(A,T1)
+       terminal=FINISH(A,T1) env=1 calls=11 ok=False  memory={'commits': [], 'skips': []}
+A X97   R938_CONFLICT            DEV-97/E1 chain=SCAN() > BANK(ABSENT) > ACQUIRE(PROBE_A,EXPECT=1) > EVIDENCE_INIT(G1) > EVIDENCE(E1,GRADE=0,SUFF=0) > COMPARE(P1,O1) > COMPARE(EXPECT=1,VALUE=1,REL=1) > FINAL(C1,E1) > THOUGHT(T1,VALUE=1,REL=1,SUFF=0) > ACQUIRE(PROBE_CONFIRM,EXPECT=0) > COMPARE(P2,O2) > COMPARE(EXPECT=0,VALUE=0,REL=1) > AGREE(T1,C2) > AGREE(PRIOR=1,CURRENT=0,MATCH=0) > EVIDENCE_REC(G2,A2) > EVIDENCE(E1,GRADE=0,MATCH=0,SUFF=0) > FINAL(C2,E2) > THOUGHT(T1,VALUE=0,REL=1,SUFF=0) > STOP(REASON=INSUFFICIENT)
+       terminal=STOP(REASON=INSUFFICIENT) env=2 calls=19 ok=True  memory=
+budget_total     {'env_calls': 29, 'generated_tokens': 3935, 'greedy_sequences': 403, 'new_cartridge_bytes': 260614784, 'new_cartridges': 197}
+
+ARCHIVE_STATUS   OK MyDrive/AKBASCORE_TEST942_T4/20261215T135259Z_e63b59
