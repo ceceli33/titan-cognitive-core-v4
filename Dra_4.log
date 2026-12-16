@@ -1,0 +1,68 @@
+DRA 4 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_4 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] E
+RUN DRA_4_BAGIMSIZ_20261216T104610Z_84037348ca | BAĞIMSIZ | ana deneyden hiçbir girdi okunmaz
+GATE GPU PASS | Tesla T4 | boş MiB 14913
+YEREL /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_4/DRA_4_BAGIMSIZ_20261216T104610Z_84037348ca
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GATE SOURCE PASS | 820ae4da42870e26 | bağımsız panel b55b29498842bbec
+BİRİNCİL ÖLÇÜM   40 bağımsız senaryo | müdahale kapalı
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+GATE PANEL PASS | 640 soru, iki seçenek sırası, müdahale yok
+PROGRESS 40 /640
+PROGRESS 80 /640
+PROGRESS 120 /640
+PROGRESS 160 /640
+PROGRESS 200 /640
+PROGRESS 240 /640
+PROGRESS 280 /640
+PROGRESS 320 /640
+PROGRESS 360 /640
+PROGRESS 400 /640
+PROGRESS 440 /640
+PROGRESS 480 /640
+PROGRESS 520 /640
+PROGRESS 560 /640
+PROGRESS 600 /640
+PROGRESS 640 /640
+GATE BUDGET PASS | 640 x 2
+GATE FROZEN PASS | ağırlık sürümleri ve kanca temizliği kontrol edildi
+PREDICTIONS_LOCKED 19f5aaf3e18738e2f31d32d9103c8bd6c7934476c9b460089993ca816c5b9b0e
+GATE LOCK PASS | model süreci bitti, anahtar puanlama için üretiliyor
+GATE SCORE PASS | 640/640 kayıt tam | teknik kontroller tamamlandı
+DRA 4 | DRA_4_BAGIMSIZ_20261216T104610Z_84037348ca
+BASE   iki dünya pozitif 12/40 | negatif minimum 28 | bağ 0
+İki dünya ters 0 | zıt yön 28 | p=0.996787 | birincil koşul False
+BASE  normal/ters/ortalama pozitif çift [4, 9, 12] | ortalama +0.5003 [%95 GA +0.4389, +0.5629] | medyan +0.5273
+  8/8 doğru çift 0/40 | ilk token 8/8 0/40 | ortalama doğru 80/160
+  normal  A/B 87/160 | ilk token 87/160 | geçersiz 0 | uyum 160/160
+  swap  A/B 88/160 | ilk token 88/160 | geçersiz 0 | uyum 160/160
+REP  normal/ters/ortalama pozitif çift [9, 7, 8] | ortalama +0.5387 [%95 GA +0.4676, +0.6081] | medyan +0.5367
+  8/8 doğru çift 0/40 | ilk token 8/8 0/40 | ortalama doğru 86/160
+  normal  A/B 84/160 | ilk token 84/160 | geçersiz 0 | uyum 160/160
+  swap  A/B 87/160 | ilk token 87/160 | geçersiz 0 | uyum 160/160
+BOOST  normal/ters/ortalama pozitif çift [4, 9, 12] | ortalama +0.5419 [%95 GA +0.4782, +0.6047] | medyan +0.5859
+  8/8 doğru çift 0/40 | ilk token 8/8 0/40 | ortalama doğru 80/160
+  normal  A/B 86/160 | ilk token 86/160 | geçersiz 0 | uyum 160/160
+  swap  A/B 86/160 | ilk token 86/160 | geçersiz 0 | uyum 160/160
+POS  normal/ters/ortalama pozitif çift [8, 6, 8] | ortalama +0.4960 [%95 GA +0.4317, +0.5592] | medyan +0.5264
+  8/8 doğru çift 0/40 | ilk token 8/8 0/40 | ortalama doğru 79/160
+  normal  A/B 89/160 | ilk token 89/160 | geçersiz 0 | uyum 160/160
+  swap  A/B 84/160 | ilk token 84/160 | geçersiz 0 | uyum 160/160
+REP  ARTI | dört koşulda + 40/40, − 0/40 | ortalama +4.4079 [%95 GA +4.0707, +4.7200] | medyan +4.7110
+  Hedefe geçen 130 | hedeften ayrılan 0 | yeni/eski ortalamaları [4.8545, 3.9614]
+BOOST  BELIRSIZ | dört koşulda + 7/40, − 7/40 | ortalama +0.0109 [%95 GA -0.0470, +0.0708] | medyan -0.0187
+  Hedefe geçen 1 | hedeften ayrılan 1 | yeni/eski ortalamaları [0.0104, 0.0115]
+POS  BELIRSIZ | dört koşulda + 0/40, − 16/40 | ortalama -1.4202 [%95 GA -1.6757, -1.1723] | medyan -1.2960
+  Hedefe geçen 1 | hedeften ayrılan 16 | yeni/eski ortalamaları [-0.4191, -2.4212]
+Dayanıklı puan sinyali False | karar koşulu False
+SONUÇ   RAKIP_ORUNTUSU
+Müdahale yapılmadı. Rakip örüntüler tek başına nedensel mekanizma kanıtı değildir.
+ZIP    /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_4/DRA_4_BAGIMSIZ_20261216T104610Z_84037348ca/DRA_4_BAGIMSIZ_20261216T104610Z_84037348ca.zip
+ARCHIVE_STATUS   VERIFIED | /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_4/DRA_4_BAGIMSIZ_20261216T104610Z_84037348ca
+
+SÜRE    185.86 sn | COMPLETE
