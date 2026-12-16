@@ -1,0 +1,72 @@
+DRA-GEO-PILOT v1.1  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_GEO_PILOT/v1_1 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] E
+RUN DRA_GEO_PILOT_BAGIMSIZ_v1_1_20261216T082328Z_28b942a562 | BAĞIMSIZ | ana deneyden hiçbir girdi okunmaz
+GATE GPU PASS | Tesla T4 | boş MiB 14913
+YEREL /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_GEO_PILOT/v1_1/DRA_GEO_PILOT_BAGIMSIZ_v1_1_20261216T082328Z_28b942a562
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GATE SOURCE PASS | a561a87031d30204 | bağımsız panel b23ee869c9c824b5
+BİRİNCİL ÖLÇÜM   GEO − NORMAL | 48 yeni A/B kararı | ortak ilk taslak
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+GATE DRA13_MATH PASS | skaler kontrol, azami hata 1.674672445162173e-07
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+GATE PANEL PASS | 24 kanıt çifti | 48 ayrı soru | sınav etiketi yok
+GATE CALIBRATION PASS | eksenler sabitlendi | 58cb07adec8aa4fc
+PROGRESS 4 / 48 | 6 koşul | puanlar kapalı
+PROGRESS 8 / 48 | 6 koşul | puanlar kapalı
+PROGRESS 12 / 48 | 6 koşul | puanlar kapalı
+PROGRESS 16 / 48 | 6 koşul | puanlar kapalı
+PROGRESS 20 / 48 | 6 koşul | puanlar kapalı
+PROGRESS 24 / 48 | 6 koşul | puanlar kapalı
+PROGRESS 28 / 48 | 6 koşul | puanlar kapalı
+PROGRESS 32 / 48 | 6 koşul | puanlar kapalı
+PROGRESS 36 / 48 | 6 koşul | puanlar kapalı
+PROGRESS 40 / 48 | 6 koşul | puanlar kapalı
+PROGRESS 44 / 48 | 6 koşul | puanlar kapalı
+PROGRESS 48 / 48 | 6 koşul | puanlar kapalı
+GATE BUDGET PASS | koşul başına 48 eş inceleme | 4482 token | ortak ilk kararlar
+GATE FROZEN PASS | ağırlık sürümleri ve kanca temizliği kontrol edildi
+PREDICTIONS_LOCKED 9b51abb1cb0091b2156aadc66cb4220b500e872c34543702f1ab0baeb2aa8451
+GATE LOCK PASS | model süreci bitti, anahtar puanlama için üretiliyor
+GATE SCORE PASS | 48/48 kayıt tam | teknik kontroller tamamlandı
+DRA-GEO-PILOT  |  BAĞIMSIZ  |  DRA_GEO_PILOT_BAGIMSIZ_v1_1_20261216T082328Z_28b942a562
+
+Koşul         Doğru   İlk token    Düzeltti   Bozdu
+DRAFT         26/48     26          6         4
+NORMAL        24/48     24          –         –
+DRA13         24/48     24          0         0
+GEO           23/48     23          1         2
+SHAM          24/48     24          0         0
+SABIT         23/48     23          0         1
+GEO_REV       24/48     24          0         0
+RULE          22/48      –         19        21
+
+Son iki sütunda referans NORMAL. RULE ek model çağrısı yapmaz.
+GEO − NORMAL   -1 doğru  |  p(artış) = 0.87500
+GEO etkin      46/48  |  Değişen karar   3/48
+İlk taslağa göre GEO   5 düzeltme  |  8 kayıp
+Uyarı          21/22 ilk hata yakalandı  |  25 yanlış alarm
+Tüm sözlük ilk token   1 düzeltme, 2 kayıp, 0 yeni biçim hatası
+GEO − GEO_REV   -1 doğru
+Sağlanmayan koşullar   paired, gain, spread, free_token, beats_DRAFT, beats_DRA13, beats_SHAM, beats_SABIT, beats_GEO_REV
+SONUÇ   BELIRSIZ
+Bu panelde devam için belirlenen koşulların tamamı sağlanmadı.
+Gerçek taslak / tümü   İsabet 21/46   Yakalama 21/22   Yanlış alarm 25/26   Özgüllük 1/26   Taban hata 22/48
+Gerçek taslak / stok   İsabet 7/16   Yakalama 7/7   Yanlış alarm 9/9   Özgüllük 0/9   Taban hata 7/16
+Gerçek taslak / sure   İsabet 7/16   Yakalama 7/7   Yanlış alarm 9/9   Özgüllük 0/9   Taban hata 7/16
+Gerçek taslak / guncelleme   İsabet 7/14   Yakalama 7/8   Yanlış alarm 7/8   Özgüllük 1/8   Taban hata 8/16
+Gerçek taslak / A   İsabet 6/14   Yakalama 6/7   Yanlış alarm 8/9   Özgüllük 1/9   Taban hata 7/16
+Gerçek taslak / B   İsabet 15/32   Yakalama 15/15   Yanlış alarm 17/17   Özgüllük 0/17   Taban hata 15/32
+Aile dışı yapay taslak / tümü   İsabet 8/16   Yakalama 8/24   Yanlış alarm 8/24   Özgüllük 16/24   Taban hata 24/48
+Aile dışı yapay taslak / stok   İsabet tanımsız   Yakalama 0/8   Yanlış alarm 0/8   Özgüllük 8/8   Taban hata 8/16
+Aile dışı yapay taslak / sure   İsabet 8/16   Yakalama 8/8   Yanlış alarm 8/8   Özgüllük 0/8   Taban hata 8/16
+Aile dışı yapay taslak / guncelleme   İsabet tanımsız   Yakalama 0/8   Yanlış alarm 0/8   Özgüllük 8/8   Taban hata 8/16
+Aile dışı yapay taslak / A   İsabet 4/8   Yakalama 4/12   Yanlış alarm 4/12   Özgüllük 8/12   Taban hata 12/24
+Aile dışı yapay taslak / B   İsabet 4/8   Yakalama 4/12   Yanlış alarm 4/12   Özgüllük 8/12   Taban hata 12/24
+ZIP    /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_GEO_PILOT/v1_1/DRA_GEO_PILOT_BAGIMSIZ_v1_1_20261216T082328Z_28b942a562/DRA_GEO_PILOT_BAGIMSIZ_v1_1_20261216T082328Z_28b942a562.zip
+ARCHIVE_STATUS   VERIFIED | /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_GEO_PILOT/v1_1/DRA_GEO_PILOT_BAGIMSIZ_v1_1_20261216T082328Z_28b942a562
+
+SÜRE    97.16 sn | COMPLETE
