@@ -1,0 +1,91 @@
+DRA 9 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_9 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] E
+RUN DRA_9_BAGIMSIZ_20261216T184721Z_be0b3c4f04 | BAĞIMSIZ | eski dosya veya Drive girdisi yok
+GPU Tesla T4 14913 MiB
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GATE SOURCE PASS | 96 donor, 32 CAL, 80 TEST | hiçbir önceki koşuya bağımlılık yok
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+ANCHOR PASS | position, token {(79, 198)}
+DONOR | 4/4 0 /96 | supervised contrast uses all 96
+CAL +/- L21_D3
+CAL +/- L21_D6
+CAL +/- L23_D3
+CAL +/- L23_D6
+CAL +/- L26_D3
+CAL +/- L26_D6
+CAL /128 [74] | READER 19
+LOCK | layer 26 dose 0.06 CAL median -2.558328628540039 5b3e75df980725652149582e3d2b6256c8596a18aa253dcec2be59d7945548c1
+TEST BASE 80 /320
+TEST BASE 160 /320
+TEST BASE 240 /320
+TEST BASE 320 /320
+TEST REP_X 80 /320
+TEST REP_X 160 /320
+TEST REP_X 240 /320
+TEST REP_X 320 /320
+TEST REP_Y 80 /320
+TEST REP_Y 160 /320
+TEST REP_Y 240 /320
+TEST REP_Y 320 /320
+TEST POS 80 /320
+TEST POS 160 /320
+TEST POS 240 /320
+TEST POS 320 /320
+TEST BOOST 80 /320
+TEST BOOST 160 /320
+TEST BOOST 240 /320
+TEST BOOST 320 /320
+PREDICTIONS_LOCKED 3e3369b0becdad32a62259a7578de935d88ec674594b74ef4f65353ce758358b
+DRA 9 | DRA_9_BAGIMSIZ_20261216T184721Z_be0b3c4f04
+Donor 4/4: 0/96 | doğru 228/384
+CAL NORMAL 67/128 | kilitli eşik -2.558329
+CAL /128 {19: 74} | seçilen L19
+CAL {'ceiling_net': 12, 'dose': 0.03, 'invalid': 0, 'lost': 0, 'safe': True, 'site': 21, 'to_A': 12, 'to_B': 0}
+CAL {'ceiling_net': 26, 'dose': 0.06, 'invalid': 0, 'lost': 0, 'safe': True, 'site': 21, 'to_A': 26, 'to_B': 0}
+CAL {'ceiling_net': 7, 'dose': 0.03, 'invalid': 0, 'lost': 0, 'safe': True, 'site': 23, 'to_A': 7, 'to_B': 0}
+CAL {'ceiling_net': 21, 'dose': 0.06, 'invalid': 0, 'lost': 0, 'safe': True, 'site': 23, 'to_A': 21, 'to_B': 0}
+CAL {'ceiling_net': 18, 'dose': 0.03, 'invalid': 0, 'lost': 0, 'safe': True, 'site': 26, 'to_A': 18, 'to_B': 0}
+CAL {'ceiling_net': 42, 'dose': 0.06, 'invalid': 0, 'lost': 0, 'safe': True, 'site': 26, 'to_A': 42, 'to_B': 0}
+L26 | doz %6
+BASE /320 | NORMAL=187 NOOP=187 TRUE=188 SHAM=187 REV=156 LABEL=203 PLUS=184 MINUS=160 SENSOR=204 SWAP=202 THRESH=202 ORTH=186
+REP_X /320 | NORMAL=197 TRUE=192 SHAM=193 LABEL=178 SENSOR=202 SWAP=178 THRESH=182 ORTH=202
+REP_Y /320 | NORMAL=198 TRUE=189 SHAM=197 LABEL=193 SENSOR=200 SWAP=192 THRESH=187 ORTH=194
+POS /320 | NORMAL=187 TRUE=189 SHAM=187 LABEL=186 SENSOR=199 SWAP=186 THRESH=189 ORTH=185
+BOOST /320 | NORMAL=191 TRUE=192 SHAM=190 LABEL=208 SENSOR=205 SWAP=206 THRESH=207 ORTH=188
+BASE yön değişiminde farklı çıktı /320 204 | iki yönün teorik tavanı 274
+Erişilebilir düzeltme 87 | gerçekleşen 35 | kaçan 52 | zorunlu kayıp 0
+Eşikle yönlendirme (kayıttan) /320 202
+SENSOR A_B | düzeltme 0 | bozma 7 | net -7
+SENSOR B_A | düzeltme 55 | bozma 31 | net +24
+SENSOR-NORMAL +0.0531 | %95 GA [0.009375, 0.096875]
+SENSOR-THRESH +0.0063 | %95 GA [-0.04375, 0.05625]
+SENSOR-SWAP +0.0063 | %95 GA [-0.05, 0.0625]
+SENSOR-ORTH +0.0563 | %95 GA [0.01875, 0.09375]
+SENSOR çift yönlü ek kanıt False | SWAP uyumu 230/320
+TRUE A_B | değişim 7 | düzeltme 0 | bozma 7 | net -7
+TRUE B_A | değişim 62 | düzeltme 35 | bozma 27 | net +8
+İki tekrar yönünde birlikte doğru /320 | NORMAL=114 TRUE=82 SHAM=113 LABEL=59 SWAP=58 SENSOR=112 THRESH=65
+BASE 4/4 /80 | NORMAL=0 NOOP=0 TRUE=2 SHAM=0 REV=1 LABEL=22 PLUS=5 MINUS=0 SENSOR=4 SWAP=22 THRESH=15 ORTH=1
+TRUE-threshold_patch -0.0437 | %95 GA [-0.0875, 0.0]
+TRUE-SHAM +0.0031 | %95 GA [-0.0375, 0.04375]
+TRUE-NORMAL +0.0031 | %95 GA [-0.0375, 0.04375]
+TRUE-REV +0.1000 | %95 GA [0.04375, 0.15625]
+TRUE-LABEL -0.0469 | %95 GA [-0.096875, 0.0]
+TRUE-PLUS +0.0125 | %95 GA [-0.025, 0.046875]
+TRUE-MINUS +0.0875 | %95 GA [0.05625, 0.11875]
+TRUE-SENSOR -0.0500 | %95 GA [-0.071875, -0.028125]
+TRUE-SWAP -0.0437 | %95 GA [-0.090625, 0.003125]
+TRUE-THRESH -0.0437 | %95 GA [-0.0875, 0.0]
+Düzeltme 35 | bozulma 34
+Basit okumalara karşı ek yarar: False
+{'cal_valid': True, 'sensor': False, 'primary': False, 'normal': False, 'reverse': True, 'label': False, 'common': False, 'fixed_sign': False, 'threshold': False, 'bidirectional': False, 'valid': True, 'strata': False, 'identity': False, 'repeat': False, 'variants': False}
+SONUÇ HEDEF_ETKI_DESTEKLENMEDI
+ZIP /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_9/DRA_9_BAGIMSIZ_20261216T184721Z_be0b3c4f04/DRA_9_BAGIMSIZ_20261216T184721Z_be0b3c4f04.zip
+ARCHIVE_STATUS VERIFIED | /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_9/DRA_9_BAGIMSIZ_20261216T184721Z_be0b3c4f04
+
+SÜRE 1937.36 sn | COMPLETE | /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_9/DRA_9_BAGIMSIZ_20261216T184721Z_be0b3c4f04
