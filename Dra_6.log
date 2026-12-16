@@ -1,0 +1,57 @@
+DRA 6 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_6 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] E
+RUN DRA_6_BAGIMSIZ_20261216T154947Z_19c206369f | BAĞIMSIZ | eski dosya veya Drive girdisi yok
+GPU Tesla T4 14913 MiB
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GATE SOURCE PASS | 96 donor, 32 CAL, 80 TEST | hiçbir önceki koşuya bağımlılık yok
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+ANCHOR PASS | position, token {(73, 198)}
+DONOR | 4/4 2 /96 | supervised contrast uses all 96
+CAL | L 3 complete
+CAL | L 7 complete
+CAL | L 11 complete
+CAL | L 15 complete
+CAL | L 19 complete
+CAL | L 23 complete
+CAL | L 26 complete
+CAL LOCK 23 0.03 03630319798a349a28590a6d7f4ffb262d131fca051332e3e0cb63579e2c81b1
+TEST BASE 80 /320
+TEST BASE 160 /320
+TEST BASE 240 /320
+TEST BASE 320 /320
+TEST REP 80 /320
+TEST REP 160 /320
+TEST REP 240 /320
+TEST REP 320 /320
+TEST POS 80 /320
+TEST POS 160 /320
+TEST POS 240 /320
+TEST POS 320 /320
+TEST BOOST 80 /320
+TEST BOOST 160 /320
+TEST BOOST 240 /320
+TEST BOOST 320 /320
+PREDICTIONS_LOCKED f7641aa43e4db693f581b1909b40132b1ec234c760a718c98b3406e73095ac6a
+DRA 6 | DRA_6_BAGIMSIZ_20261216T154947Z_19c206369f
+Donor 4/4: 2/96 | doğru 230/384
+CAL NORMAL 72/128 | en iyi ham TRUE-SHAM 11/128
+CAL iç okuma /128 | L3=64 L7=64 L11=64 L15=66 L19=86 L23=82 L26=82 | SWAP=82
+L23 | doz %3
+BASE /320 | NORMAL=186 NOOP=186 TRUE=208 SHAM=186 REV=167 LABEL=208 SENSOR=222 SWAP=224
+REP /320 | NORMAL=183 TRUE=207 SHAM=183 SENSOR=220 SWAP=222
+POS /320 | NORMAL=184 TRUE=208 SHAM=184 SENSOR=224 SWAP=226
+BOOST /320 | NORMAL=183 TRUE=206 SHAM=183 SENSOR=224 SWAP=226
+TRUE-SHAM +0.0688 | %95 GA [0.034375, 0.103125]
+Düzeltme 32 | bozulma 10
+Basit okumalara karşı ek yarar: False
+{'primary': False, 'normal': True, 'reverse': True, 'label': False, 'common': False, 'valid': True, 'strata': True, 'identity': True, 'variants': True}
+SONUÇ BELIRSIZ_VEYA_KARISIK
+ZIP /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_6/DRA_6_BAGIMSIZ_20261216T154947Z_19c206369f/DRA_6_BAGIMSIZ_20261216T154947Z_19c206369f.zip
+ARCHIVE_STATUS VERIFIED | /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_6/DRA_6_BAGIMSIZ_20261216T154947Z_19c206369f
+
+SÜRE 1864.15 sn | COMPLETE | /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_6/DRA_6_BAGIMSIZ_20261216T154947Z_19c206369f
