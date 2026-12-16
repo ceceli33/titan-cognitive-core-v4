@@ -1,0 +1,61 @@
+DRA 2 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_2 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] E
+RUN DRA_2_BAGIMSIZ_20261216T084050Z_d113249f0c | BAĞIMSIZ | ana deneyden hiçbir girdi okunmaz
+GATE GPU PASS | Tesla T4 | boş MiB 14913
+YEREL /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_2/DRA_2_BAGIMSIZ_20261216T084050Z_d113249f0c
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GATE SOURCE PASS | 00ca33223d6aae6d | bağımsız panel 32a5e2351597c834
+BİRİNCİL ÖLÇÜM   48 kanıt çifti | müdahale kapalı
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+GATE PANEL PASS | 24 kanıt çifti | 96 ayrı soru | sınav etiketi yok
+GATE CALIBRATION PASS | eksenler sabitlendi | 1b65d8819bd37eca
+PROGRESS 4 / 96
+PROGRESS 8 / 96
+PROGRESS 12 / 96
+PROGRESS 16 / 96
+PROGRESS 20 / 96
+PROGRESS 24 / 96
+PROGRESS 28 / 96
+PROGRESS 32 / 96
+PROGRESS 36 / 96
+PROGRESS 40 / 96
+PROGRESS 44 / 96
+PROGRESS 48 / 96
+PROGRESS 52 / 96
+PROGRESS 56 / 96
+PROGRESS 60 / 96
+PROGRESS 64 / 96
+PROGRESS 68 / 96
+PROGRESS 72 / 96
+PROGRESS 76 / 96
+PROGRESS 80 / 96
+PROGRESS 84 / 96
+PROGRESS 88 / 96
+PROGRESS 92 / 96
+PROGRESS 96 / 96
+GATE BUDGET PASS | 96 ilk karar ve 192 salt okuma
+GATE FROZEN PASS | ağırlık sürümleri ve kanca temizliği kontrol edildi
+PREDICTIONS_LOCKED 37e05082b7ce8e3436e9cfa3ef006cf22d700e65637b02abe02c1cb884e4b972
+GATE LOCK PASS | model süreci bitti, anahtar puanlama için üretiliyor
+GATE SCORE PASS | 96/96 kayıt tam | teknik kontroller tamamlandı
+DRA 2 | SENSÖR | DRA_2_BAGIMSIZ_20261216T084050Z_d113249f0c
+İlk hata 49/96 | eski eşikte 33 alarm, 17 isabet
+Çift yönü   23 beklenen, 25 ters, 0 bağ | p = 0.66727
+stok   8 beklenen / 8 ters / 0 bağ
+sure   6 beklenen / 10 ters / 0 bağ
+guncelleme   9 beklenen / 7 ters / 0 bağ
+İlk hata AUC | tümü / aynı aile ve harf / karşılaştırma sayısı
+Ham sensör   0.5002 / 0.5024 / 416
+A/B farkı   0.5041 / 0.512 / 416
+Model kararsızlığı   0.5523 / 0.5817 / 416
+SONUÇ   BELIRSIZ
+Karar düzeltme bu koşuda sınanmadı.
+ZIP    /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_2/DRA_2_BAGIMSIZ_20261216T084050Z_d113249f0c/DRA_2_BAGIMSIZ_20261216T084050Z_d113249f0c.zip
+ARCHIVE_STATUS   VERIFIED | /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_2/DRA_2_BAGIMSIZ_20261216T084050Z_d113249f0c
+
+SÜRE    137.73 sn | COMPLETE
