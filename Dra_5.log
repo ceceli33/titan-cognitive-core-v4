@@ -1,0 +1,53 @@
+DRA 5 v1.2  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_5 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] E
+RUN DRA_5_BAGIMSIZ_20261216T142516Z_e3551b44eb | BAĞIMSIZ | eski dosya veya Drive girdisi yok
+GPU Tesla T4 14913 MiB
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GATE SOURCE PASS | 32 donor senaryosu | 80 bağımsız sınav senaryosu | 5 kol
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+GATE ANCHOR PASS | {49}
+SITE_LOCK 3 | split cosine 0.9998114705085754 | half-delta norm 0.19424428045749664 | donor anchor positions [49]
+PROGRESS 40 /640 | five arms
+PROGRESS 80 /640 | five arms
+PROGRESS 120 /640 | five arms
+PROGRESS 160 /640 | five arms
+PROGRESS 200 /640 | five arms
+PROGRESS 240 /640 | five arms
+PROGRESS 280 /640 | five arms
+PROGRESS 320 /640 | five arms
+PROGRESS 360 /640 | five arms
+PROGRESS 400 /640 | five arms
+PROGRESS 440 /640 | five arms
+PROGRESS 480 /640 | five arms
+PROGRESS 520 /640 | five arms
+PROGRESS 560 /640 | five arms
+PROGRESS 600 /640 | five arms
+PROGRESS 640 /640 | five arms
+ANCHOR_POSITIONS [49] | absolute position observed among donors 640 /640
+PREDICTIONS_LOCKED b6b91e033238e4d799b0303662a78a7bf4a83a515788dfa529e0dc177dced8dc
+GATE TENSOR PASS | donor farkı, site, aynı pre-state, fiziksel yön ve doz
+DRA 5 | DRA_5_BAGIMSIZ_20261216T142516Z_e3551b44eb
+Katman 3 | donor split cosine 0.99981
+NORMAL  | doğru 356/640 | geçerli 640/640 | kesilen 0
+NOOP    | doğru 356/640 | geçerli 640/640 | kesilen 0
+TRUE    | doğru 356/640 | geçerli 640/640 | kesilen 0
+SHAM    | doğru 356/640 | geçerli 640/640 | kesilen 0
+REV     | doğru 356/640 | geçerli 640/640 | kesilen 0
+TRUE_minus_SHAM +0.0000 | %95 GA [0.0, 0.0]
+TRUE_minus_NORMAL +0.0000 | %95 GA [0.0, 0.0]
+REV_minus_NORMAL +0.0000 | %95 GA [0.0, 0.0]
+SHAM_minus_NORMAL +0.0000 | %95 GA [0.0, 0.0]
+TRUE_minus_REV +0.0000 | %95 GA [0.0, 0.0]
+NOOP aynı 640/640
+{'noop_exact': True, 'base_gain': False, 'reverse_separation': False, 'robust_names': False, 'templates': False, 'roles': False, 'valid_gain': False, 'dose': True, 'calibration': True, 'anchor': True}
+SONUÇ HEDEF_ETKI_DESTEKLENMEDI
+Dar kural aktarımı araştırması; genel doğruluk/geometrik vicdan iddiası değil.
+ZIP /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_5/DRA_5_BAGIMSIZ_20261216T142516Z_e3551b44eb/DRA_5_BAGIMSIZ_20261216T142516Z_e3551b44eb.zip
+ARCHIVE_STATUS VERIFIED | /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_5/DRA_5_BAGIMSIZ_20261216T142516Z_e3551b44eb
+
+SÜRE 702.84 sn | COMPLETE | /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_5/DRA_5_BAGIMSIZ_20261216T142516Z_e3551b44eb
