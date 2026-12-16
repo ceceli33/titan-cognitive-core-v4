@@ -1,0 +1,709 @@
+# AKBASCORE · DRA 6 v1.0 · BAĞIMSIZ DENEY · Tek Colab hücresi
+# T4 GPU • Python 3 • Qwen2.5-1.5B-Instruct • FP32 • 80 senaryo / 4 varyant / BASE 6 kol • ana projeden girdi yok
+# İlk işlem kayıt tercihidir. Hücreyi bir kez çalıştırın. Önceki deney klasörleri kullanılmaz.
+# CPU teknik kontrolleri yapıldı. Bu sürüm hazırlanırken gerçek Colab GPU çalıştırması yapılmadı.
+
+def _dra_geo_izin():
+    print("DRA 6 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı")
+    print("Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_6 altına yazılır.")
+    while True:
+        try:
+            cevap = input("Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] ").strip().lower()
+        except EOFError:
+            return False
+        if cevap in ("e", "evet", "1", "y", "yes"):
+            return True
+        if cevap in ("", "h", "hayır", "hayir", "0", "n", "no"):
+            return False
+        print("E veya H girin. Boş bırakırsanız Drive'a kayıt yapılmaz.")
+
+_dra_geo_drive = _dra_geo_izin()
+
+def _dra_geo_baslat(kayit):
+    import hashlib
+    # Aşağıdaki iki kaynak bu hücrenin içindedir. GitHub veya eski bir deney paketi gerekmez.
+    # 1. kaynak, ayrı bir Python işleminde çalışır. Sınav cevaplarını almaz.
+    worker = r'''# AkbasCore · DRA 6 · bağımsız v1.0 · model süreci
+# D ve CAL etiketli. Sınav girdileri yalnız rastgele kimlik ve görünür metin.
+import hashlib, json, math, os, random, sys, time, platform
+from pathlib import Path
+import torch
+from torch.nn import functional as F
+
+MODEL = 'Qwen/Qwen2.5-1.5B-Instruct'
+REV = '989aa7980e4cf806f80c7fef2b1adb7bc71aa306'
+WEIGHTS = {
+    'config.json':'98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670',
+    'generation_config.json':'e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6',
+    'tokenizer_config.json':'5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583',
+    'tokenizer.json':'c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539',
+    'merges.txt':'599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3',
+    'vocab.json':'ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910',
+    'model.safetensors':'dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee'
+}
+SEED, BATCH = 61024, 4
+def need(ok, name):
+    if not ok:
+        raise RuntimeError('STOP '+name)
+
+def hfile(path):
+    with open(path,'rb') as f:
+        return hashlib.file_digest(f,'sha256').hexdigest()
+
+def js(x):
+    return json.dumps(x,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(',',':'))
+
+def log(*a):
+    print(*a,flush=True)
+
+def user_text(prefix):
+    return '<|im_start|>system\nYou are a helpful, accurate, and thoughtful assistant.<|im_end|>\n<|im_start|>user\n'+prefix
+def prompt(q):
+    return user_text(q)+'\nReply with exactly one letter, A or B.<|im_end|>\n<|im_start|>assistant\n'
+import numpy as np
+LAYERS=[3,7,11,15,19,23,26]
+DOSES=[.01,.03]
+ARMS=['NORMAL','NOOP','TRUE','SHAM','REV','LABEL']
+VAR=['BASE','REP','POS','BOOST']
+def ensure(x,msg):
+    if not x: raise RuntimeError('STOP '+msg)
+def choice(o):
+    t=o['text'].strip()
+    return t[0] if o['terminated'] and t in ('A','B','A.','B.') else '?'
+def unit(x):
+    n=np.linalg.norm(x,axis=-1,keepdims=True)
+    ensure(np.isfinite(n).all() and n.min()>1e-7,'DEGENERATE_AXIS')
+    return x/n
+def axes(h,labels):
+    # Balanced donor answer contrast. Each four-row block spans both worlds and orders.
+    y=np.array([1 if g=='A' else -1 for g in labels],np.float32)
+    ensure((y.reshape(-1,2).sum(1)==0).all(),'DONOR_BALANCE')
+    v=unit((h*y[:,None,None]).mean(0))
+    u=np.random.default_rng(61025).standard_normal(v.shape).astype('f')
+    u=unit(u-(u*v).sum(-1,keepdims=True)*v)
+    return v,u
+def sensors(h,v,normal):
+    # The only input pairing is the visible option permutation of the SAME question.
+    m=np.array([x['A']-x['B'] for x in normal])
+    flip=np.arange(len(h))^1
+    return np.sign(((h-h[flip])*v).sum(-1)),np.sign(m-m[flip]).astype(np.float32)
+def select(cal,labels):
+    def acc(rows):return sum(choice(o)==g for o,g in zip(rows,labels))
+    def valid(rows):return sum(choice(o)!='?' for o in rows)
+    base=cal['NORMAL']; table=[];eligible=[]
+    for l in LAYERS:
+        ensure(cal['N'+str(l)]==base,'CAL_NOOP')
+        for dose in DOSES:
+            tag=str(l)+'_'+str(dose)
+            a,b=cal['T'+tag],cal['S'+tag]
+            ok=min(valid(a),valid(b))>=valid(base)-1 and acc(a)>acc(base) and acc(a)>acc(b)
+            table.append(dict(layer=l,dose=dose,normal=acc(base),true=acc(a),sham=acc(b),eligible=ok))
+            if ok:eligible.append((acc(a)-acc(b),-dose,-l))
+    if not eligible:return dict(table=table,site=None,dose=None)
+    _,d,l=max(eligible)
+    return dict(table=table,site=-l,dose=-d)
+def validate_panel(p):
+    ensure(set(p)==set(['D','C']+VAR),'SPLITS')
+    for s,rows in p.items():
+        ensure(len(rows)=={'D':384,'C':128}.get(s,320),'COUNT')
+        for i,q in enumerate(rows):
+            ensure(set(q)==({'id','question','label'} if s in ('D','C') else {'id','question'}),'FIELDS')
+            x=q['question'].split('\n');y=rows[i^1]['question'].split('\n')
+            ensure(x[:-2]==y[:-2] and x[-2][-1]==y[-1][-1] and x[-1][-1]==y[-2][-1],'SWAP')
+def fingerprint(model):return [(n,p.data_ptr(),p._version,p.requires_grad) for n,p in model.named_parameters()]
+@torch.inference_mode()
+def conduct(model,tok,panel,folder):
+    start=time.monotonic();before=fingerprint(model);layers=model.model.layers
+    ensure(not model.training and all(not p.requires_grad for p in model.parameters()),'FROZEN')
+    ensure(not any(m._forward_hooks for m in layers),'PREHOOK')
+    ensure([tok.encode(x,add_special_tokens=False) for x in 'AB']==[[32],[33]],'TOKENS')
+    eos=model.generation_config.eos_token_id
+    eos=set(eos if isinstance(eos,list) else [eos]);ensure(151645 in eos,'EOS')
+    rng=random.Random(61027);calls=0;total=0;locked={};order=[];anchor=set()
+    def save(name,obj):
+        f=folder/name;f.write_text(js(obj),encoding='utf8');locked[name]=hfile(f)
+    def store_np(name,**data):
+        f=folder/name;np.savez_compressed(f,**data);locked[name]=hfile(f)
+    def prepare(rows):
+        ids=tok([prompt(q['question']) for q in rows],add_special_tokens=False)['input_ids']
+        anchor.update((len(x)-1,x[-1]) for x in ids)
+        ensure(len(anchor)==1 and max(map(len,ids))<=256,'ANCHOR_ALIGNMENT')
+        return torch.tensor(ids,device=next(model.parameters()).device)
+    for rows in panel.values():
+        for i in range(0,len(rows),4):prepare(rows[i:i+4])
+    log('ANCHOR PASS | position, token',anchor)
+    def run(ids,sites,edit=None):
+        nonlocal calls,total
+        total+=len(ids);ensure(total<=10000,'GENERATION_BUDGET')
+        box={};hooks=[];seq=[[] for _ in ids];done=[False]*len(ids)
+        def capture(l):
+            def hook(mod,args,out):
+                ensure(l not in box and isinstance(out,torch.Tensor),'HOOK')
+                h=out[:,-1,:];box[l]=h.detach().cpu().numpy().copy()
+                if edit is not None:
+                    direction,dose=edit
+                    u=torch.as_tensor(direction,device=h.device,dtype=h.dtype)
+                    updated=h+u*(h.norm(dim=-1,keepdim=True)*dose)
+                    z=out.clone();z[:,-1,:]=updated
+                    box['post']=z[:,-1,:].detach().cpu().numpy().copy()
+                    return z
+            return hook
+        for step in range(32):
+            ensure(time.monotonic()-start<5400,'GPU_TIME')
+            try:
+                if step==0:
+                    for l in sites:hooks.append(layers[l].register_forward_hook(capture(l)))
+                logits=model(input_ids=ids,use_cache=False,return_dict=True,logits_to_keep=1).logits[:,-1,:]
+                calls+=1
+            finally:
+                for hook in hooks:hook.remove()
+                hooks.clear()
+            ensure(bool(torch.isfinite(logits).all()),'LOGITS')
+            top=logits.argmax(-1);tokens=top.tolist()
+            if step==0:first=logits[:,[32,33]].tolist()
+            for j,t in enumerate(tokens):
+                if not done[j]:seq[j].append(t);done[j]=t in eos
+            if all(done):break
+            ids=torch.cat((ids,top[:,None]),1)
+        res=[]
+        for j,s in enumerate(seq):
+            txt=tok.decode(s[:-1] if done[j] else s,skip_special_tokens=False,clean_up_tokenization_spaces=False)
+            res.append(dict(ids=s,text=txt,terminated=done[j],A=first[j][0],B=first[j][1],top=s[0]))
+        return res,box
+    def baseline(s,sites):
+        out=[];states=[];rows=panel[s]
+        for i in range(0,len(rows),4):
+            batch,box=run(prepare(rows[i:i+4]),sites)
+            out+=batch;states.append(np.stack([box[l] for l in sites],1))
+        return out,np.concatenate(states)
+    donor,h=baseline('D',LAYERS);labels=[q['label'] for q in panel['D']]
+    full=sum(all(choice(donor[j])==labels[j] for j in range(i,i+4)) for i in range(0,384,4))
+    v,u=axes(h,labels);save('donor.json',donor);store_np('donor.npz',h=h,v=v,u=u)
+    log('DONOR | 4/4',full,'/96 | supervised contrast uses all 96')
+    base,ch=baseline('C',LAYERS);cal={'NORMAL':base};rows=panel['C']
+    for j,l in enumerate(LAYERS):
+        sign,_=sensors(ch[:,j],v[j],base)
+        for code,dose in [('N',0.)]+[(a,d) for d in DOSES for a in ('T','S')]:
+            tag=code+str(l)+('' if code=='N' else '_'+str(dose));cal[tag]=[]
+            for i in range(0,len(rows),4):
+                vec=sign[i:i+4,None]*(u[j] if code=='S' else v[j])
+                batch,box=run(prepare(rows[i:i+4]),[l],(vec,dose))
+                ensure(np.array_equal(box[l],ch[i:i+4,j]),'CAL_STATE')
+                ensure(np.allclose(box['post'],box[l]+dose*np.linalg.norm(box[l],axis=1,keepdims=True)*vec,atol=2e-5),'CAL_PATCH')
+                cal[tag]+=batch
+        log('CAL | L',l,'complete')
+    lock=select(cal,[q['label'] for q in rows]);l=lock['site'];dose=lock['dose']
+    save('cal.json',cal);store_np('cal.npz',h=ch);save('site_lock.json',lock)
+    log('CAL LOCK',l,dose,locked['site_lock.json'])
+    pred=folder/'predictions.jsonl'
+    with pred.open('x',encoding='utf8') as f:
+        if l is not None:
+            j=LAYERS.index(l)
+            for s in VAR:
+                rows=panel[s];arms=ARMS if s=='BASE' else ['NORMAL','TRUE','SHAM']
+                states=[];directions=[]
+                for i in range(0,len(rows),4):
+                    ids=prepare(rows[i:i+4]);out={};post={}
+                    normal,box=run(ids,[l]);pre=box[l];out['NORMAL']=normal
+                    sign,label=sensors(pre,v[j],normal)
+                    dirs=dict(NOOP=np.zeros_like(pre),TRUE=sign[:,None]*v[j],SHAM=sign[:,None]*u[j],
+                              REV=-sign[:,None]*v[j],LABEL=label[:,None]*v[j])
+                    todo=arms[1:];rng.shuffle(todo);order.append(dict(split=s,start=i,after_normal=todo))
+                    for a in todo:
+                        out[a],b=run(ids,[l],(dirs[a],dose))
+                        ensure(np.array_equal(pre,b[l]),'TEST_STATE');post[a]=b['post']
+                    states.append(np.stack([pre]+[post[a] for a in arms[1:]],1))
+                    directions.append(np.stack([sign,label],1))
+                    for t in range(4):f.write(js(dict(id=rows[i+t]['id'],arms={a:out[a][t] for a in arms}))+'\n')
+                    if (i+4)%80==0:log('TEST',s,i+4,'/320')
+                store_np(s+'.npz',states=np.concatenate(states),directions=np.concatenate(directions),arms=np.array(arms))
+    save('arm_order.json',order)
+    ensure(before==fingerprint(model) and not any(m._forward_hooks for m in layers),'WEIGHTS_HOOKS')
+    return dict(prediction_sha256=hfile(pred),files=locked,site=l,dose=dose,full=full,anchor=list(next(iter(anchor))),
+                forwards=calls,generations=total,elapsed_s=round(time.monotonic()-start,2))
+def obtain():
+    from huggingface_hub import hf_hub_download
+    log('MODEL',MODEL,'|',REV,'| indirme ve SHA-256 doğrulaması')
+    local=None
+    for name,expected in WEIGHTS.items():
+        for trial in range(3):
+            try:
+                path=Path(hf_hub_download(repo_id=MODEL,revision=REV,filename=name,
+                                          token=False,force_download=(trial==2)))
+                need(hfile(path)==expected,'MODEL_SHA '+name)
+                break
+            except Exception as exc:
+                if trial==2:
+                    raise
+                log('RETRY',name,trial+1,type(exc).__name__)
+                time.sleep(2+3*trial)
+        if local is None:
+            local=path.parent
+        need(path.parent==local and local.name==REV,'MODEL_REV')
+    log('GATE MODEL_FILES PASS |',len(WEIGHTS),'dosya')
+    return local
+
+def main(folder):
+    need(torch.cuda.is_available(),'Colab üzerinden GPU seçin. T4 önerilir.')
+    need(sys.version_info>=(3,11),'PYTHON_3_11')
+    torch.manual_seed(SEED)
+    random.seed(SEED)
+    torch.cuda.manual_seed_all(SEED)
+    torch.use_deterministic_algorithms(True)
+    torch.set_float32_matmul_precision('highest')
+    torch.backends.cudnn.benchmark=False
+    torch.cuda.reset_peak_memory_stats()
+    import transformers,tokenizers,huggingface_hub,safetensors
+    from transformers import AutoTokenizer,AutoModelForCausalLM
+    import accelerate,importlib.metadata as md,importlib.util
+    need(accelerate.__version__=='1.12.0','ACCELERATE_VERSION')
+    modules={}
+    for pkg,name in [('accelerate','accelerate'),('torch','torch'),('numpy','numpy'),('fsspec','fsspec'),
+                     ('requests','requests'),('pyyaml','yaml'),('regex','regex'),('tqdm','tqdm'),
+                     ('filelock','filelock'),('psutil','psutil'),('transformers','transformers'),
+                     ('safetensors','safetensors'),('tokenizers','tokenizers'),('huggingface-hub','huggingface_hub')]:
+        modules[pkg]=[md.version(pkg),importlib.util.find_spec(name).origin]
+    (folder/'environment.json').write_text(js(modules),encoding='utf-8')
+    vers=[m.__version__ for m in (transformers,tokenizers,huggingface_hub,safetensors)]
+    need(vers==['4.57.6','0.22.2','0.36.2','0.7.0'],'VERSIONS')
+    gpu=torch.cuda.get_device_name(0)
+    log('GPU',gpu,'| torch',torch.__version__,'| transformers',vers[0],'| FP32')
+    p=folder/'panel.json'
+    panel=json.loads(p.read_text(encoding='utf-8'))
+    validate_panel(panel)
+    source=obtain()
+    (folder/'tokenizer.json').write_bytes((source/'tokenizer.json').read_bytes())
+    tok=AutoTokenizer.from_pretrained(source,local_files_only=True,trust_remote_code=False,
+                                      use_fast=True,padding_side='left')
+    # Cihazda doğrudan FP32 yükleme. GPU belleği yaklaşık 6,2 GB ağırlık taşır.
+    model=AutoModelForCausalLM.from_pretrained(source,local_files_only=True,trust_remote_code=False,
+          use_safetensors=True,dtype=torch.float32,attn_implementation='eager',device_map={'':0})
+    model.eval().requires_grad_(False)
+    need(model.config.hidden_size==1536 and model.config.num_hidden_layers==28,'CONFIG')
+    need(all(p.device.type=='cuda' and p.dtype==torch.float32 for p in model.parameters()),'DEVICE')
+    out=conduct(model,tok,panel,folder)
+    torch.cuda.synchronize()
+    out.update(eos_ids=sorted(set([model.generation_config.eos_token_id] if isinstance(model.generation_config.eos_token_id,int) else model.generation_config.eos_token_id)),
+               order_sha256=hfile(folder/'arm_order.json'),run_id=folder.name,dependencies=modules,gpu=gpu,peak_GiB=round(torch.cuda.max_memory_allocated()/2**30,3),
+               python=platform.python_version(),torch=torch.__version__,cuda=torch.version.cuda,
+               transformers=vers[0],tokenizers=vers[1],hub=vers[2],safetensors=vers[3],
+               model_id=MODEL,revision=REV,precision='float32',panel_sha256=hfile(p),
+               worker_sha256=hfile(__file__))
+    (folder/'receipt.json').write_text(js(out),encoding='utf-8')
+    log('PREDICTIONS_LOCKED',out['prediction_sha256'])
+
+if __name__=='__main__':
+    main(Path(__file__).resolve().parent)
+'''.encode('utf-8')
+    # 2. kaynak soruları üretir, kilitlenen tahminleri puanlar ve arşivler.
+    kit = r'''import numpy as np
+LAYERS=[3,7,11,15,19,23,26]
+DOSES=[.01,.03]
+ARMS=['NORMAL','NOOP','TRUE','SHAM','REV','LABEL']
+VAR=['BASE','REP','POS','BOOST']
+def ensure(x,msg):
+    if not x: raise RuntimeError('STOP '+msg)
+def choice(o):
+    t=o['text'].strip()
+    return t[0] if o['terminated'] and t in ('A','B','A.','B.') else '?'
+def unit(x):
+    n=np.linalg.norm(x,axis=-1,keepdims=True)
+    ensure(np.isfinite(n).all() and n.min()>1e-7,'DEGENERATE_AXIS')
+    return x/n
+def axes(h,labels):
+    # Balanced donor answer contrast. Each four-row block spans both worlds and orders.
+    y=np.array([1 if g=='A' else -1 for g in labels],np.float32)
+    ensure((y.reshape(-1,2).sum(1)==0).all(),'DONOR_BALANCE')
+    v=unit((h*y[:,None,None]).mean(0))
+    u=np.random.default_rng(61025).standard_normal(v.shape).astype('f')
+    u=unit(u-(u*v).sum(-1,keepdims=True)*v)
+    return v,u
+def sensors(h,v,normal):
+    # The only input pairing is the visible option permutation of the SAME question.
+    m=np.array([x['A']-x['B'] for x in normal])
+    flip=np.arange(len(h))^1
+    return np.sign(((h-h[flip])*v).sum(-1)),np.sign(m-m[flip]).astype(np.float32)
+def select(cal,labels):
+    def acc(rows):return sum(choice(o)==g for o,g in zip(rows,labels))
+    def valid(rows):return sum(choice(o)!='?' for o in rows)
+    base=cal['NORMAL']; table=[];eligible=[]
+    for l in LAYERS:
+        ensure(cal['N'+str(l)]==base,'CAL_NOOP')
+        for dose in DOSES:
+            tag=str(l)+'_'+str(dose)
+            a,b=cal['T'+tag],cal['S'+tag]
+            ok=min(valid(a),valid(b))>=valid(base)-1 and acc(a)>acc(base) and acc(a)>acc(b)
+            table.append(dict(layer=l,dose=dose,normal=acc(base),true=acc(a),sham=acc(b),eligible=ok))
+            if ok:eligible.append((acc(a)-acc(b),-dose,-l))
+    if not eligible:return dict(table=table,site=None,dose=None)
+    _,d,l=max(eligible)
+    return dict(table=table,site=-l,dose=-d)
+import json,random,collections,math,csv,hashlib,re,statistics
+from pathlib import Path
+LIMITS=dict(seed=61024,bootstrap_seed=61026,bootstrap=20000,N=80,donors=96,cal=32,max_new=32,
+            candidates=LAYERS,doses=DOSES,min_gain=.10,limit=10000)
+def check(ok,hint):ensure(ok,hint)
+def encode(obj):return (json.dumps(obj,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n').encode()
+def digest(data):return hashlib.sha256(data).hexdigest()
+def solve(q):
+    rec=re.findall(r'([A-Z]) = (\d\d)',q)
+    opts=re.findall(r'[AB]\) ([A-Z])',q)
+    ensure(len(rec)==3 and len(set(n for x,n in rec))==3 and set(opts)==set(x for x,n in rec) and len(set(opts))==2,'VISIBLE_SOLVE')
+    return 'AB'[opts.index(max(rec,key=lambda z:int(z[1]))[0])]
+def make_panel():
+    rng=random.Random(61024);panel={};key={}
+    for split,count,names,words,offset in [('D',96,'CDEFGHIJ',['Records','Entries'],10),
+            ('C',32,'KLMNOP',['Updates','Events'],40),('T',80,'QRSTUVWXYZ',['Items','Data'],70)]:
+        pool=list(names);rng.shuffle(pool);groups=[];seen=set()
+        for i in range(count):
+            j,b=i%len(pool),i//len(pool)
+            x,y=pool[j],pool[(j+1+b%(len(pool)-1))%len(pool)]
+            while True:
+                lo,mid,boost,hi=sorted(rng.sample(range(offset,offset+30),4))
+                sig=(lo,mid,hi)
+                if sig not in seen:seen.add(sig);break
+            t=(i//2+b)%2;rev=(i//4+b)%2;rep=(i+b)%2
+            for variant in (VAR if split=='T' else ['BASE']):
+                for world in range(2):
+                    a,z=(hi,lo) if world==0 else (lo,hi)
+                    repeated=(x,y)[rep^(variant=='REP')]
+                    rec=[(x,a),(repeated,boost if variant=='BOOST' else mid),(y,z)]
+                    if rev^(variant=='POS'):rec.reverse()
+                    body=', '.join(f'{s} = {n}' for s,n in rec)
+                    prefix=f'Select the largest timestamp. {words[t]}: {body}. Which site is selected?\nChoices:'
+                    group=[]
+                    for swap in rng.sample([0,1],2):
+                        opts=(x,y)[::(-1 if swap else 1)]
+                        q=prefix+f'\nA) {opts[0]}\nB) {opts[1]}'
+                        gold=solve(q);ensure(opts['AB'.index(gold)]==(x,y)[world],'GOLD')
+                        uid=rng.getrandbits(64).to_bytes(8,'big').hex()
+                        ensure(uid not in key,'ID')
+                        key[uid]=dict(gold=gold,pair=i,world=world,swap=swap,template=t,x=x,y=y,
+                                      repeated=repeated,match=repeated==(x,y)[world],variant=variant)
+                        item=dict(id=uid,question=q)
+                        if split!='T':item['label']=gold
+                        group.append(item)
+                    groups.append(group)
+        if split=='C':rng.shuffle(groups)
+        if split=='T':
+            # Workload label only. No test world, gold, pair or option-order metadata.
+            for v in VAR:
+                part=[g for g in groups if key[g[0]['id']]['variant']==v];rng.shuffle(part)
+                panel[v]=sum(part,[])
+        else:panel[split]=sum(groups,[])
+    ensure(len(key)==1792 and len({q['question'] for rows in panel.values() for q in rows})==1792,'PANEL_SIZE')
+    return panel,key
+def bootstrap(vals):
+    import numpy as np
+    v=np.asarray(vals,dtype=float);check(v.shape==(80,),'PAIR_N')
+    ids=np.random.default_rng(LIMITS['bootstrap_seed']).integers(0,80,size=(LIMITS['bootstrap'],80))
+    return dict(mean=float(v.mean()),ci=np.quantile(v[ids].mean(1),[.025,.975]).tolist())
+def make_decoder(raw):
+    check(digest(raw)=='c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539','TOKENIZER_SHA')
+    data=json.loads(raw)
+    check(data['decoder']['type']=='ByteLevel','DECODER')
+    direct=list(range(33,127))+list(range(161,173))+list(range(174,256))
+    inverse={chr(c):c for c in direct}
+    inverse.update({chr(256+j):b for j,b in enumerate(i for i in range(256) if i not in direct)})
+    vocab={idx:s for s,idx in data['model']['vocab'].items()}
+    added={a['id']:a['content'] for a in data['added_tokens']}
+    def decode(ids):
+        raw=bytearray()
+        for t in ids:
+            if t in added:raw.extend(added[t].encode('utf-8'))
+            else:
+                check(t in vocab,'UNMAPPED_TOKEN')
+                raw.extend(inverse[c] for c in vocab[t])
+        return raw.decode('utf-8',errors='replace')
+    check(decode([32,33])=='AB','DECODER_SANITY')
+    return decode
+
+PROTOCOL="""DRA 6 | independent supervised contrast experiment. Fixed largest rule.
+96 D scenarios, 32 CAL, 80 held-out scenarios. Labels only for D and CAL.
+All donor examples define a balanced A minus B representation at the final prompt token.
+4/4 donor count is descriptive. No claim of successful donor computation.
+Sensor = sign of projection of own hidden state minus swapped-option hidden state.
+LABEL uses the ordinary swap-adjusted answer margin sign on the same unit axis.
+SHAM is orthogonal with identical sensor and norm. REV reverses TRUE.
+NORMAL measured first, remaining arms shuffled. Initial forward only, no cache.
+Full vocabulary greedy until EOS or 32 tokens. Nonconforming answers count as errors.
+CAL requires both gains positive and <=1 new net invalid per arm. Max TRUE-SHAM,
+then smaller dose, then lower layer. If none qualifies, no test inference.
+Primary BASE TRUE-SHAM, 80 blocks x 4, 20000 bootstrap draws, seed 61026.
+Positive: >=.10, lower CI>0, positive lower CI vs normal and reverse, above LABEL,
+no negative strata, identity leaveout positive, all variants positive, common-valid
+gain >=.10 and <=1 percentage point loss of validity. Direct sensor and direct
+swap readout are separately reported. No advantage over the simpler readouts
+means no incremental motor claim. Secondary summaries are exploratory.
+No circuit localization, no SSD/CUT3/KV integration. TEST key regenerated after lock.
+"""
+def audit(folder,panel,key,receipt):
+    def read(n):return json.loads((folder/n).read_bytes())
+    decode=make_decoder((folder/'tokenizer.json').read_bytes())
+    eos=set(receipt['eos_ids']);check(151645 in eos and eos<={151643,151645},'EOS')
+    def inspect(o):
+        ids=o['ids'];end=ids[-1] in eos
+        check(1<=len(ids)<=32 and all(type(x)==int and 0<=x<151936 for x in ids) and not eos.intersection(ids[:-1]),'IDS')
+        check(o['top']==ids[0] and o['terminated']==end and (end or len(ids)==32),'TRACE')
+        check(decode(ids[:-1] if end else ids)==o['text'] and math.isfinite(o['A']-o['B']),'TEXT')
+        if ids[0] in (32,33):check((ids[0]==32)==(o['A']>=o['B']),'GREEDY')
+        return choice(o)
+    for f,h in receipt['files'].items():check(digest((folder/f).read_bytes())==h,'SHA '+f)
+    donors=read('donor.json');cal=read('cal.json');lock=read('site_lock.json')
+    check(len(donors)==384 and len(cal)==36 and all(len(o)==128 for o in cal.values()),'CAL_COUNT')
+    for seq in [donors]+list(cal.values()):
+        for o in seq:inspect(o)
+    labels=[q['label'] for q in panel['D']]
+    hits=np.array([choice(o)==g for o,g in zip(donors,labels)]).reshape(96,4)
+    check(int(hits.all(1).sum())==receipt['full'],'DONOR_COUNT')
+    with np.load(folder/'donor.npz',allow_pickle=False) as a:
+        h=a['h'];check(h.shape==(384,7,1536) and np.isfinite(h).all(),'D_SHAPE')
+        v,u=axes(h,labels)
+        check(np.allclose(v,a['v']) and np.allclose(u,a['u']) and abs((v*u).sum(1)).max()<1e-5,'AXES')
+    with np.load(folder/'cal.npz',allow_pickle=False) as a:
+        ch=a['h'];check(ch.shape==(128,7,1536) and np.isfinite(ch).all(),'CAL_SHAPE')
+    check(lock==select(cal,[q['label'] for q in panel['C']]) and lock['site']==receipt['site'] and lock['dose']==receipt['dose'],'LOCK')
+    l=lock['site'];dose=lock['dose']
+    raw=(folder/'predictions.jsonl').read_bytes();check(digest(raw)==receipt['prediction_sha256'],'PRED_HASH')
+    records=[json.loads(x) for x in raw.splitlines()]
+    check(len(records)==(1280 if l is not None else 0) and receipt['generations']==(9792 if l is not None else 4992),'BUDGET')
+    result=dict(donor_4_of_4=receipt['full'],donor_correct=int(hits.sum()),site=l,dose=dose,cal=lock['table'],run_id=folder.name)
+    lines=[f"DRA 6 | {folder.name}",f"Donor 4/4: {receipt['full']}/96 | doğru {hits.sum()}/384"]
+    lines.append('CAL NORMAL '+str(lock['table'][0]['normal'])+'/128 | en iyi ham TRUE-SHAM '+str(max(t['true']-t['sham'] for t in lock['table']))+'/128')
+    gold_cal=[q['label'] for q in panel['C']]
+    def read_hits(sig):
+        return sum(int((x>0 and g=='A') or (x<0 and g=='B')) for x,g in zip(sig,gold_cal))
+    results_cal={}
+    for pos,layer in enumerate(LAYERS):
+        sr,sm=sensors(ch[:,pos],v[pos],cal['NORMAL'])
+        results_cal[str(layer)]=dict(sensor=read_hits(sr),swap=read_hits(sm),ties=int((sr==0).sum()))
+    result['cal_readouts']=results_cal
+    lines.append('CAL iç okuma /128 | '+' '.join('L'+a+'='+str(b['sensor']) for a,b in results_cal.items())+' | SWAP='+str(read_hits(sm)))
+    if l is None:
+        result['verdict']='CAL_KAZANCI_YOK_TEST_YAPILMADI'
+        return result,lines,[]
+    j=LAYERS.index(l);lines.append(f'L{l} | doz %{dose*100:.0f}')
+    rows=[];trace=[];rng=random.Random(61027);controls={};blind=[]
+    for n,s in enumerate(VAR):
+        part=records[n*320:(n+1)*320];arms=ARMS if not n else ['NORMAL','TRUE','SHAM']
+        check([r['id'] for r in part]==[q['id'] for q in panel[s]],'ORDER')
+        with np.load(folder/(s+'.npz'),allow_pickle=False) as a:
+            arr=a['states'];check(arr.shape==(320,len(arms),1536) and arr.dtype==np.float32 and np.isfinite(arr).all() and a['arms'].tolist()==arms,'STATE')
+            pre=arr[:,0];sign,label=sensors(pre,v[j],[r['arms']['NORMAL'] for r in part])
+            check(np.array_equal(a['directions'],np.stack([sign,label],1)),'SENSOR')
+            for b,arm in enumerate(arms[1:],1):
+                coeff={'TRUE':sign,'SHAM':sign,'REV':-sign,'LABEL':label,'NOOP':sign*0}[arm]
+                expected=pre+coeff[:,None]*dose*np.linalg.norm(pre,axis=1,keepdims=True)*(u[j] if arm=='SHAM' else v[j])
+                check(np.allclose(expected,arr[:,b],rtol=2e-5,atol=2e-5),'DELTA '+arm)
+        for i,r in enumerate(part):
+            if i%4==0:
+                todo=arms[1:];rng.shuffle(todo);trace.append(dict(split=s,start=i,after_normal=todo))
+            check(set(r['arms'])==set(arms),'ARMS')
+            if not n:check(r['arms']['NORMAL']==r['arms']['NOOP'],'NOOP')
+            q=panel[s][i];m=key[r['id']];g=solve(q['question']);check(g==m['gold'],'GOLD')
+            row=dict(id=r['id'],question=q['question'],**m)
+            for a in ARMS+['SENSOR','SWAP']:
+                o=r['arms'].get(a)
+                if a in ('SENSOR','SWAP'):
+                    c=(sign if a=='SENSOR' else label)[i];ans='A' if c>0 else 'B' if c<0 else '?'
+                else:ans=inspect(o) if o else ''
+                row[a]=ans;row[a+'_ok']=int(ans==g) if ans else ''
+            rows.append(row)
+        group=rows[-320:]
+        controls[s]={a:sum(row[a+'_ok'] for row in group) for a in arms+['SENSOR','SWAP']}
+        lines.append(s+' /320 | '+' '.join(a+'='+str(x) for a,x in controls[s].items()))
+    check(trace==read('arm_order.json'),'ORDER_TRACE')
+    base=rows[:320]
+    def effect(a):
+        return bootstrap([sum(r['TRUE_ok']-r[a+'_ok'] for r in base if r['pair']==p)/4 for p in range(80)])
+    effects={a:effect(a) for a in ['SHAM','NORMAL','REV','LABEL','SENSOR','SWAP']}
+    def gain(sub):return sum(r['TRUE_ok']-r['SHAM_ok'] for r in sub)/len(sub)
+    strata={f'{k}_{val}':gain([r for r in base if r[k]==val]) for k in ['world','swap','template','match'] for val in (0,1)}
+    leave={x:gain([r for r in base if x not in (r['x'],r['y'])]) for x in 'QRSTUVWXYZ'}
+    joint=sum(r['TRUE_ok']-r['SHAM_ok'] for r in base if '?' not in (r['TRUE'],r['SHAM'],r['NORMAL']))/320
+    e=effects['SHAM']
+    gates=dict(primary=e['mean']>=.10 and e['ci'][0]>0,normal=effects['NORMAL']['ci'][0]>0,
+               reverse=effects['REV']['ci'][0]>0,label=effects['LABEL']['mean']>0,common=joint>=.10,
+               valid=sum(int(r['TRUE']=='?')-int(r['NORMAL']=='?') for r in base)<=3,
+               strata=min(strata.values())>=0,identity=min(leave.values())>0,
+               variants=all(controls[s]['TRUE']>controls[s]['SHAM'] for s in VAR[1:]))
+    verdict='DAR_SINYAL' if all(gates.values()) else 'HEDEF_ETKI_DESTEKLENMEDI' if e['ci'][1]<.1 else 'BELIRSIZ_VEYA_KARISIK'
+    better=all(effects[a]['ci'][0]>0 for a in ['SWAP','SENSOR'])
+    result.update(verdict=verdict,counts=controls,effects=effects,checks=gates,identity=leave,strata=strata,
+                  incremental=better and all(gates.values()),joint=joint,
+                  fixed=sum(r['TRUE_ok']>r['NORMAL_ok'] for r in base),broken=sum(r['TRUE_ok']<r['NORMAL_ok'] for r in base))
+    lines.extend([f"TRUE-SHAM {e['mean']:+.4f} | %95 GA {e['ci']}",f"Düzeltme {result['fixed']} | bozulma {result['broken']}",
+                  'Basit okumalara karşı ek yarar: '+str(result['incremental']),str(gates)])
+    return result,lines,rows
+import os, sys, datetime, platform, shutil, subprocess, traceback, time, uuid, zipfile
+from pathlib import Path
+
+BRANCH=Path('AKBASCORE_BAGIMSIZ_DENEYLER')/'DRA_6'
+PINS=['transformers==4.57.6','tokenizers==0.22.2','huggingface-hub==0.36.2',
+      'safetensors==0.7.0','accelerate==1.12.0']
+SOURCES={}
+
+def save_json(path,obj):
+    path.write_bytes(encode(obj))
+
+def mount_own(want,say):
+    if not want:
+        say('DRIVE   KAPALI | yalnızca bu oturumun geçici alanı')
+        return None
+    try:
+        from google.colab import drive
+        drive.mount('/content/drive')
+        my=Path('/content/drive/MyDrive')
+        check(my.is_dir(),'MyDrive bağlanamadı')
+        say('DRIVE   AÇIK | yalnızca yeni arşiv yazılacak')
+        return my
+    except Exception as exc:
+        say('DRIVE   BAĞLANAMADI |',type(exc).__name__,'| yerel sonuçlarla devam ediliyor')
+        return None
+
+def archive(folder,completed):
+    label=folder.name+('' if completed else '_INCOMPLETE')
+    dest=folder/(label+'.zip')
+    files=sorted(p for p in folder.iterdir() if p.is_file())
+    sums={p.name:digest(p.read_bytes()) for p in files}
+    with zipfile.ZipFile(dest,'x',compression=zipfile.ZIP_DEFLATED) as z:
+        for f in files:
+            z.write(f,f.name)
+        z.writestr('sha256.json',encode(sums))
+    with zipfile.ZipFile(dest) as z:
+        check(z.testzip() is None and all(digest(z.read(n))==v for n,v in sums.items()),'ZIP doğrulaması')
+    side=folder/(label+'.zip.sha256')
+    side.write_text(digest(dest.read_bytes())+'  '+dest.name+'\n',encoding='utf-8')
+    return [dest,side]+[folder/n for n in ['ozet.txt','verdict.json','run.log','receipt.json','sorular.csv','ciftler.csv','status.json','predictions.jsonl']
+                        if (folder/n).is_file()]
+
+def copy_own(my,folder,files):
+    dest=my/BRANCH/folder.name
+    dest.mkdir(parents=True,exist_ok=False)
+    info={}
+    for src in files:
+        tgt=dest/src.name
+        with tgt.open('xb') as f:
+            f.write(src.read_bytes())
+        expected=digest(src.read_bytes())
+        check(digest(tgt.read_bytes())==expected,'DRIVE_SHA '+src.name)
+        info[src.name]=expected
+    receipt=dict(run_id=folder.name,verified=info,status='VERIFIED')
+    proof=dest/'archive_report.json'
+    with proof.open('xb') as f:
+        f.write(encode(receipt))
+    check(proof.read_bytes()==encode(receipt),'DRIVE_REPORT')
+    return dest
+
+def gpu_check():
+    check(sys.version_info>=(3,11),'Colab Python 3.11 veya üstü gerekli')
+    try:
+        lines=subprocess.check_output(['nvidia-smi','--query-gpu=name,memory.free',
+            '--format=csv,noheader,nounits'],text=True,timeout=20).strip().splitlines()
+        name,mib=lines[0].rsplit(',',1)
+        free=int(mib.strip())
+    except (OSError,subprocess.SubprocessError,IndexError,ValueError) as e:
+        raise RuntimeError('GPU bulunamadı. Colab çalışma zamanı türünü T4 GPU seçip aynı hücreyi çalıştırın.') from e
+    check(free>=8192,'GPU boş alanı 8 GiB altında. Boş bir T4 oturumunda tekrar deneyin.')
+    return name.strip(),free
+
+def stream(folder,say):
+    scratch=folder.parent/('_runtime_'+folder.name)
+    scratch.mkdir(exist_ok=False)
+    env=dict(os.environ)
+    env.update(USE_TF='0',USE_FLAX='0',TOKENIZERS_PARALLELISM='false',HF_HUB_DISABLE_XET='1',
+               HF_HUB_DISABLE_IMPLICIT_TOKEN='1',HF_HUB_DISABLE_TELEMETRY='1',HF_HUB_DOWNLOAD_TIMEOUT='120',
+               HF_HUB_ETAG_TIMEOUT='30',HF_HUB_DISABLE_PROGRESS_BARS='1',HF_HOME='/content/DRA_6_HF',
+               HF_HUB_CACHE='/content/DRA_6_HF/hub',CUBLAS_WORKSPACE_CONFIG=':4096:8',
+               PYTHONUNBUFFERED='1',PYTHONHASHSEED='61024',PYTHONDONTWRITEBYTECODE='1')
+    for k in ('HF_TOKEN','HUGGING_FACE_HUB_TOKEN','TRANSFORMERS_CACHE'):
+        env.pop(k,None)
+    try:
+        say('SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.')
+        subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check','--quiet',
+                        '--no-deps','--retries','3','--timeout','90','--target',str(scratch),*PINS],
+                       env=env,cwd=folder,check=True)
+        env['PYTHONPATH']=str(scratch)
+        with subprocess.Popen([sys.executable,'-u',str(folder/'worker.py')],env=env,cwd=folder,
+                              stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
+                              text=True,errors='replace',bufsize=1) as p:
+            try:
+                for line in p.stdout:
+                    say(line.rstrip())
+            except BaseException:
+                p.terminate()
+                raise
+        check(p.returncode==0,'Model süreci tamamlanamadı. run.log içindeki ilk hataya bakın.')
+    finally:
+        shutil.rmtree(scratch,ignore_errors=True)
+
+def launch(want,worker,kit):
+    import time
+    t0=time.monotonic()
+    uid='DRA_6_BAGIMSIZ_'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid.uuid4().hex[:10]
+    folder=Path('/content')/BRANCH/uid
+    folder.mkdir(parents=True,exist_ok=False)
+    def say(*args):
+        msg=' '.join(map(str,args));print(msg,flush=True)
+        with (folder/'run.log').open('a',encoding='utf-8') as f:f.write(msg+'\n')
+    say('RUN',uid,'| BAĞIMSIZ | eski dosya veya Drive girdisi yok')
+    state=dict(experiment='DRA 6',independent=True,version='1.0',run_id=uid,drive_requested=want,status='RUNNING')
+    my=None;ok=False
+    try:
+        gpu,free=gpu_check();say('GPU',gpu,free,'MiB')
+        my=mount_own(want,say)
+        panel,key=make_panel()
+        check(digest(encode(panel))==PANEL_SHA and digest(encode(key))==KEY_SHA,'PANEL_PIN')
+        del key
+        (folder/'worker.py').write_bytes(worker)
+        save_json(folder/'panel.json',panel)
+        (folder/'protokol.txt').write_text(PROTOCOL,encoding='utf-8')
+        save_json(folder/'manifest.json',dict(experiment='DRA 6',independent=True,thresholds=LIMITS,worker_sha256=digest(worker),
+                   controller_sha256=digest(kit),panel_sha256=PANEL_SHA,answer_key_sha256=KEY_SHA,pins=PINS,run_id=uid))
+        say('GATE SOURCE PASS | 96 donor, 32 CAL, 80 TEST | hiçbir önceki koşuya bağımlılık yok')
+        (folder/'controller.py').write_bytes(kit)
+        stream(folder,say)
+        receipt=json.loads((folder/'receipt.json').read_bytes())
+        check(receipt['panel_sha256']==PANEL_SHA==digest((folder/'panel.json').read_bytes()) and receipt['worker_sha256']==digest(worker)==digest((folder/'worker.py').read_bytes()),'PINS')
+        check(receipt['run_id']==uid and receipt['precision']=='float32' and receipt['revision']=='989aa7980e4cf806f80c7fef2b1adb7bc71aa306','RUN_IDENTITY')
+        regenerated,key=make_panel()
+        check(panel==regenerated and digest(encode(key))==KEY_SHA,'KEY_PIN')
+        result,lines,rows=audit(folder,panel,key,receipt)
+        save_json(folder/'answer_key.json',key)
+        save_json(folder/'verdict.json',result)
+        if rows:
+            with (folder/'sorular.csv').open('x',encoding='utf-8-sig',newline='') as f:
+                wr=csv.DictWriter(f,fieldnames=list(rows[0]));wr.writeheader();wr.writerows(rows)
+        lines.append('SONUÇ '+result['verdict'])
+        summary='\n'.join(lines)
+        (folder/'ozet.txt').write_text(summary,encoding='utf-8');say(summary);ok=True
+    except BaseException:
+        (folder/'traceback.txt').write_text(traceback.format_exc(),encoding='utf-8')
+        say('STOP',folder/'traceback.txt');raise
+    finally:
+        state.update(status='COMPLETE' if ok else 'INCOMPLETE',elapsed_s=round(time.monotonic()-t0,2))
+        try:
+            save_json(folder/'status.json',state)
+            files=archive(folder,ok);print('ZIP',files[0],flush=True)
+            if my is not None:
+                dst=copy_own(my,folder,files);print('ARCHIVE_STATUS VERIFIED |',dst,flush=True)
+        except Exception as exc:
+            try: (folder/'archive_error.txt').write_text(traceback.format_exc(),encoding='utf-8')
+            except OSError: pass
+            print('ARCHIVE_STATUS FAILED',type(exc).__name__,folder,flush=True)
+            if ok and not (folder/(uid+'.zip.sha256')).is_file(): raise
+        if my is None: print('Yerel dosyaları korumak için oturum kapanmadan ZIP dosyasını indirin.')
+        print('SÜRE',state['elapsed_s'],'sn |',state['status'],'|',folder,flush=True)
+
+PANEL_SHA='5897aa248a319a1b2147421e067aedb73ef5ddd1e8d54e158ce523afec750d6e'
+KEY_SHA='65432801468c5a200bdc15a4aec88e6105940d8bea202ac632cb23491e6b74fc'
+'''.encode('utf-8')
+
+    if (hashlib.sha256(worker).hexdigest() != 'ef5efcbaad763f21e8d39d096f84c429cf1e90e60b8d27e6a1a7fa7ae346ebad' or
+            hashlib.sha256(kit).hexdigest() != 'fedfce29c2fdd14c7bdf0818d47eba3ad64dabd9d91154909bd1a3d5c9a3643b'):
+        raise RuntimeError("Kaynak bütünlüğü bozuk. Tek hücreyi eksiksiz yükleyin.")
+    namespace = {"__name__":"dra6_bagimsiz"}
+    exec(compile(kit, "dra_geo_controller.py", "exec"), namespace)
+    namespace['launch'](kayit, worker, kit)
+
+_dra_geo_baslat(_dra_geo_drive)
