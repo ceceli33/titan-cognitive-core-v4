@@ -1,0 +1,45 @@
+DRA 17 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_17 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] E
+DRA 17 | DRA_17_BAGIMSIZ_20261217T131138Z_689a37d9b5 | /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_17/DRA_17_BAGIMSIZ_20261217T131138Z_689a37d9b5
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GPU ('Tesla T4', 14913)
+DEV ön koşulu | 174/192 işaret, 88/96 sıralama, NEW 6/8 tam birim, en fazla 8 bozulma
+TEST | 12/32 tam birim, rakiplere +4 ve bütün zarar/aktarım koşulları
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+CAL | 1152 prefill
+CAL {"best":3,"cv":[[898,883],[1111,883],[898,868],[1152,868]],"dose":0.1,"shared":0.8679371069024759}
+
+dev 48 / 192 {'probe': 1200, 'gen': 384, 'decode': 384, 'tokens': 239568}
+dev 96 / 192 {'probe': 1248, 'gen': 768, 'decode': 768, 'tokens': 305184}
+dev 144 / 192 {'probe': 1296, 'gen': 1152, 'decode': 1152, 'tokens': 370800}
+dev 192 / 192 {'probe': 1344, 'gen': 1536, 'decode': 1536, 'tokens': 436416}
+
+Merkez bağlam × menü | ortak bağlam enerji payı 0.86794
+L19 ortak / seçilen / sıralama 151 192 96
+NORMAL doğru 57 çift 2 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 0 bozuldu 0 geçersiz 0
+NOOP doğru 57 çift 2 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 0 bozuldu 0 geçersiz 0
+AMP doğru 56 çift 2 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 10 bozuldu 11 geçersiz 0
+BIND doğru 50 çift 1 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 20 bozuldu 27 geçersiz 0
+CENTER doğru 61 çift 4 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 23 bozuldu 19 geçersiz 0
+NEW doğru 55 çift 1 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 14 bozuldu 16 geçersiz 0
+CONTEXT doğru 53 çift 2 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 13 bozuldu 17 geçersiz 0
+INTERACTION doğru 53 çift 2 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 10 bozuldu 14 geçersiz 0
+NEW okuma doğru, eylem yanlış 137 | NORMAL’e göre hedefe yaklaşan / uzaklaşan 39 98 | ortalama marj farkı -0.27876
+CENTER okuma doğru, eylem yanlış 131 | NORMAL’e göre hedefe yaklaşan / uzaklaşan 40 91 | ortalama marj farkı -0.29292
+CONTEXT okuma doğru, eylem yanlış 139 | NORMAL’e göre hedefe yaklaşan / uzaklaşan 43 96 | ortalama marj farkı -0.29554
+INTERACTION okuma doğru, eylem yanlış 139 | NORMAL’e göre hedefe yaklaşan / uzaklaşan 52 87 | ortalama marj farkı -0.20716
+DEV_NOT_EARNED {'signs': True, 'rank': True, 'units': False, 'damage': False}
+D19 | ayrı A/B rotasyon tanısı
+PREDICTIONS_LOCKED 0367a0743081669a4076e8ea81047632c8e608b8bd9c5697d12c56b86249a5c2
+D19 | ayrı tanı /160 {'NORMAL': 81, 'TRUE': 115, 'D19': 116}
+Bilimsel hesap DEV_NOT_EARNED | yerel arşiv denetimi bekleniyor
+ZIP parts 1 ['DRA_17_BAGIMSIZ_20261217T131138Z_689a37d9b5_01.zip']
+SONUÇ {'run': 'DRA_17_BAGIMSIZ_20261217T131138Z_689a37d9b5', 'status': 'COMPLETE', 'credit_8B': False, 'verdict': 'DEV_NOT_EARNED', 'parts_sha': '1eafe1487d72671fe562f9343ef9e07d0fb214e030294d966c90f4d1025f547d', 'seconds': 931.02} 
+YEREL /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_17/DRA_17_BAGIMSIZ_20261217T131138Z_689a37d9b5
+
+ARCHIVE_STATUS VERIFIED /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_17/DRA_17_BAGIMSIZ_20261217T131138Z_689a37d9b5
