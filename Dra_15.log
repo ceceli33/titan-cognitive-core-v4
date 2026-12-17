@@ -1,0 +1,82 @@
+DRA 15 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_15 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] E
+RUN DRA_15_BAGIMSIZ_20261217T055409Z_b7ab45fe21 | BAĞIMSIZ | eski dosya veya Drive girdisi yok
+GPU Tesla T4 14913 MiB
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GATE SOURCE PASS | 96 donor, 32 CAL, 80 TEST | hiçbir önceki koşuya bağımlılık yok
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+ANCHOR PASS | position, token {(79, 198)}
+DONOR | 4/4 1 /96 | supervised contrast uses all 96
+LOCK | L26 | CAL {'site': 26, 'dose': 0.1, 'reader_layer': 19, 'bias': {'RAW': 0.2332191365110561, 'ORTH': 0.08495271578577182, 'LOGIT8': 1.8150767143815756}, 'residual': {'RAW': -0.2654368133089219, 'LOGIT8': -0.6641462165862322}, 'motion': {'layers': [19, 21, 23, 26], 'scale': [0.1252414153442428, 1.3493109521844935, 2.406544994582856, 2.7510869563056213], 'delta': [-0.014393757980416182, 0.47284501352654085, -0.12728892644130899, 0.21276080137073922], 'post': [0.23321913659474897, 3.920634890816733, 6.675052648433144, 7.76262105825141], 'lm': 0.1200696025043726}} c37b51b4b59ae0f628d4242a5b766ad065bc272461d8aa8e496f0f67cc6ebc2a
+TEST BASE 80 /320
+TEST BASE 160 /320
+TEST BASE 240 /320
+TEST BASE 320 /320
+TEST REP_X 80 /320
+TEST REP_X 160 /320
+TEST REP_X 240 /320
+TEST REP_X 320 /320
+TEST REP_Y 80 /320
+TEST REP_Y 160 /320
+TEST REP_Y 240 /320
+TEST REP_Y 320 /320
+PREDICTIONS_LOCKED e4bd094f38bb2911b9e9f2b26e6f49cf05b52254c93b51ef011c7a5db475da75
+DRA 15 | DRA_15_BAGIMSIZ_20261217T055409Z_b7ab45fe21
+Donor 4/4: 1/96 | doğru 216/384
+Etiketsiz CAL | sabit tekrar katsayıları {'LOGIT8': 1.8150767143815756, 'ORTH': 0.08495271578577182, 'RAW': 0.2332191365110561}
+L26 | doz %10
+BASE /320 | NORMAL=189 TRUE=272 SHAM=190 PLUS=163 MINUS=160 PRIOR=261 RAW=270 ORTH=258 LOGIT8=246 RAW_C=270 ORTH_C=258 LOGIT8_C=246 CENTER=270 LM_CENTER=246 MOVE=284 STATIC=258 LM_MOVE=268 D19=288 D21=274 D23=266 D26=268 PLAY_RAW=261 PLAY_ORTH=250 PLAY_LOGIT8=237 PLAY_RAW_C=261 PLAY_ORTH_C=250 PLAY_LOGIT8_C=237 PLAY_CENTER=261 PLAY_LM_CENTER=237 PLAY_MOVE=272 PLAY_STATIC=248 PLAY_LM_MOVE=256 PLAY_D19=277 PLAY_D21=262 PLAY_D23=255 PLAY_D26=257
+REP_X /320 | NORMAL=168 TRUE=199 SHAM=166 PLUS=161 MINUS=160 PRIOR=197 RAW=178 ORTH=200 LOGIT8=164 RAW_C=206 ORTH_C=198 LOGIT8_C=182 CENTER=202 LM_CENTER=176 MOVE=206 STATIC=184 LM_MOVE=196 D19=214 D21=196 D23=198 D26=198 PLAY_RAW=177 PLAY_ORTH=197 PLAY_LOGIT8=164 PLAY_RAW_C=202 PLAY_ORTH_C=194 PLAY_LOGIT8_C=181 PLAY_CENTER=197 PLAY_LM_CENTER=172 PLAY_MOVE=199 PLAY_STATIC=181 PLAY_LM_MOVE=191 PLAY_D19=210 PLAY_D21=190 PLAY_D23=191 PLAY_D26=191
+REP_Y /320 | NORMAL=170 TRUE=182 SHAM=169 PLUS=158 MINUS=160 PRIOR=180 RAW=178 ORTH=182 LOGIT8=166 RAW_C=190 ORTH_C=184 LOGIT8_C=184 CENTER=182 LM_CENTER=178 MOVE=184 STATIC=184 LM_MOVE=178 D19=202 D21=184 D23=188 D26=182 PLAY_RAW=177 PLAY_ORTH=181 PLAY_LOGIT8=166 PLAY_RAW_C=189 PLAY_ORTH_C=183 PLAY_LOGIT8_C=184 PLAY_CENTER=180 PLAY_LM_CENTER=175 PLAY_MOVE=182 PLAY_STATIC=184 PLAY_LM_MOVE=176 PLAY_D19=199 PLAY_D21=183 PLAY_D23=185 PLAY_D26=180
+NORMAL | REP 338/640 | yanlış tekrar 102/320 | doğru tekrar 236/320 | iki tekrar birlikte 92/320 | tam 0/80
+TRUE | REP 381/640 | yanlış tekrar 214/320 | doğru tekrar 167/320 | iki tekrar birlikte 125/320 | tam 3/80
+SHAM | REP 335/640 | yanlış tekrar 99/320 | doğru tekrar 236/320 | iki tekrar birlikte 89/320 | tam 0/80
+PLUS | REP 319/640 | yanlış tekrar 133/320 | doğru tekrar 186/320 | iki tekrar birlikte 133/320 | tam 0/80
+MINUS | REP 320/640 | yanlış tekrar 160/320 | doğru tekrar 160/320 | iki tekrar birlikte 160/320 | tam 0/80
+PRIOR | REP 377/640 | yanlış tekrar 259/320 | doğru tekrar 118/320 | iki tekrar birlikte 89/320 | tam 4/80
+RAW | REP 356/640 | yanlış tekrar 48/320 | doğru tekrar 308/320 | iki tekrar birlikte 48/320 | tam 0/80
+ORTH | REP 382/640 | yanlış tekrar 110/320 | doğru tekrar 272/320 | iki tekrar birlikte 110/320 | tam 3/80
+LOGIT8 | REP 330/640 | yanlış tekrar 24/320 | doğru tekrar 306/320 | iki tekrar birlikte 24/320 | tam 0/80
+RAW_C | REP 396/640 | yanlış tekrar 196/320 | doğru tekrar 200/320 | iki tekrar birlikte 136/320 | tam 5/80
+ORTH_C | REP 382/640 | yanlış tekrar 150/320 | doğru tekrar 232/320 | iki tekrar birlikte 128/320 | tam 5/80
+LOGIT8_C | REP 366/640 | yanlış tekrar 168/320 | doğru tekrar 198/320 | iki tekrar birlikte 112/320 | tam 2/80
+CENTER | REP 384/640 | yanlış tekrar 284/320 | doğru tekrar 100/320 | iki tekrar birlikte 76/320 | tam 6/80
+LM_CENTER | REP 354/640 | yanlış tekrar 302/320 | doğru tekrar 52/320 | iki tekrar birlikte 50/320 | tam 1/80
+MOVE | REP 390/640 | yanlış tekrar 234/320 | doğru tekrar 156/320 | iki tekrar birlikte 126/320 | tam 5/80
+STATIC | REP 368/640 | yanlış tekrar 176/320 | doğru tekrar 192/320 | iki tekrar birlikte 114/320 | tam 1/80
+LM_MOVE | REP 374/640 | yanlış tekrar 234/320 | doğru tekrar 140/320 | iki tekrar birlikte 118/320 | tam 1/80
+D19 | REP 416/640 | yanlış tekrar 268/320 | doğru tekrar 148/320 | iki tekrar birlikte 132/320 | tam 10/80
+D21 | REP 380/640 | yanlış tekrar 212/320 | doğru tekrar 168/320 | iki tekrar birlikte 128/320 | tam 3/80
+D23 | REP 386/640 | yanlış tekrar 236/320 | doğru tekrar 150/320 | iki tekrar birlikte 124/320 | tam 5/80
+D26 | REP 380/640 | yanlış tekrar 232/320 | doğru tekrar 148/320 | iki tekrar birlikte 118/320 | tam 3/80
+PLAY_RAW | REP 354/640 | yanlış tekrar 46/320 | doğru tekrar 308/320 | iki tekrar birlikte 46/320 | tam 0/80
+PLAY_ORTH | REP 378/640 | yanlış tekrar 105/320 | doğru tekrar 273/320 | iki tekrar birlikte 105/320 | tam 2/80
+PLAY_LOGIT8 | REP 330/640 | yanlış tekrar 24/320 | doğru tekrar 306/320 | iki tekrar birlikte 24/320 | tam 0/80
+PLAY_RAW_C | REP 391/640 | yanlış tekrar 188/320 | doğru tekrar 203/320 | iki tekrar birlikte 131/320 | tam 4/80
+PLAY_ORTH_C | REP 377/640 | yanlış tekrar 142/320 | doğru tekrar 235/320 | iki tekrar birlikte 121/320 | tam 3/80
+PLAY_LOGIT8_C | REP 365/640 | yanlış tekrar 166/320 | doğru tekrar 199/320 | iki tekrar birlikte 110/320 | tam 2/80
+PLAY_CENTER | REP 377/640 | yanlış tekrar 259/320 | doğru tekrar 118/320 | iki tekrar birlikte 89/320 | tam 4/80
+PLAY_LM_CENTER | REP 347/640 | yanlış tekrar 278/320 | doğru tekrar 69/320 | iki tekrar birlikte 64/320 | tam 0/80
+PLAY_MOVE | REP 381/640 | yanlış tekrar 214/320 | doğru tekrar 167/320 | iki tekrar birlikte 125/320 | tam 3/80
+PLAY_STATIC | REP 365/640 | yanlış tekrar 172/320 | doğru tekrar 193/320 | iki tekrar birlikte 111/320 | tam 1/80
+PLAY_LM_MOVE | REP 367/640 | yanlış tekrar 217/320 | doğru tekrar 150/320 | iki tekrar birlikte 118/320 | tam 0/80
+PLAY_D19 | REP 409/640 | yanlış tekrar 247/320 | doğru tekrar 162/320 | iki tekrar birlikte 133/320 | tam 7/80
+PLAY_D21 | REP 373/640 | yanlış tekrar 197/320 | doğru tekrar 176/320 | iki tekrar birlikte 126/320 | tam 2/80
+PLAY_D23 | REP 376/640 | yanlış tekrar 214/320 | doğru tekrar 162/320 | iki tekrar birlikte 124/320 | tam 1/80
+PLAY_D26 | REP 371/640 | yanlış tekrar 211/320 | doğru tekrar 160/320 | iki tekrar birlikte 119/320 | tam 1/80
+İki dünya birlikte /320 {'NORMAL': 22, 'TRUE': 64, 'SHAM': 20, 'PLUS': 3, 'MINUS': 0, 'PRIOR': 65, 'RAW': 38, 'ORTH': 66, 'LOGIT8': 12, 'RAW_C': 76, 'ORTH_C': 66, 'LOGIT8_C': 46, 'CENTER': 70, 'LM_CENTER': 34, 'MOVE': 72, 'STATIC': 50, 'LM_MOVE': 56, 'D19': 96, 'D21': 64, 'D23': 66, 'D26': 60, 'PLAY_RAW': 36, 'PLAY_ORTH': 62, 'PLAY_LOGIT8': 12, 'PLAY_RAW_C': 71, 'PLAY_ORTH_C': 61, 'PLAY_LOGIT8_C': 45, 'PLAY_CENTER': 65, 'PLAY_LM_CENTER': 30, 'PLAY_MOVE': 64, 'PLAY_STATIC': 47, 'PLAY_LM_MOVE': 49, 'PLAY_D19': 90, 'PLAY_D21': 57, 'PLAY_D23': 57, 'PLAY_D26': 52}
+Keşifsel yön /160 (80 blok) {'MOVE': {'positive': 139, 'reverse': 21, 'n': 160}, 'STATIC': {'positive': 139, 'reverse': 21, 'n': 160}, 'CENTER': {'positive': 144, 'reverse': 16, 'n': 160}, 'RAW_C': {'positive': 144, 'reverse': 16, 'n': 160}, 'LM_MOVE': {'positive': 136, 'reverse': 24, 'n': 160}, 'D19': {'positive': 144, 'reverse': 16, 'n': 160}, 'D21': {'positive': 133, 'reverse': 27, 'n': 160}, 'D23': {'positive': 135, 'reverse': 25, 'n': 160}, 'D26': {'positive': 135, 'reverse': 25, 'n': 160}}
+MOVE ile TRUE uyumu /640 609
+Karar değişimleri {'misleading': {'STATIC->MOVE': {'fixed': 88, 'broken': 30}, 'CENTER->MOVE': {'fixed': 16, 'broken': 66}, 'MOVE->TRUE': {'fixed': 0, 'broken': 20}, 'PRIOR->TRUE': {'fixed': 16, 'broken': 61}}, 'helpful': {'STATIC->MOVE': {'fixed': 50, 'broken': 86}, 'CENTER->MOVE': {'fixed': 80, 'broken': 24}, 'MOVE->TRUE': {'fixed': 11, 'broken': 0}, 'PRIOR->TRUE': {'fixed': 71, 'broken': 22}}}
+BİRİNCİL REP MOVE - STATIC iki dünya birlikte {'mean': 0.06875, 'ci': [-0.0125, 0.15]}
+Dayanıklılık False | {'absolute': {'mean': 0.225, 'ci': [0.1625, 0.29375]}, 'comparisons': {'CENTER': {'mean': 0.00625, 'ci': [-0.0875, 0.09375]}, 'RAW_C': {'mean': -0.0125, 'ci': [-0.1, 0.075]}, 'LM_MOVE': {'mean': 0.05, 'ci': [0.00625, 0.1]}}, 'cells': {'(0, 0)': {'n': 40, 'MOVE': 0.2125, 'STATIC': 0.2125, 'CENTER': 0.2375, 'RAW_C': 0.2875, 'LM_MOVE': 0.175, 'NORMAL': 0.0875, 'TRUE': 0.2}, '(-1, -1)': {'n': 10, 'MOVE': 0.15, 'STATIC': 0.15, 'CENTER': 0.1, 'RAW_C': 0.2, 'LM_MOVE': 0.1, 'NORMAL': 0.0, 'TRUE': 0.1}, '(-1, 1)': {'n': 10, 'MOVE': 0.25, 'STATIC': 0.15, 'CENTER': 0.25, 'RAW_C': 0.15, 'LM_MOVE': 0.2, 'NORMAL': 0.05, 'TRUE': 0.225}, '(1, -1)': {'n': 10, 'MOVE': 0.3, 'STATIC': 0.05, 'CENTER': 0.15, 'RAW_C': 0.2, 'LM_MOVE': 0.2, 'NORMAL': 0.025, 'TRUE': 0.225}, '(1, 1)': {'n': 10, 'MOVE': 0.25, 'STATIC': 0.05, 'CENTER': 0.3, 'RAW_C': 0.2, 'LM_MOVE': 0.2, 'NORMAL': 0.125, 'TRUE': 0.25}}}
+REP TRUE farkları {'PRIOR': {'mean': 0.00625, 'ci': [-0.0375, 0.0484375]}, 'NORMAL': {'mean': 0.0671875, 'ci': [0.0328125, 0.1015625]}, 'SHAM': {'mean': 0.071875, 'ci': [0.0375, 0.10625]}, 'PLAY_STATIC': {'mean': 0.025, 'ci': [-0.0125, 0.0625]}, 'PLAY_RAW_C': {'mean': -0.015625, 'ci': [-0.0546875, 0.0234375]}, 'PLAY_LM_MOVE': {'mean': 0.021875, 'ci': [0.0015625, 0.04375]}, 'MOVE': {'mean': -0.0140625, 'ci': [-0.0234375, -0.0046875]}, 'joint_normal': {'mean': 0.13125, 'ci': [0.065625, 0.2]}, 'wrong_normal': {'mean': 0.35, 'ci': [0.284375, 0.4125]}}
+Aktarım kapıları {'size': False, 'others': False, 'base': True, 'valid': True}
+Düzeltme ve zarar {'BASE': {'fixed': 97, 'broken': 14, 'movable': 289, 'ceiling': 306}, 'wrong': {'fixed': 130, 'broken': 18, 'movable': 293, 'ceiling': 293, 'PRIOR_lost': 25, 'TRUE_lost': 20, 'lost_immovable': 20}, 'right': {'fixed': 33, 'broken': 102, 'movable': 294, 'ceiling': 320, 'PRIOR_lost': 0, 'TRUE_lost': 0, 'lost_immovable': 0}}
+
+SONUÇ HAREKET_BELIRSIZ | AKTARIM_KARISIK
