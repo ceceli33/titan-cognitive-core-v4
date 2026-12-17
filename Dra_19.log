@@ -1,0 +1,52 @@
+DRA 19 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_19 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] E
+DRA 19 | DRA_19_BAGIMSIZ_20261217T154629Z_59eead4385 | /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_19/DRA_19_BAGIMSIZ_20261217T154629Z_59eead4385
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GPU ('Tesla T4', 14913)
+DEV ön koşulu | 174/192 işaret, 88/96 sıralama, DAMPED 6/8 tam birim, en fazla 8 bozulma
+TEST | 12/32 tam birim, rakiplere +4 ve bütün zarar/aktarım koşulları
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+CAL 1152 | NEXT x SUFF | katmanlar 21–24
+dev 48 / 192 {'probe': 1200, 'gen': 288, 'decode': 288, 'tokens': 227952}
+dev 96 / 192 {'probe': 1248, 'gen': 576, 'decode': 576, 'tokens': 279648}
+dev 144 / 192 {'probe': 1296, 'gen': 864, 'decode': 864, 'tokens': 331344}
+dev 192 / 192 {'probe': 1344, 'gen': 1152, 'decode': 1152, 'tokens': 383040}
+cf 48 / 192 {'probe': 1392, 'gen': 1248, 'decode': 1248, 'tokens': 405228}
+cf 96 / 192 {'probe': 1440, 'gen': 1344, 'decode': 1344, 'tokens': 427440}
+cf 144 / 192 {'probe': 1488, 'gen': 1440, 'decode': 1440, 'tokens': 449646}
+cf 192 / 192 {'probe': 1536, 'gen': 1536, 'decode': 1536, 'tokens': 471840}
+
+DRA 19 | NEXT × SUFF | sönüm 0.65 | göreli L2 sınırı 0.06
+L19 ortak / seçilen / sıralama 148 192 96
+NORMAL doğru 57 çift 2 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 0 bozuldu 0 geçersiz 0
+NOOP doğru 57 çift 2 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 0 bozuldu 0 geçersiz 0
+DAMPED doğru 57 çift 1 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 5 bozuldu 5 geçersiz 0
+REVERSE doğru 59 çift 2 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 10 bozuldu 8 geçersiz 0
+RANDOM doğru 54 çift 1 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 0 bozuldu 3 geçersiz 0
+FLAT doğru 57 çift 1 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 5 bozuldu 5 geçersiz 0
+DAMPED okuma doğru, eylem yanlış 135 | NORMAL’e göre hedefe yaklaşan / uzaklaşan 39 96 | ortalama marj farkı -0.27456
+FLAT okuma doğru, eylem yanlış 135 | NORMAL’e göre hedefe yaklaşan / uzaklaşan 38 97 | ortalama marj farkı -0.27089
+REVERSE okuma doğru, eylem yanlış 133 | NORMAL’e göre hedefe yaklaşan / uzaklaşan 80 53 | ortalama marj farkı 0.16785
+RANDOM okuma doğru, eylem yanlış 138 | NORMAL’e göre hedefe yaklaşan / uzaklaşan 91 47 | ortalama marj farkı 0.02305
+NORMAL NEXT çift 0 S0/S1 53 4
+NOOP NEXT çift 0 S0/S1 53 4
+DAMPED NEXT çift 0 S0/S1 53 4
+REVERSE NEXT çift 0 S0/S1 50 9
+RANDOM NEXT çift 0 S0/S1 50 4
+FLAT NEXT çift 0 S0/S1 53 4
+DEV_NOT_EARNED {'signs': True, 'rank': True, 'units': False, 'damage': True}
+Karşıolgular {'rows': {'LABEL_REVERSE': {'NORMAL': {'same': 13, 'right': 14, 'broken': 9}, 'DAMPED': {'same': 8, 'right': 14, 'broken': 12}}, 'ACTION_CONTENT_SWAP': {'NORMAL': {'same': 21, 'right': 11, 'broken': 6}, 'DAMPED': {'same': 17, 'right': 13, 'broken': 8}}, 'VALUE_REL_ZERO': {'NORMAL': {'same': 45, 'right': 10, 'broken': 1}, 'DAMPED': {'same': 43, 'right': 11, 'broken': 3}}, 'CONTEXT_FLIP': {'NORMAL': {'same': 40, 'right': 18, 'broken': 8}, 'DAMPED': {'same': 42, 'right': 14, 'broken': 12}}}, 'gates': {'LABEL_REVERSE': False, 'ACTION_CONTENT_SWAP': False, 'VALUE_REL_ZERO': True, 'CONTEXT_FLIP': False}, 'passed': False}
+X-RAY DEV | 28 katman, yalnız tanı {'NORMAL': {'lens_error': 1.0438502037857234e-05, 'NEXT0': {'positive': 29, 'mean': 0.04683723946556414}, 'NEXT1': {'positive': 27, 'mean': 0.03589516870386548}, 'OPEN0': {'positive': 46, 'mean': 0.6469818586802089}, 'OPEN1': {'positive': 44, 'mean': 0.56593531337353}}, 'DAMPED': {'lens_error': 9.683341673394352e-06, 'NEXT0': {'positive': 27, 'mean': 0.07007270728138597}, 'NEXT1': {'positive': 27, 'mean': 0.0245858859465448}, 'OPEN0': {'positive': 46, 'mean': 0.6531508363817305}, 'OPEN1': {'positive': 44, 'mean': 0.5283469459726399}}}
+DAMPED | harf ve eylem R 0.03349109985983757 0.23276089625515836
+TEST kapısı DEV_NOT_EARNED
+PREDICTIONS_LOCKED 485d5c0d5707f275cf8d3c173e864773675f93625fba4d8e171260d001712f36
+Bilimsel hesap DEV_NOT_EARNED | yerel arşiv denetimi bekleniyor
+ZIP parts 2 ['DRA_19_BAGIMSIZ_20261217T154629Z_59eead4385_01.zip', 'DRA_19_BAGIMSIZ_20261217T154629Z_59eead4385_02.zip']
+SONUÇ {'run': 'DRA_19_BAGIMSIZ_20261217T154629Z_59eead4385', 'status': 'COMPLETE', 'credit_8B': False, 'verdict': 'DEV_NOT_EARNED', 'parts_sha': '38a0aaedfaee049136d13f40ec0fc0af63c86a01c7edbc2b909a7b507d0b4b2e', 'seconds': 724.37} 
+YEREL /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_19/DRA_19_BAGIMSIZ_20261217T154629Z_59eead4385
+ARCHIVE_STATUS VERIFIED /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_19/DRA_19_BAGIMSIZ_20261217T154629Z_59eead4385
