@@ -1,0 +1,50 @@
+DRA 18 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_18 altına yazılır.
+DRA 18 | DRA_18_BAGIMSIZ_20261217T141732Z_4809bf6eed | /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_18/DRA_18_BAGIMSIZ_20261217T141732Z_4809bf6eed
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GPU ('Tesla T4', 14913)
+DEV ön koşulu | 174/192 işaret, 88/96 sıralama, NEW_CONTENT 6/8 tam birim, en fazla 8 bozulma
+TEST | 12/32 tam birim, rakiplere +4 ve bütün zarar/aktarım koşulları
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+CAL | 1152 prefill
+CAL {"best":3,"cv":[[870,849],[1138,849],[854,830],[1152,830]],"dose":0.1}
+
+dev 48 / 192 {'probe': 1200, 'gen': 288, 'decode': 288, 'tokens': 226464}
+dev 96 / 192 {'probe': 1248, 'gen': 576, 'decode': 576, 'tokens': 277824}
+dev 144 / 192 {'probe': 1296, 'gen': 864, 'decode': 864, 'tokens': 329184}
+dev 192 / 192 {'probe': 1344, 'gen': 1152, 'decode': 1152, 'tokens': 380544}
+cf 48 / 192 {'probe': 1392, 'gen': 1248, 'decode': 1248, 'tokens': 402600}
+cf 96 / 192 {'probe': 1440, 'gen': 1344, 'decode': 1344, 'tokens': 424674}
+cf 144 / 192 {'probe': 1488, 'gen': 1440, 'decode': 1440, 'tokens': 446718}
+cf 192 / 192 {'probe': 1536, 'gen': 1536, 'decode': 1536, 'tokens': 468768}
+
+Merkez bağlam × menü | CV [[870, 849], [1138, 849], [854, 830], [1152, 830]]
+L19 ortak / seçilen / sıralama 142 192 96
+NORMAL doğru 57 çift 1 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 0 bozuldu 0 geçersiz 0
+NOOP doğru 57 çift 1 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 0 bozuldu 0 geçersiz 0
+NEW_CONTENT doğru 61 çift 1 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 4 bozuldu 0 geçersiz 0
+WRONG_CONTEXT doğru 55 çift 1 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 0 bozuldu 2 geçersiz 0
+RANDOM doğru 60 çift 2 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 3 bozuldu 0 geçersiz 0
+PREV_CENTER doğru 63 çift 8 tam 0 K1-K4 [0, 0, 0, 0] düzeldi 25 bozuldu 19 geçersiz 0
+NEW_CONTENT okuma doğru, eylem yanlış 131 | NORMAL’e göre hedefe yaklaşan / uzaklaşan 67 64 | ortalama marj farkı 0.03377
+PREV_CENTER okuma doğru, eylem yanlış 129 | NORMAL’e göre hedefe yaklaşan / uzaklaşan 31 98 | ortalama marj farkı -0.34681
+WRONG_CONTEXT okuma doğru, eylem yanlış 137 | NORMAL’e göre hedefe yaklaşan / uzaklaşan 45 92 | ortalama marj farkı -0.04319
+RANDOM okuma doğru, eylem yanlış 132 | NORMAL’e göre hedefe yaklaşan / uzaklaşan 66 66 | ortalama marj farkı 0.00527
+DEV_NOT_EARNED {'signs': True, 'rank': True, 'units': False, 'damage': True}
+Karşıolgular {'rows': {'LABEL_REVERSE': {'NORMAL': {'same': 17, 'right': 10, 'broken': 11}, 'NEW_CONTENT': {'same': 18, 'right': 14, 'broken': 8}}, 'ACTION_CONTENT_SWAP': {'NORMAL': {'same': 29, 'right': 16, 'broken': 6}, 'NEW_CONTENT': {'same': 29, 'right': 17, 'broken': 6}}, 'VALUE_REL_ZERO': {'NORMAL': {'same': 42, 'right': 17, 'broken': 1}, 'NEW_CONTENT': {'same': 40, 'right': 18, 'broken': 1}}, 'CONTEXT_FLIP': {'NORMAL': {'same': 43, 'right': 13, 'broken': 13}, 'NEW_CONTENT': {'same': 40, 'right': 13, 'broken': 13}}}, 'gates': {'LABEL_REVERSE': False, 'ACTION_CONTENT_SWAP': False, 'VALUE_REL_ZERO': False, 'CONTEXT_FLIP': False}, 'passed': False}
+X-RAY DEV | 28 katman, yalnız tanı {'suff': [96, 96, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 191, 192, 192, 192], 'normal': [48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 60, 65, 58, 60, 57], 'content': [48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 61, 69, 59, 59, 61], 'lost': 64, 'lens_final_max_abs': [8.537442198530698e-06, 1.0712895267772637e-05]}
+NEW_CONTENT | harf ve eylem R 0.1876181002253578 0.5555389072425987
+TEST kapısı DEV_NOT_EARNED
+D19 | ayrı A/B rotasyon tanısı
+PREDICTIONS_LOCKED 9a5d4ee23ac431a445d1680fca97e17144324840a906a9692d29d61fdfa4f23b
+D19 | ayrı tanı /160 {'NORMAL': 79, 'TRUE': 116, 'D19': 118}
+Bilimsel hesap DEV_NOT_EARNED | yerel arşiv denetimi bekleniyor
+ZIP parts 2 ['DRA_18_BAGIMSIZ_20261217T141732Z_4809bf6eed_01.zip', 'DRA_18_BAGIMSIZ_20261217T141732Z_4809bf6eed_02.zip']
+SONUÇ {'run': 'DRA_18_BAGIMSIZ_20261217T141732Z_4809bf6eed', 'status': 'COMPLETE', 'credit_8B': False, 'verdict': 'DEV_NOT_EARNED', 'parts_sha': '29c01144cc27206aef4fc6184866cf8c9f443c907a1963aadee01386fda1e3c9', 'seconds': 1046.56} 
+YEREL /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_18/DRA_18_BAGIMSIZ_20261217T141732Z_4809bf6eed
+
+ARCHIVE_STATUS VERIFIED /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_18/DRA_18_BAGIMSIZ_20261217T141732Z_4809bf6eed
