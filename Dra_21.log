@@ -1,0 +1,57 @@
+DRA 21 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_21 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] E
+DRA 21 | DRA_21_BAGIMSIZ_20261217T165208Z_505cefa5e9 | /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_21/DRA_21_BAGIMSIZ_20261217T165208Z_505cefa5e9
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GPU ('Tesla T4', 14913)
+3072 doğal karar ve 32 kancasız tekrar | modelde müdahale yok
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+X-RAY 96 / 3072 {'probe': 1, 'gen': 96, 'decode': 143, 'tokens': 13954, 'extra': 1}
+X-RAY 192 / 3072 {'probe': 2, 'gen': 192, 'decode': 287, 'tokens': 27929, 'extra': 3}
+X-RAY 288 / 3072 {'probe': 3, 'gen': 288, 'decode': 468, 'tokens': 41912, 'extra': 4}
+X-RAY 384 / 3072 {'probe': 4, 'gen': 384, 'decode': 634, 'tokens': 55746, 'extra': 5}
+X-RAY 480 / 3072 {'probe': 5, 'gen': 480, 'decode': 774, 'tokens': 69628, 'extra': 9}
+X-RAY 576 / 3072 {'probe': 6, 'gen': 576, 'decode': 941, 'tokens': 83573, 'extra': 10}
+X-RAY 672 / 3072 {'probe': 7, 'gen': 672, 'decode': 1101, 'tokens': 97539, 'extra': 11}
+X-RAY 768 / 3072 {'probe': 8, 'gen': 768, 'decode': 1263, 'tokens': 111460, 'extra': 12}
+X-RAY 864 / 3072 {'probe': 9, 'gen': 864, 'decode': 1424, 'tokens': 125427, 'extra': 16}
+X-RAY 960 / 3072 {'probe': 10, 'gen': 960, 'decode': 1589, 'tokens': 139546, 'extra': 17}
+X-RAY 1056 / 3072 {'probe': 11, 'gen': 1056, 'decode': 1750, 'tokens': 153510, 'extra': 21}
+X-RAY 1152 / 3072 {'probe': 12, 'gen': 1152, 'decode': 1903, 'tokens': 167548, 'extra': 22}
+X-RAY 1248 / 3072 {'probe': 13, 'gen': 1248, 'decode': 2074, 'tokens': 181456, 'extra': 23}
+X-RAY 1344 / 3072 {'probe': 14, 'gen': 1344, 'decode': 2241, 'tokens': 195597, 'extra': 27}
+X-RAY 1440 / 3072 {'probe': 15, 'gen': 1440, 'decode': 2403, 'tokens': 209600, 'extra': 28}
+X-RAY 1536 / 3072 {'probe': 16, 'gen': 1536, 'decode': 2573, 'tokens': 223630, 'extra': 29}
+X-RAY 1632 / 3072 {'probe': 17, 'gen': 1632, 'decode': 2729, 'tokens': 237720, 'extra': 32}
+X-RAY 1728 / 3072 {'probe': 18, 'gen': 1728, 'decode': 2880, 'tokens': 251819, 'extra': 33}
+X-RAY 1824 / 3072 {'probe': 19, 'gen': 1824, 'decode': 3038, 'tokens': 265752, 'extra': 34}
+X-RAY 1920 / 3072 {'probe': 20, 'gen': 1920, 'decode': 3182, 'tokens': 279725, 'extra': 36}
+X-RAY 2016 / 3072 {'probe': 21, 'gen': 2016, 'decode': 3321, 'tokens': 293839, 'extra': 38}
+X-RAY 2112 / 3072 {'probe': 22, 'gen': 2112, 'decode': 3469, 'tokens': 307898, 'extra': 39}
+X-RAY 2208 / 3072 {'probe': 23, 'gen': 2208, 'decode': 3628, 'tokens': 321836, 'extra': 40}
+X-RAY 2304 / 3072 {'probe': 24, 'gen': 2304, 'decode': 3799, 'tokens': 335760, 'extra': 42}
+X-RAY 2400 / 3072 {'probe': 25, 'gen': 2400, 'decode': 3958, 'tokens': 349766, 'extra': 43}
+X-RAY 2496 / 3072 {'probe': 26, 'gen': 2496, 'decode': 4119, 'tokens': 363835, 'extra': 45}
+X-RAY 2592 / 3072 {'probe': 27, 'gen': 2592, 'decode': 4264, 'tokens': 377896, 'extra': 46}
+X-RAY 2688 / 3072 {'probe': 28, 'gen': 2688, 'decode': 4423, 'tokens': 391777, 'extra': 47}
+X-RAY 2784 / 3072 {'probe': 29, 'gen': 2784, 'decode': 4581, 'tokens': 405714, 'extra': 48}
+X-RAY 2880 / 3072 {'probe': 30, 'gen': 2880, 'decode': 4732, 'tokens': 419536, 'extra': 49}
+X-RAY 2976 / 3072 {'probe': 31, 'gen': 2976, 'decode': 4893, 'tokens': 433519, 'extra': 50}
+X-RAY 3072 / 3072 {'probe': 32, 'gen': 3072, 'decode': 5058, 'tokens': 447475, 'extra': 51}
+PREDICTIONS_LOCKED 0f8609ff62403b34e80f7429abf719b9bc716b2c27d4dd15e77c65276b2ecec3
+LETTER doğru /1536 | aile /768 | NEXT çift /384 | 24 menü /16 | iki etiket /8 433 59 0 0 0
+LETTER {'right': 433, 'invalid': 0, 'family_pairs': 59, 'NEXT_pairs': 0, 'NEXT_all24': 0, 'NEXT_both_layouts': 0, 'OPEN_pairs': 17, 'route_all24': 0, 'same_action_reverse': 449, 'correct_by_action': {'ACQUIRE': 169, 'MEMORY': 56, 'RESOLVE': 54, 'STOP': 154}}
+ACTION doğru /1536 | aile /768 | NEXT çift /384 | 24 menü /16 | iki etiket /8 291 48 2 0 0
+ACTION {'right': 291, 'invalid': 604, 'family_pairs': 48, 'NEXT_pairs': 2, 'NEXT_all24': 0, 'NEXT_both_layouts': 0, 'OPEN_pairs': 12, 'route_all24': 0, 'same_action_reverse': 127, 'correct_by_action': {'ACQUIRE': 145, 'MEMORY': 43, 'RESOLVE': 16, 'STOP': 87}}
+ACTION − LETTER | tam NEXT birimleri {'gained': 0, 'lost': 0, 'both': 0, 'neither': 16} lot farkı [0, 0, 0, 0]
+Yalnız tanı. İlk token puanı tam komut sayılmaz. 8B kapalı.
+Bilimsel hesap DIAGNOSTIC_COMPLETE | yerel arşiv denetimi bekleniyor
+ZIP parts 3 ['DRA_21_BAGIMSIZ_20261217T165208Z_505cefa5e9_01.zip', 'DRA_21_BAGIMSIZ_20261217T165208Z_505cefa5e9_02.zip', 'DRA_21_BAGIMSIZ_20261217T165208Z_505cefa5e9_03.zip']
+SONUÇ {'run': 'DRA_21_BAGIMSIZ_20261217T165208Z_505cefa5e9', 'status': 'COMPLETE', 'credit_8B': False, 'verdict': 'DIAGNOSTIC_COMPLETE', 'parts_sha': '65c2779a5849a6b543d5d30c00ebb3a9ed2cc3ea54ed35972295f1b5a111b7c6', 'seconds': 984.53} 
+YEREL /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_21/DRA_21_BAGIMSIZ_20261217T165208Z_505cefa5e9
+
+ARCHIVE_STATUS VERIFIED /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_21/DRA_21_BAGIMSIZ_20261217T165208Z_505cefa5e9
