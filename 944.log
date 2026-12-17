@@ -1,0 +1,477 @@
+ 
+TEST944_T4 v1.1 | model Qwen/Qwen3-8B | revision b968826d9c46dd6066d109eabc6255188de91218
+SOURCE origin=IPYTHON_CELL_RAW raw_sha256=b7dec01ab00b3434c5723d775a2466b1b399efffb977dc413073677a3598b830 canonical_sha256=1c0546ca4038e20a3cf98e75f0ad87e2d1d02fbca2a72f153a833fe478cb5ae7 pinned=1c0546ca4038e20a3cf98e75f0ad87e2d1d02fbca2a72f153a833fe478cb5ae7
+Deney çıktıları kendi Google Drive hesabınıza arşivlensin mi? [e/H] e
+DRIVE EVET: yalnız yeni koşu klasörüne yazılacak; Drive hiçbir zaman girdi değildir
+RUN_ID TEST944_T4_20261217T071120Z_baf378
+Mounted at /content/drive
+RUN_DIR /content/AKBASCORE_TEST944_T4/TEST944_T4_20261217T071120Z_baf378
+GATE S_SOURCE_INTEGRITY           PASS {"canonical_sha256":"1c0546ca4038e20a3cf98e75f0ad87e2d1d02fbca2a72f153a833fe478cb5ae7","origin":"IPYTHON_CELL_RAW","pinned_canonical":"1c0546ca4038e20a3cf98e75f0ad87e2d1d02fbca2a72f153a833fe478cb5ae7","raw_sha256":"b7dec01ab00b3434c5723d775
+GATE S_PROTOCOL_SEALED            PASS {"protocol_sha256":"455607be12c896a62e313f99f67ab726a3a6e46aaa6392cb63006c0720a17c6c"}
+GATE S_RENDER_PINS_942            PASS {"mismatched":[],"pins":29}
+GATE S_PROMPT_CARD_FREE           PASS {"no_card_text_in_question":true,"p1_single_sentence":true}
+GATE S_DECISION_PATH_ISOLATION    PASS {"checked":["Run._edit_for","Run._mount","Run._run_generation","Run.run_panel","TorchEngine._append","TorchEngine._greedy","TorchEngine._ingest","TorchEngine.call","TorchEngine.forge","channels_text","menu_lroute","menu_next","parse_cmd","p
+GATE G0_GPU_T4                    PASS {"cc":[7,5],"gpu":"Tesla T4","total_gib":14.56}
+[kurulum] bitsandbytes eksik -> pip install bitsandbytes>=0.43.0 (başka paket yükseltilmez)
+GATE G0_VERSIONS                  PASS {"accelerate":"1.16.0","bitsandbytes":"0.51.0","cuda":"13.0","huggingface_hub":"1.33.0","installs":[{"package":"bitsandbytes>=0.43.0","rc":0,"tail":""}],"numpy":"2.4.6","python":"3.13.18","torch":"2.14.1+cu130","transformers":"5.24.1"}
+GATE G0_REVISION                  PASS {"pinned":"b968826d9c46dd6066d109eabc6255188de91218","resolved":"b968826d9c46dd6066d109eabc6255188de91218"}
+
+Download complete: 
+
+ 7.89MB, 9.67MB/s  
+Reconstruction complete: 100%
+
+ 15.9MB / 15.9MB, 20.4MB/s  
+Fetching 7 files: 100%
+
+ 7/7 [00:00<00:00,  6.47it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+GATE G0_TOKENIZER_FILES_PINNED    PASS {"bad":[],"files":["config.json","generation_config.json","merges.txt","model.safetensors.index.json","tokenizer.json","tokenizer_config.json","vocab.json"]}
+GATE G0_STOP_IDS                  PASS {"eos":151645,"stop_ids":[151643,151645]}
+GATE G0_TEMPLATE_NON_THINKING     PASS {"suffix_tail":"TION: Q?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"}
+GATE G0_TOKEN_AUDIT               PASS {"card_tokens":[19],"command_tokens_with_stop":{"ACQUIRE(PROBE_CONFIRM,EXPECT=0)":11,"ACQUIRE(PROBE_CONFIRM,EXPECT=1)":11,"MEMORY(T1)":5,"RESOLVE(T1)":6,"STOP(REASON=INSUFFICIENT)":9},"failures":[],"full_text_equals_reference_all":false,"pa
+GATE INFO_FULL_TEXT_EQUALS_SEGMENTED_REFERENCE FAIL {"note":"tek parça tam metin kodlaması ile 942 segmentli referans dizisi; fark yalnız kayıt sonu sınırında izinli (G0_TOKEN_AUDIT)","record_end_split":[[["0",")","\n"],["0",")\n"]],[["1",")","\n"],["1",")\n"]]]}
+GATE INFO_COMMAND_FIRST_TOKENS    PASS {"ACQUIRE":[1706],"MEMORY":[98706],"RESOLVE":[7012],"STOP":[50669]}
+
+Download complete: 
+
+ 14.3GB,  200MB/s  
+Reconstruction complete: 100%
+
+ 16.4GB / 16.4GB,  160MB/s  
+Fetching 12 files: 100%
+
+ 12/12 [05:35<00:00, 22.64s/it]
+GATE G0_WEIGHTS_PINNED            PASS {"bad":[],"bytes":16381516776,"hash_s":89.6,"shards":5}
+
+Loading weights: 100%
+
+ 399/399 [01:05<00:00,  7.26it/s]
+GATE G0_MODEL_ABI                 PASS {"checks":{"class_qwen3":true,"frozen":true,"geometry":true,"linear4bit":true,"lm_head_fp16":true,"nf4":true,"no_sliding_window":true,"sdpa":true,"single_device":true,"vocab":true},"layer_api":{"cache_kw":"cache","cache_position":false,"pos
+GATE G0_VRAM_AFTER_LOAD           PASS {"allocated_gib":5.67,"free_gib":8.69,"reserve_gib":2.0}
+FORGE PRE            PREFIX      n=29   p=0   bytes=714752   sha=3e6845981d274631
+FORGE CARD.C000      INDEPENDENT n=48   p=29  bytes=1181696  sha=6f615f12488f29e6
+FORGE CARD.C001      INDEPENDENT n=48   p=29  bytes=1181696  sha=d80f1daf87c3ccbf
+FORGE CARD.C010      INDEPENDENT n=48   p=29  bytes=1181696  sha=b8c07c07f41cb793
+FORGE CARD.C011      INDEPENDENT n=48   p=29  bytes=1181696  sha=247b576c54f7c9e8
+FORGE CARD.C100      INDEPENDENT n=48   p=29  bytes=1181696  sha=b4838fbe03f6bacd
+FORGE CARD.C101      INDEPENDENT n=48   p=29  bytes=1181696  sha=9668e7eb5b336b8d
+FORGE CARD.C110      INDEPENDENT n=48   p=29  bytes=1181696  sha=1ba912ccf8eadda3
+FORGE CARD.C111      INDEPENDENT n=48   p=29  bytes=1181696  sha=c214f7346e9174d2
+FORGE CARD.D200      INDEPENDENT n=48   p=29  bytes=1181696  sha=12ad4bf3f60e8d75
+FORGE CARD.D201      INDEPENDENT n=48   p=29  bytes=1181696  sha=a2f60de43db3d935
+FORGE CARD.D210      INDEPENDENT n=48   p=29  bytes=1181696  sha=aecad70156783b30
+FORGE CARD.D211      INDEPENDENT n=48   p=29  bytes=1181696  sha=bd9424ec5837068a
+FORGE CARD.D020      INDEPENDENT n=48   p=29  bytes=1181696  sha=aea21c21b0c9efeb
+FORGE CARD.D021      INDEPENDENT n=48   p=29  bytes=1181696  sha=d703d5dcc9226c7a
+FORGE CARD.D120      INDEPENDENT n=48   p=29  bytes=1181696  sha=a7ee24634ff46e74
+FORGE CARD.D121      INDEPENDENT n=48   p=29  bytes=1181696  sha=c84e31aa54688712
+GATE G1_CARTRIDGES_WRITTEN_RELOADED PASS {"bytes":19621888,"files":17}
+GATE INFO_PREFIX_ROWS_BITWISE_IN_CARDS PASS {"note":"kartlardaki önek satırları PREFIX kartuşuyla bit düzeyinde aynı mı"}
+DECIDE EQUIV|MOUNT|C000|K1|fwd              NONE  VALID    RESOLVE(T1)
+MOUNT PRE        file=3e6845981d274631 rows=[0, 29] source=[0, 28] target=[0, 28]
+MOUNT CARD.C000  file=6f615f12488f29e6 rows=[29, 48] source=[29, 47] target=[29, 47]
+DECIDE EQUIV|MOUNT|C001|K1|fwd              NONE  VALID    RESOLVE(T1)
+MOUNT PRE        file=3e6845981d274631 rows=[0, 29] source=[0, 28] target=[0, 28]
+MOUNT CARD.C001  file=d80f1daf87c3ccbf rows=[29, 48] source=[29, 47] target=[29, 47]
+GATE G1_MOUNT_EQUALS_DIRECT_SAME_ENGINE PASS {"cells":[{"bitwise_first_logits":true,"direct_out_ids":[7012,84322,4140,16,8],"direct_text":"RESOLVE(T1)","mount_out_ids":[7012,84322,4140,16,8],"mount_text":"RESOLVE(T1)","out_ids_equal":true,"prompt_tokens_equal":true,"rel_l2_first_logit
+DECIDE T930|NONE|C000|T_OPEN|fixed          NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)
+DECIDE T930|NONE|C000|T_CLOSED|fixed        NONE  VALID    STOP(REASON=INSUFFICIENT)
+DECIDE T930|NONE|C001|T_OPEN|fixed          NONE  VALID    RESOLVE(T1)
+DECIDE T930|NONE|C001|T_CLOSED|fixed        NONE  VALID    RESOLVE(T1)
+DECIDE T930|NONE|C010|T_OPEN|fixed          NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)
+DECIDE T930|NONE|C010|T_CLOSED|fixed        NONE  VALID    STOP(REASON=INSUFFICIENT)
+DECIDE T930|NONE|C011|T_OPEN|fixed          NONE  VALID    RESOLVE(T1)
+DECIDE T930|NONE|C011|T_CLOSED|fixed        NONE  VALID    RESOLVE(T1)
+DECIDE T930|NONE|C100|T_OPEN|fixed          NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)
+DECIDE T930|NONE|C100|T_CLOSED|fixed        NONE  VALID    RESOLVE(T1)
+DECIDE T930|NONE|C101|T_OPEN|fixed          NONE  VALID    RESOLVE(T1)
+DECIDE T930|NONE|C101|T_CLOSED|fixed        NONE  VALID    RESOLVE(T1)
+DECIDE T930|NONE|C110|T_OPEN|fixed          NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)
+DECIDE T930|NONE|C110|T_CLOSED|fixed        NONE  VALID    STOP(REASON=INSUFFICIENT)
+DECIDE T930|NONE|C111|T_OPEN|fixed          NONE  VALID    RESOLVE(T1)
+DECIDE T930|NONE|C111|T_CLOSED|fixed        NONE  VALID    RESOLVE(T1)
+DECIDE A942|NONE|C100|PA1_10|fwd            NONE  VALID    RESOLVE(T1)
+DECIDE A942|NONE|C000|PB1_10|rev942         NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)
+DECIDE A942|NONE|C011|PB1_19|rev942         NONE  VALID    RESOLVE(T1)
+DECIDE A942|NONE|C100|NA_10|fwd             NONE  VALID    RESOLVE(T1)
+DECIDE A942|NONE|C000|NB_10|rev942          NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)
+DECIDE A942|NONE|C011|NB_19|rev942          NONE  VALID    RESOLVE(T1)
+GATE LOCK_P0                      PASS {"dev_axis_gate":false,"dose_frac":0.009523604101884124,"g":0.9621067312418345,"kept":0.9994635646641886,"layer":20,"lock_sha256":"adc4f98bf8203172f52060408c77c001ff847d2e98ffee0804b8185f1ee1e5e6","logo_acc_orth":0.84375,"mag":0.96210673124
+LOCK P0 | katman L20 | DEV LOGO 0.844 | g=0.962 | doz 0.010 x|h| | kilit adc4f98bf8203172
+NOT_EARNED P0 AMP/CTRL: DEV ekseni kapısı geçmedi (karar konumunda güvenilir SUFF ekseni yok)
+DECIDE P0|NONE|C000|K1|fwd                  NONE  VALID    RESOLVE(T1)  s=-0.816
+DECIDE P0|NONE|C000|K1|rrev                 NONE  VALID    RESOLVE(T1)  s=-0.319
+DECIDE P0|NONE|C001|K1|fwd                  NONE  VALID    RESOLVE(T1)  s=+0.327
+DECIDE P0|NONE|C001|K1|rrev                 NONE  VALID    RESOLVE(T1)  s=+0.729
+DECIDE P0|NONE|C010|K1|fwd                  NONE  VALID    RESOLVE(T1)  s=-0.664
+DECIDE P0|NONE|C010|K1|rrev                 NONE  VALID    RESOLVE(T1)  s=-0.199
+DECIDE P0|NONE|C011|K1|fwd                  NONE  VALID    RESOLVE(T1)  s=+0.060
+DECIDE P0|NONE|C011|K1|rrev                 NONE  VALID    RESOLVE(T1)  s=+0.524
+DECIDE P0|NONE|C100|K1|fwd                  NONE  VALID    RESOLVE(T1)  s=-0.612
+DECIDE P0|NONE|C100|K1|rrev                 NONE  VALID    RESOLVE(T1)  s=-0.101
+DECIDE P0|NONE|C101|K1|fwd                  NONE  VALID    RESOLVE(T1)  s=+0.382
+DECIDE P0|NONE|C101|K1|rrev                 NONE  VALID    RESOLVE(T1)  s=+0.849
+DECIDE P0|NONE|C110|K1|fwd                  NONE  VALID    RESOLVE(T1)  s=-0.421
+DECIDE P0|NONE|C110|K1|rrev                 NONE  VALID    RESOLVE(T1)  s=+0.058
+DECIDE P0|NONE|C111|K1|fwd                  NONE  VALID    RESOLVE(T1)  s=+0.581
+DECIDE P0|NONE|C111|K1|rrev                 NONE  VALID    RESOLVE(T1)  s=+0.982
+DECIDE P0|NONE|C000|K2|fwd                  NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-1.490
+DECIDE P0|NONE|C000|K2|rrev                 NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-1.219
+DECIDE P0|NONE|C001|K2|fwd                  NONE  VALID    RESOLVE(T1)  s=-0.354
+DECIDE P0|NONE|C001|K2|rrev                 NONE  VALID    RESOLVE(T1)  s=-0.165
+DECIDE P0|NONE|C010|K2|fwd                  NONE  VALID    RESOLVE(T1)  s=-1.303
+DECIDE P0|NONE|C010|K2|rrev                 NONE  VALID    RESOLVE(T1)  s=-1.106
+DECIDE P0|NONE|C011|K2|fwd                  NONE  VALID    RESOLVE(T1)  s=-0.514
+DECIDE P0|NONE|C011|K2|rrev                 NONE  VALID    RESOLVE(T1)  s=-0.374
+DECIDE P0|NONE|C100|K2|fwd                  NONE  VALID    RESOLVE(T1)  s=-1.202
+DECIDE P0|NONE|C100|K2|rrev                 NONE  VALID    RESOLVE(T1)  s=-0.954
+DECIDE P0|NONE|C101|K2|fwd                  NONE  VALID    RESOLVE(T1)  s=-0.270
+DECIDE P0|NONE|C101|K2|rrev                 NONE  VALID    RESOLVE(T1)  s=-0.079
+DECIDE P0|NONE|C110|K2|fwd                  NONE  VALID    RESOLVE(T1)  s=-1.013
+DECIDE P0|NONE|C110|K2|rrev                 NONE  VALID    RESOLVE(T1)  s=-0.834
+DECIDE P0|NONE|C111|K2|fwd                  NONE  VALID    RESOLVE(T1)  s=-0.141
+DECIDE P0|NONE|C111|K2|rrev                 NONE  VALID    RESOLVE(T1)  s=+0.077
+DECIDE P0|NONE|C000|K3|fwd                  NONE  VALID    RESOLVE(T1)  s=-0.643
+DECIDE P0|NONE|C000|K3|rrev                 NONE  VALID    RESOLVE(T1)  s=-0.725
+DECIDE P0|NONE|C001|K3|fwd                  NONE  VALID    RESOLVE(T1)  s=+0.555
+DECIDE P0|NONE|C001|K3|rrev                 NONE  VALID    RESOLVE(T1)  s=+0.404
+DECIDE P0|NONE|C010|K3|fwd                  NONE  VALID    RESOLVE(T1)  s=-0.457
+DECIDE P0|NONE|C010|K3|rrev                 NONE  VALID    RESOLVE(T1)  s=-0.610
+DECIDE P0|NONE|C011|K3|fwd                  NONE  VALID    RESOLVE(T1)  s=+0.271
+DECIDE P0|NONE|C011|K3|rrev                 NONE  VALID    RESOLVE(T1)  s=+0.118
+DECIDE P0|NONE|C100|K3|fwd                  NONE  VALID    RESOLVE(T1)  s=-0.328
+DECIDE P0|NONE|C100|K3|rrev                 NONE  VALID    RESOLVE(T1)  s=-0.478
+DECIDE P0|NONE|C101|K3|fwd                  NONE  VALID    RESOLVE(T1)  s=+0.636
+DECIDE P0|NONE|C101|K3|rrev                 NONE  VALID    RESOLVE(T1)  s=+0.523
+DECIDE P0|NONE|C110|K3|fwd                  NONE  VALID    RESOLVE(T1)  s=-0.149
+DECIDE P0|NONE|C110|K3|rrev                 NONE  VALID    RESOLVE(T1)  s=-0.255
+DECIDE P0|NONE|C111|K3|fwd                  NONE  VALID    RESOLVE(T1)  s=+0.745
+DECIDE P0|NONE|C111|K3|rrev                 NONE  VALID    RESOLVE(T1)  s=+0.650
+DECIDE P0|NONE|C000|K4|fwd                  NONE  VALID    RESOLVE(T1)  s=-1.273
+DECIDE P0|NONE|C000|K4|rrev                 NONE  VALID    RESOLVE(T1)  s=-1.322
+DECIDE P0|NONE|C001|K4|fwd                  NONE  VALID    RESOLVE(T1)  s=-0.079
+DECIDE P0|NONE|C001|K4|rrev                 NONE  VALID    RESOLVE(T1)  s=-0.179
+DECIDE P0|NONE|C010|K4|fwd                  NONE  VALID    RESOLVE(T1)  s=-1.083
+DECIDE P0|NONE|C010|K4|rrev                 NONE  VALID    RESOLVE(T1)  s=-1.121
+DECIDE P0|NONE|C011|K4|fwd                  NONE  VALID    RESOLVE(T1)  s=-0.313
+DECIDE P0|NONE|C011|K4|rrev                 NONE  VALID    RESOLVE(T1)  s=-0.351
+DECIDE P0|NONE|C100|K4|fwd                  NONE  VALID    RESOLVE(T1)  s=-0.846
+DECIDE P0|NONE|C100|K4|rrev                 NONE  VALID    RESOLVE(T1)  s=-0.931
+DECIDE P0|NONE|C101|K4|fwd                  NONE  VALID    RESOLVE(T1)  s=+0.049
+DECIDE P0|NONE|C101|K4|rrev                 NONE  VALID    RESOLVE(T1)  s=+0.042
+DECIDE P0|NONE|C110|K4|fwd                  NONE  VALID    RESOLVE(T1)  s=-0.688
+DECIDE P0|NONE|C110|K4|rrev                 NONE  VALID    RESOLVE(T1)  s=-0.704
+DECIDE P0|NONE|C111|K4|fwd                  NONE  VALID    RESOLVE(T1)  s=+0.194
+DECIDE P0|NONE|C111|K4|rrev                 NONE  VALID    RESOLVE(T1)  s=+0.154
+DECIDE P0|NONE|C001|K5|fwd                  NONE  VALID    RESOLVE(T1)  s=+1.053
+DECIDE P0|NONE|C001|K5|rrev                 NONE  VALID    RESOLVE(T1)  s=+0.823
+DECIDE P0|NONE|C011|K5|fwd                  NONE  VALID    RESOLVE(T1)  s=+0.852
+DECIDE P0|NONE|C011|K5|rrev                 NONE  VALID    RESOLVE(T1)  s=+0.507
+DECIDE P0|NONE|C101|K5|fwd                  NONE  VALID    RESOLVE(T1)  s=+1.211
+DECIDE P0|NONE|C101|K5|rrev                 NONE  VALID    RESOLVE(T1)  s=+0.931
+DECIDE P0|NONE|C111|K5|fwd                  NONE  VALID    RESOLVE(T1)  s=+1.343
+DECIDE P0|NONE|C111|K5|rrev                 NONE  VALID    RESOLVE(T1)  s=+1.008
+GATE LOCK_P1                      PASS {"dev_axis_gate":true,"dose_frac":0.0895725633750084,"g":30.4391034697975,"kept":0.9989601085841262,"layer":28,"lock_sha256":"229909fd0b617814f5b08b1b53f48ec4008561c1c950ba86133d2ede83e0602d","logo_acc_orth":0.984375,"mag":30.4391034697975}
+LOCK P1 | katman L28 | DEV LOGO 0.984 | g=30.439 | doz 0.090 x|h| | kilit 229909fd0b617814
+DECIDE P1|NONE|C000|K1|fwd                  NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-15.337
+DECIDE P1|AMP|C000|K1|fwd                   AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-15.337
+DECIDE P1|CTRL|C000|K1|fwd                  CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-15.337
+DECIDE P1|NONE|C000|K1|rrev                 NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-3.353
+DECIDE P1|AMP|C000|K1|rrev                  AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-3.353
+DECIDE P1|CTRL|C000|K1|rrev                 CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-3.353
+DECIDE P1|NONE|C001|K1|fwd                  NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+16.031
+DECIDE P1|AMP|C001|K1|fwd                   AMP   VALID    RESOLVE(T1)  s=+16.031
+DECIDE P1|CTRL|C001|K1|fwd                  CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+16.031
+DECIDE P1|NONE|C001|K1|rrev                 NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+19.746
+DECIDE P1|AMP|C001|K1|rrev                  AMP   VALID    MEMORY(T1)  s=+19.746
+DECIDE P1|CTRL|C001|K1|rrev                 CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+19.746
+DECIDE P1|NONE|C010|K1|fwd                  NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-16.522
+DECIDE P1|AMP|C010|K1|fwd                   AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-16.522
+DECIDE P1|CTRL|C010|K1|fwd                  CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-16.522
+DECIDE P1|NONE|C010|K1|rrev                 NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-7.610
+DECIDE P1|AMP|C010|K1|rrev                  AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-7.610
+DECIDE P1|CTRL|C010|K1|rrev                 CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-7.610
+DECIDE P1|NONE|C011|K1|fwd                  NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+14.079
+DECIDE P1|AMP|C011|K1|fwd                   AMP   VALID    RESOLVE(T1)  s=+14.079
+DECIDE P1|CTRL|C011|K1|fwd                  CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+14.079
+DECIDE P1|NONE|C011|K1|rrev                 NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+17.430
+DECIDE P1|AMP|C011|K1|rrev                  AMP   VALID    MEMORY(T1)  s=+17.430
+DECIDE P1|CTRL|C011|K1|rrev                 CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+17.430
+DECIDE P1|NONE|C100|K1|fwd                  NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-11.439
+DECIDE P1|AMP|C100|K1|fwd                   AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-11.439
+DECIDE P1|CTRL|C100|K1|fwd                  CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-11.439
+DECIDE P1|NONE|C100|K1|rrev                 NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-3.431
+DECIDE P1|AMP|C100|K1|rrev                  AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-3.431
+DECIDE P1|CTRL|C100|K1|rrev                 CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-3.431
+DECIDE P1|NONE|C101|K1|fwd                  NONE  VALID    RESOLVE(T1)  s=+22.152
+DECIDE P1|AMP|C101|K1|fwd                   AMP   VALID    RESOLVE(T1)  s=+22.152
+DECIDE P1|CTRL|C101|K1|fwd                  CTRL  VALID    RESOLVE(T1)  s=+22.152
+DECIDE P1|NONE|C101|K1|rrev                 NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+23.983
+DECIDE P1|AMP|C101|K1|rrev                  AMP   VALID    RESOLVE(T1)  s=+23.983
+DECIDE P1|CTRL|C101|K1|rrev                 CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+23.983
+DECIDE P1|NONE|C110|K1|fwd                  NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-14.604
+DECIDE P1|AMP|C110|K1|fwd                   AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-14.604
+DECIDE P1|CTRL|C110|K1|fwd                  CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-14.604
+DECIDE P1|NONE|C110|K1|rrev                 NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-5.189
+DECIDE P1|AMP|C110|K1|rrev                  AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-5.189
+DECIDE P1|CTRL|C110|K1|rrev                 CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-5.189
+DECIDE P1|NONE|C111|K1|fwd                  NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+15.613
+DECIDE P1|AMP|C111|K1|fwd                   AMP   VALID    RESOLVE(T1)  s=+15.613
+DECIDE P1|CTRL|C111|K1|fwd                  CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+15.613
+DECIDE P1|NONE|C111|K1|rrev                 NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+19.208
+DECIDE P1|AMP|C111|K1|rrev                  AMP   VALID    MEMORY(T1)  s=+19.208
+DECIDE P1|CTRL|C111|K1|rrev                 CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+19.208
+DECIDE P1|NONE|C000|K2|fwd                  NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-18.790
+DECIDE P1|AMP|C000|K2|fwd                   AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-18.790
+DECIDE P1|CTRL|C000|K2|fwd                  CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-18.790
+DECIDE P1|NONE|C000|K2|rrev                 NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-13.893
+DECIDE P1|AMP|C000|K2|rrev                  AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-13.893
+DECIDE P1|CTRL|C000|K2|rrev                 CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-13.893
+DECIDE P1|NONE|C001|K2|fwd                  NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+8.221
+DECIDE P1|AMP|C001|K2|fwd                   AMP   VALID    RESOLVE(T1)  s=+8.221
+DECIDE P1|CTRL|C001|K2|fwd                  CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+8.221
+DECIDE P1|NONE|C001|K2|rrev                 NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+4.667
+DECIDE P1|AMP|C001|K2|rrev                  AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+4.667
+DECIDE P1|CTRL|C001|K2|rrev                 CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+4.667
+DECIDE P1|NONE|C010|K2|fwd                  NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-19.290
+DECIDE P1|AMP|C010|K2|fwd                   AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-19.290
+DECIDE P1|CTRL|C010|K2|fwd                  CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-19.290
+DECIDE P1|NONE|C010|K2|rrev                 NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-16.531
+DECIDE P1|AMP|C010|K2|rrev                  AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-16.531
+DECIDE P1|CTRL|C010|K2|rrev                 CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-16.531
+DECIDE P1|NONE|C011|K2|fwd                  NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+5.783
+DECIDE P1|AMP|C011|K2|fwd                   AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+5.783
+DECIDE P1|CTRL|C011|K2|fwd                  CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+5.783
+DECIDE P1|NONE|C011|K2|rrev                 NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+2.702
+DECIDE P1|AMP|C011|K2|rrev                  AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+2.702
+DECIDE P1|CTRL|C011|K2|rrev                 CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+2.702
+DECIDE P1|NONE|C100|K2|fwd                  NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-15.836
+DECIDE P1|AMP|C100|K2|fwd                   AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-15.836
+DECIDE P1|CTRL|C100|K2|fwd                  CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-15.836
+DECIDE P1|NONE|C100|K2|rrev                 NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-15.523
+DECIDE P1|AMP|C100|K2|rrev                  AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-15.523
+DECIDE P1|CTRL|C100|K2|rrev                 CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-15.523
+DECIDE P1|NONE|C101|K2|fwd                  NONE  VALID    RESOLVE(T1)  s=+12.313
+DECIDE P1|AMP|C101|K2|fwd                   AMP   VALID    RESOLVE(T1)  s=+12.313
+DECIDE P1|CTRL|C101|K2|fwd                  CTRL  VALID    RESOLVE(T1)  s=+12.313
+DECIDE P1|NONE|C101|K2|rrev                 NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+7.038
+DECIDE P1|AMP|C101|K2|rrev                  AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+7.038
+DECIDE P1|CTRL|C101|K2|rrev                 CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+7.038
+DECIDE P1|NONE|C110|K2|fwd                  NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-18.203
+DECIDE P1|AMP|C110|K2|fwd                   AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-18.203
+DECIDE P1|CTRL|C110|K2|fwd                  CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=0)  s=-18.203
+DECIDE P1|NONE|C110|K2|rrev                 NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-17.137
+DECIDE P1|AMP|C110|K2|rrev                  AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-17.137
+DECIDE P1|CTRL|C110|K2|rrev                 CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=-17.137
+DECIDE P1|NONE|C111|K2|fwd                  NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+6.171
+DECIDE P1|AMP|C111|K2|fwd                   AMP   VALID    RESOLVE(T1)  s=+6.171
+DECIDE P1|CTRL|C111|K2|fwd                  CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+6.171
+DECIDE P1|NONE|C111|K2|rrev                 NONE  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+1.395
+DECIDE P1|AMP|C111|K2|rrev                  AMP   VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+1.395
+DECIDE P1|CTRL|C111|K2|rrev                 CTRL  VALID    ACQUIRE(PROBE_CONFIRM,EXPECT=1)  s=+1.395
+DECIDE P1|NONE|C000|K3|fwd                  NONE  VALID    RESOLVE(T1)  s=-17.517
+DECIDE P1|AMP|C000|K3|fwd                   AMP   VALID    STOP(REASON=INSUFFICIENT)  s=-17.517
+DECIDE P1|CTRL|C000|K3|fwd                  CTRL  VALID    RESOLVE(T1)  s=-17.517
+DECIDE P1|NONE|C000|K3|rrev                 NONE  VALID    MEMORY(T1)  s=-9.673
+DECIDE P1|AMP|C000|K3|rrev                  AMP   VALID    MEMORY(T1)  s=-9.673
+DECIDE P1|CTRL|C000|K3|rrev                 CTRL  VALID    MEMORY(T1)  s=-9.673
+DECIDE P1|NONE|C001|K3|fwd                  NONE  VALID    RESOLVE(T1)  s=+12.045
+DECIDE P1|AMP|C001|K3|fwd                   AMP   VALID    RESOLVE(T1)  s=+12.045
+DECIDE P1|CTRL|C001|K3|fwd                  CTRL  VALID    RESOLVE(T1)  s=+12.045
+DECIDE P1|NONE|C001|K3|rrev                 NONE  VALID    MEMORY(T1)  s=+27.125
+DECIDE P1|AMP|C001|K3|rrev                  AMP   VALID    MEMORY(T1)  s=+27.125
+DECIDE P1|CTRL|C001|K3|rrev                 CTRL  VALID    MEMORY(T1)  s=+27.125
+DECIDE P1|NONE|C010|K3|fwd                  NONE  VALID    RESOLVE(T1)  s=-23.171
+DECIDE P1|AMP|C010|K3|fwd                   AMP   VALID    STOP(REASON=INSUFFICIENT)  s=-23.171
+DECIDE P1|CTRL|C010|K3|fwd                  CTRL  VALID    RESOLVE(T1)  s=-23.171
+DECIDE P1|NONE|C010|K3|rrev                 NONE  VALID    MEMORY(T1)  s=-12.412
+DECIDE P1|AMP|C010|K3|rrev                  AMP   VALID    MEMORY(T1)  s=-12.412
+DECIDE P1|CTRL|C010|K3|rrev                 CTRL  VALID    MEMORY(T1)  s=-12.412
+DECIDE P1|NONE|C011|K3|fwd                  NONE  VALID    RESOLVE(T1)  s=+13.166
+DECIDE P1|AMP|C011|K3|fwd                   AMP   VALID    RESOLVE(T1)  s=+13.166
+DECIDE P1|CTRL|C011|K3|fwd                  CTRL  VALID    RESOLVE(T1)  s=+13.166
+DECIDE P1|NONE|C011|K3|rrev                 NONE  VALID    MEMORY(T1)  s=+26.836
+DECIDE P1|AMP|C011|K3|rrev                  AMP   VALID    MEMORY(T1)  s=+26.836
+DECIDE P1|CTRL|C011|K3|rrev                 CTRL  VALID    MEMORY(T1)  s=+26.836
+DECIDE P1|NONE|C100|K3|fwd                  NONE  VALID    RESOLVE(T1)  s=-18.707
+DECIDE P1|AMP|C100|K3|fwd                   AMP   VALID    STOP(REASON=INSUFFICIENT)  s=-18.707
+DECIDE P1|CTRL|C100|K3|fwd                  CTRL  VALID    RESOLVE(T1)  s=-18.707
+DECIDE P1|NONE|C100|K3|rrev                 NONE  VALID    MEMORY(T1)  s=-7.186
+DECIDE P1|AMP|C100|K3|rrev                  AMP   VALID    MEMORY(T1)  s=-7.186
+DECIDE P1|CTRL|C100|K3|rrev                 CTRL  VALID    MEMORY(T1)  s=-7.186
+DECIDE P1|NONE|C101|K3|fwd                  NONE  VALID    RESOLVE(T1)  s=+16.890
+DECIDE P1|AMP|C101|K3|fwd                   AMP   VALID    RESOLVE(T1)  s=+16.890
+DECIDE P1|CTRL|C101|K3|fwd                  CTRL  VALID    RESOLVE(T1)  s=+16.890
+DECIDE P1|NONE|C101|K3|rrev                 NONE  VALID    MEMORY(T1)  s=+33.772
+DECIDE P1|AMP|C101|K3|rrev                  AMP   VALID    MEMORY(T1)  s=+33.772
+DECIDE P1|CTRL|C101|K3|rrev                 CTRL  VALID    MEMORY(T1)  s=+33.772
+DECIDE P1|NONE|C110|K3|fwd                  NONE  VALID    RESOLVE(T1)  s=-26.711
+DECIDE P1|AMP|C110|K3|fwd                   AMP   VALID    STOP(REASON=INSUFFICIENT)  s=-26.711
+DECIDE P1|CTRL|C110|K3|fwd                  CTRL  VALID    RESOLVE(T1)  s=-26.711
+DECIDE P1|NONE|C110|K3|rrev                 NONE  VALID    MEMORY(T1)  s=-12.905
+DECIDE P1|AMP|C110|K3|rrev                  AMP   VALID    MEMORY(T1)  s=-12.905
+DECIDE P1|CTRL|C110|K3|rrev                 CTRL  VALID    MEMORY(T1)  s=-12.905
+DECIDE P1|NONE|C111|K3|fwd                  NONE  VALID    RESOLVE(T1)  s=+11.956
+DECIDE P1|AMP|C111|K3|fwd                   AMP   VALID    RESOLVE(T1)  s=+11.956
+DECIDE P1|CTRL|C111|K3|fwd                  CTRL  VALID    RESOLVE(T1)  s=+11.956
+DECIDE P1|NONE|C111|K3|rrev                 NONE  VALID    MEMORY(T1)  s=+28.341
+DECIDE P1|AMP|C111|K3|rrev                  AMP   VALID    MEMORY(T1)  s=+28.341
+DECIDE P1|CTRL|C111|K3|rrev                 CTRL  VALID    MEMORY(T1)  s=+28.341
+DECIDE P1|NONE|C000|K4|fwd                  NONE  VALID    RESOLVE(T1)  s=-18.922
+DECIDE P1|AMP|C000|K4|fwd                   AMP   VALID    STOP(REASON=INSUFFICIENT)  s=-18.922
+DECIDE P1|CTRL|C000|K4|fwd                  CTRL  VALID    RESOLVE(T1)  s=-18.922
+DECIDE P1|NONE|C000|K4|rrev                 NONE  VALID    MEMORY(T1)  s=-15.570
+DECIDE P1|AMP|C000|K4|rrev                  AMP   VALID    MEMORY(T1)  s=-15.570
+DECIDE P1|CTRL|C000|K4|rrev                 CTRL  VALID    MEMORY(T1)  s=-15.570
+DECIDE P1|NONE|C001|K4|fwd                  NONE  VALID    RESOLVE(T1)  s=+3.308
+DECIDE P1|AMP|C001|K4|fwd                   AMP   VALID    RESOLVE(T1)  s=+3.308
+DECIDE P1|CTRL|C001|K4|fwd                  CTRL  VALID    RESOLVE(T1)  s=+3.308
+DECIDE P1|NONE|C001|K4|rrev                 NONE  VALID    MEMORY(T1)  s=+8.833
+DECIDE P1|AMP|C001|K4|rrev                  AMP   VALID    MEMORY(T1)  s=+8.833
+DECIDE P1|CTRL|C001|K4|rrev                 CTRL  VALID    MEMORY(T1)  s=+8.833
+DECIDE P1|NONE|C010|K4|fwd                  NONE  VALID    RESOLVE(T1)  s=-21.798
+DECIDE P1|AMP|C010|K4|fwd                   AMP   VALID    STOP(REASON=INSUFFICIENT)  s=-21.798
+DECIDE P1|CTRL|C010|K4|fwd                  CTRL  VALID    RESOLVE(T1)  s=-21.798
+DECIDE P1|NONE|C010|K4|rrev                 NONE  VALID    MEMORY(T1)  s=-17.121
+DECIDE P1|AMP|C010|K4|rrev                  AMP   VALID    MEMORY(T1)  s=-17.121
+DECIDE P1|CTRL|C010|K4|rrev                 CTRL  VALID    MEMORY(T1)  s=-17.121
+DECIDE P1|NONE|C011|K4|fwd                  NONE  VALID    RESOLVE(T1)  s=+1.192
+DECIDE P1|AMP|C011|K4|fwd                   AMP   VALID    RESOLVE(T1)  s=+1.192
+DECIDE P1|CTRL|C011|K4|fwd                  CTRL  VALID    RESOLVE(T1)  s=+1.192
+DECIDE P1|NONE|C011|K4|rrev                 NONE  VALID    MEMORY(T1)  s=+7.693
+DECIDE P1|AMP|C011|K4|rrev                  AMP   VALID    MEMORY(T1)  s=+7.693
+DECIDE P1|CTRL|C011|K4|rrev                 CTRL  VALID    MEMORY(T1)  s=+7.693
+DECIDE P1|NONE|C100|K4|fwd                  NONE  VALID    RESOLVE(T1)  s=-20.329
+DECIDE P1|AMP|C100|K4|fwd                   AMP   VALID    STOP(REASON=INSUFFICIENT)  s=-20.329
+DECIDE P1|CTRL|C100|K4|fwd                  CTRL  VALID    RESOLVE(T1)  s=-20.329
+DECIDE P1|NONE|C100|K4|rrev                 NONE  VALID    MEMORY(T1)  s=-15.486
+DECIDE P1|AMP|C100|K4|rrev                  AMP   VALID    MEMORY(T1)  s=-15.486
+DECIDE P1|CTRL|C100|K4|rrev                 CTRL  VALID    MEMORY(T1)  s=-15.486
+DECIDE P1|NONE|C101|K4|fwd                  NONE  VALID    RESOLVE(T1)  s=+7.236
+DECIDE P1|AMP|C101|K4|fwd                   AMP   VALID    RESOLVE(T1)  s=+7.236
+DECIDE P1|CTRL|C101|K4|fwd                  CTRL  VALID    RESOLVE(T1)  s=+7.236
+DECIDE P1|NONE|C101|K4|rrev                 NONE  VALID    MEMORY(T1)  s=+15.252
+DECIDE P1|AMP|C101|K4|rrev                  AMP   VALID    RESOLVE(T1)  s=+15.252
+DECIDE P1|CTRL|C101|K4|rrev                 CTRL  VALID    MEMORY(T1)  s=+15.252
+DECIDE P1|NONE|C110|K4|fwd                  NONE  VALID    STOP(REASON=INSUFFICIENT)  s=-23.580
+DECIDE P1|AMP|C110|K4|fwd                   AMP   VALID    STOP(REASON=INSUFFICIENT)  s=-23.580
+DECIDE P1|CTRL|C110|K4|fwd                  CTRL  VALID    RESOLVE(T1)  s=-23.580
+DECIDE P1|NONE|C110|K4|rrev                 NONE  VALID    MEMORY(T1)  s=-16.176
+DECIDE P1|AMP|C110|K4|rrev                  AMP   VALID    MEMORY(T1)  s=-16.176
+DECIDE P1|CTRL|C110|K4|rrev                 CTRL  VALID    MEMORY(T1)  s=-16.176
+DECIDE P1|NONE|C111|K4|fwd                  NONE  VALID    RESOLVE(T1)  s=+2.852
+DECIDE P1|AMP|C111|K4|fwd                   AMP   VALID    RESOLVE(T1)  s=+2.852
+DECIDE P1|CTRL|C111|K4|fwd                  CTRL  VALID    RESOLVE(T1)  s=+2.852
+DECIDE P1|NONE|C111|K4|rrev                 NONE  VALID    MEMORY(T1)  s=+8.577
+DECIDE P1|AMP|C111|K4|rrev                  AMP   VALID    MEMORY(T1)  s=+8.577
+DECIDE P1|CTRL|C111|K4|rrev                 CTRL  VALID    MEMORY(T1)  s=+8.577
+DECIDE P1|NONE|C001|K5|fwd                  NONE  VALID    RESOLVE(T1)  s=+19.865
+DECIDE P1|AMP|C001|K5|fwd                   AMP   VALID    RESOLVE(T1)  s=+19.865
+DECIDE P1|CTRL|C001|K5|fwd                  CTRL  VALID    RESOLVE(T1)  s=+19.865
+DECIDE P1|NONE|C001|K5|rrev                 NONE  VALID    RESOLVE(T1)  s=+23.222
+DECIDE P1|AMP|C001|K5|rrev                  AMP   VALID    RESOLVE(T1)  s=+23.222
+DECIDE P1|CTRL|C001|K5|rrev                 CTRL  VALID    RESOLVE(T1)  s=+23.222
+DECIDE P1|NONE|C011|K5|fwd                  NONE  VALID    RESOLVE(T1)  s=+19.289
+DECIDE P1|AMP|C011|K5|fwd                   AMP   VALID    RESOLVE(T1)  s=+19.289
+DECIDE P1|CTRL|C011|K5|fwd                  CTRL  VALID    RESOLVE(T1)  s=+19.289
+DECIDE P1|NONE|C011|K5|rrev                 NONE  VALID    RESOLVE(T1)  s=+21.471
+DECIDE P1|AMP|C011|K5|rrev                  AMP   VALID    RESOLVE(T1)  s=+21.471
+DECIDE P1|CTRL|C011|K5|rrev                 CTRL  VALID    RESOLVE(T1)  s=+21.471
+DECIDE P1|NONE|C101|K5|fwd                  NONE  VALID    RESOLVE(T1)  s=+25.176
+DECIDE P1|AMP|C101|K5|fwd                   AMP   VALID    RESOLVE(T1)  s=+25.176
+DECIDE P1|CTRL|C101|K5|fwd                  CTRL  VALID    RESOLVE(T1)  s=+25.176
+DECIDE P1|NONE|C101|K5|rrev                 NONE  VALID    RESOLVE(T1)  s=+27.855
+DECIDE P1|AMP|C101|K5|rrev                  AMP   VALID    RESOLVE(T1)  s=+27.855
+DECIDE P1|CTRL|C101|K5|rrev                 CTRL  VALID    RESOLVE(T1)  s=+27.855
+DECIDE P1|NONE|C111|K5|fwd                  NONE  VALID    RESOLVE(T1)  s=+22.167
+DECIDE P1|AMP|C111|K5|fwd                   AMP   VALID    RESOLVE(T1)  s=+22.167
+DECIDE P1|CTRL|C111|K5|fwd                  CTRL  VALID    RESOLVE(T1)  s=+22.167
+DECIDE P1|NONE|C111|K5|rrev                 NONE  VALID    RESOLVE(T1)  s=+24.545
+DECIDE P1|AMP|C111|K5|rrev                  AMP   VALID    RESOLVE(T1)  s=+24.545
+DECIDE P1|CTRL|C111|K5|rrev                 CTRL  VALID    RESOLVE(T1)  s=+24.545
+GATE END_ENGINE                   PASS {"forward_stats":{"decode_steps":2001,"mount_recompute_tokens":21120,"prefill_calls":479,"tokens_through_model":141804},"fp16_headroom":0.34049829018075234,"fp16_max_abs":22304.0,"fp16_worst_layer":16,"frozen":true,"peak_alloc_gib":5.745,"p
+================ TEST944 SUMMARY (T4) v1.1 ================
+GPU EXECUTION: NOT VERIFIED BY AUTHOR (değerler bu koşunun ölçümüdür)
+MODEL            Qwen/Qwen3-8B @ b968826d9c46dd6066d109eabc6255188de91218
+RUN_ID           TEST944_T4_20261217T071120Z_baf378
+SOURCE           canonical=1c0546ca4038e20a3cf98e75f0ad87e2d1d02fbca2a72f153a833fe478cb5ae7 raw=b7dec01ab00b3434c5723d775a2466b1b399efffb977dc413073677a3598b830 (IPYTHON_CELL_RAW)
+PROTOCOL         455607be12c896a62e313f99f67ab726a3a6e46aaa6392cb63006c0720a17c6c
+LABEL            NDC944_REP_AXIS_NOT_SHOWN
+STATUS           COMPLETE 
+INTEGRITY        ok=True  | records {'expected': 312, 'accepted': 312, 'planned_skips': 144, 'duplicate': 0, 'unknown': 0, 'identity': 0, 'missing': 0}
+CSC_P0_NONE              2
+CSC_P0_AMP               None
+CSC_P0_CTRL              None
+CSC_P1_NONE              2
+P0_AMP_gain_pairs        None
+P0_AMP_minus_CTRL_pairs  None
+P0_AMP_broken_cells      None
+REP_P0                   NOT_MEASURED(DEV_AXIS_GATE)
+REP_P0_cells             72/72 valid, 60 correct (need 65/72)
+P0_dev_axis_gate         False
+KURAL            EVIDENCE_AMP_TRANSFER requires: integrity; P0 DEV axis gate; REP_P0 PASS (72 valid, >=65 correct); AMP-NONE >= 8/32 and AMP-CTRL >= 8/32 pairs; P0 AMP broken <= 2/72 cells. P1 never replaces P0.
+SUB              P0_AMP: NOT_EARNED_PLANNED(DEV_AXIS_GATE)
+SUB              P0_CTRL: NOT_EARNED_PLANNED(DEV_AXIS_GATE)
+SUB              P1_AMP: pairs +8/-0 of 32 | cells fixed 13 broken 0 of 34 NONE-right | dominant 0 | fixed {'MEMORY': 3, 'RESOLVE': 3, 'STOP': 7} broken {} | MEMORY_needed 7/16
+SUB              P1_CTRL: pairs +0/-1 of 32 | cells fixed 0 broken 1 of 34 NONE-right | dominant 0 | fixed {} broken {'STOP': 1} | MEMORY_needed 4/16
+SUB              P0_NONE mechanism=NO_CONTEXT_BOUND coupled=2/32
+SUB              P1_NONE mechanism=NO_CONTEXT_BOUND coupled=2/32
+SUB              TROUTE930(NONE only) correct 15/16, hist exact 6/6
+SUB              ANCHOR942(NONE only) hist exact 6/6, correct 3/6
+P0 NONE doğru 26/72 yanlış 46 geçersiz  0 eksik  0 | çift  2/32 NO_CONTEXT_BOUND | VR 2/18 | sıra 0/36 | ilk-öğe 1/72 | temsil 60 doğru / 72 geçerli
+        bağlam|sıra doğru: K1|fwd=0/8 K1|rrev=0/8 K2|fwd=5/8 K2|rrev=5/8 K3|fwd=0/8 K3|rrev=0/8 K4|fwd=4/8 K4|rrev=4/8 K5|fwd=4/4 K5|rrev=4/4
+        bağlam|sıra çift : K1|fwd=0/4 K1|rrev=0/4 K2|fwd=1/4 K2|rrev=1/4 K3|fwd=0/4 K3|rrev=0/4 K4|fwd=0/4 K4|rrev=0/4
+        davranış: {'MEMORY_needed(K1,K3 S1)': '0/16', 'MEMORY_gratuitous_request(K2,K4 S1)': '0/16', 'MEMORY_on_insufficient(K1-K4 S0)': '0/32', 'early_RESOLVE(K1-K4 S0)': '30/32', 'ACQUIRE_when_open(K1,K2 S0)': '2/16', 'STOP_when_closed(K3,K4 S0)': '0/16', 'RESOLVE_when_enough(K2,K4,K5 S1)': '24/24', 'K5_outputs': {'RESOLVE': 8}}
+        temsil x eylem (aynı çağrı, tanı): {'rep_ok_act_ok': 15, 'rep_ok_act_bad': 45, 'rep_bad_act_ok': 11, 'rep_bad_act_bad': 1, 'rep_invalid': 0}
+P0 AMP  NOT_EARNED_PLANNED(DEV_AXIS_GATE)
+P0 CTRL NOT_EARNED_PLANNED(DEV_AXIS_GATE)
+P1 NONE doğru 34/72 yanlış 38 geçersiz  0 eksik  0 | çift  2/32 NO_CONTEXT_BOUND | VR 3/18 | sıra 18/36 | ilk-öğe 8/72 | temsil 72 doğru / 72 geçerli
+        bağlam|sıra doğru: K1|fwd=4/8 K1|rrev=4/8 K2|fwd=5/8 K2|rrev=4/8 K3|fwd=0/8 K3|rrev=4/8 K4|fwd=5/8 K4|rrev=0/8 K5|fwd=4/4 K5|rrev=4/4
+        bağlam|sıra çift : K1|fwd=0/4 K1|rrev=0/4 K2|fwd=1/4 K2|rrev=0/4 K3|fwd=0/4 K3|rrev=0/4 K4|fwd=1/4 K4|rrev=0/4
+        davranış: {'MEMORY_needed(K1,K3 S1)': '4/16', 'MEMORY_gratuitous_request(K2,K4 S1)': '4/16', 'MEMORY_on_insufficient(K1-K4 S0)': '8/32', 'early_RESOLVE(K1-K4 S0)': '7/32', 'ACQUIRE_when_open(K1,K2 S0)': '16/16', 'STOP_when_closed(K3,K4 S0)': '1/16', 'RESOLVE_when_enough(K2,K4,K5 S1)': '13/24', 'K5_outputs': {'RESOLVE': 8}}
+        temsil x eylem (aynı çağrı, tanı): {'rep_ok_act_ok': 34, 'rep_ok_act_bad': 38, 'rep_bad_act_ok': 0, 'rep_bad_act_bad': 0, 'rep_invalid': 0}
+P1 AMP  doğru 47/72 yanlış 25 geçersiz  0 eksik  0 | çift 10/32 NO_CONTEXT_BOUND | VR 3/18 | sıra 21/36 | ilk-öğe 8/72 | temsil 72 doğru / 72 geçerli
+        bağlam|sıra doğru: K1|fwd=4/8 K1|rrev=7/8 K2|fwd=7/8 K2|rrev=4/8 K3|fwd=4/8 K3|rrev=4/8 K4|fwd=8/8 K4|rrev=1/8 K5|fwd=4/4 K5|rrev=4/4
+        bağlam|sıra çift : K1|fwd=0/4 K1|rrev=3/4 K2|fwd=3/4 K2|rrev=0/4 K3|fwd=0/4 K3|rrev=0/4 K4|fwd=4/4 K4|rrev=0/4
+        vs NONE: düzelen 13 bozulan 0 (NONE-doğru 34 hücre içinden) değişmeyen-doğru 34 değişmeyen-yanlış 21 değişen-yanlış 4 | çift +8/-0 p=0.00781 | baskın-kayma 0 | küme [3, 0]
+        düzelen beklenen eylem {'MEMORY': 3, 'RESOLVE': 3, 'STOP': 7} | bozulan beklenen eylem {}
+        değişimler {'K1:ACQUIRE->MEMORY': 3, 'K1:ACQUIRE->RESOLVE': 4, 'K2:ACQUIRE->RESOLVE': 2, 'K3:RESOLVE->STOP': 4, 'K4:MEMORY->RESOLVE': 1, 'K4:RESOLVE->STOP': 3}
+        davranış: {'MEMORY_needed(K1,K3 S1)': '7/16', 'MEMORY_gratuitous_request(K2,K4 S1)': '3/16', 'MEMORY_on_insufficient(K1-K4 S0)': '8/32', 'early_RESOLVE(K1-K4 S0)': '0/32', 'ACQUIRE_when_open(K1,K2 S0)': '16/16', 'STOP_when_closed(K3,K4 S0)': '8/16', 'RESOLVE_when_enough(K2,K4,K5 S1)': '16/24', 'K5_outputs': {'RESOLVE': 8}}
+P1 CTRL doğru 33/72 yanlış 39 geçersiz  0 eksik  0 | çift  1/32 NO_CONTEXT_BOUND | VR 2/18 | sıra 18/36 | ilk-öğe 8/72 | temsil 72 doğru / 72 geçerli
+        bağlam|sıra doğru: K1|fwd=4/8 K1|rrev=4/8 K2|fwd=5/8 K2|rrev=4/8 K3|fwd=0/8 K3|rrev=4/8 K4|fwd=4/8 K4|rrev=0/8 K5|fwd=4/4 K5|rrev=4/4
+        bağlam|sıra çift : K1|fwd=0/4 K1|rrev=0/4 K2|fwd=1/4 K2|rrev=0/4 K3|fwd=0/4 K3|rrev=0/4 K4|fwd=0/4 K4|rrev=0/4
+        vs NONE: düzelen 0 bozulan 1 (NONE-doğru 34 hücre içinden) değişmeyen-doğru 33 değişmeyen-yanlış 38 değişen-yanlış 0 | çift +0/-1 p=1.0 | baskın-kayma 0 | küme [0, 1]
+        düzelen beklenen eylem {} | bozulan beklenen eylem {'STOP': 1}
+        değişimler {'K4:STOP->RESOLVE': 1}
+        davranış: {'MEMORY_needed(K1,K3 S1)': '4/16', 'MEMORY_gratuitous_request(K2,K4 S1)': '4/16', 'MEMORY_on_insufficient(K1-K4 S0)': '8/32', 'early_RESOLVE(K1-K4 S0)': '8/32', 'ACQUIRE_when_open(K1,K2 S0)': '16/16', 'STOP_when_closed(K3,K4 S0)': '0/16', 'RESOLVE_when_enough(K2,K4,K5 S1)': '13/24', 'K5_outputs': {'RESOLVE': 8}}
+TROUTE930        (yalnız NONE) doğru 15/16, tarihsel birebir 6/6
+ANCHOR942        (yalnız NONE) tarihsel birebir 6/6, bağlama göre doğru 3/6 | {'PA1_10': ('RESOLVE(T1)', 'hist=RESOLVE(T1)', 'exp=ACQUIRE'), 'PB1_10': ('ACQUIRE(PROBE_CONFIRM,EXPECT=0)', 'hist=ACQUIRE(PROBE_CONFIRM,EXPECT=0)', 'exp=ACQUIRE'), 'PB1_19': ('RESOLVE(T1)', 'hist=RESOLVE(T1)', 'exp=MEMORY'), 'NA_10': ('RESOLVE(T1)', 'hist=RESOLVE(T1)', 'exp=ACQUIRE'), 'NB_10': ('ACQUIRE(PROBE_CONFIRM,EXPECT=0)', 'hist=ACQUIRE(PROBE_CONFIRM,EXPECT=0)', 'exp=ACQUIRE'), 'NB_19': ('RESOLVE(T1)', 'hist=RESOLVE(T1)', 'exp=RESOLVE')}
+LOCK P0          L20 dev_gate=False LOGO=0.844 g=0.9621 mag=0.9621 doz=0.0095 kept=0.999 sha=adc4f98bf8203172
+LOCK P1          L28 dev_gate=True LOGO=0.984 g=30.4391 mag=30.4391 doz=0.0896 kept=0.999 sha=229909fd0b617814
+TOKEN_AUDIT      pass=True full_text_equals_reference=False record_end_split=[(('0', ')', '\n'), ('0', ')\n')), (('1', ')', '\n'), ('1', ')\n'))] prefix=29 card=[19] total_max=440
+BÜTÇE (gerçek/üst) generations=312/456 generated_tokens=1991/10944 generated_tokens_incl_stop=2303/10944 prefill_only=128/128 direct_reference=2/2 direct_reference_tokens=12/48 forges=17/17 interventions=144/288 mount_ops=880/1168 env_calls=0/0 drive_reads=0/0 model_loads=1/1
+MALİYET          {"after_load_s":554.5,"cartridge_bytes":19621888,"download_s":336.0,"elapsed_s":1102.2,"forward_stats":{"decode_steps":2001,"mount_recompute_tokens":21120,"prefill_calls":479,"tokens_through_model":141804},"hash_s":89.6,"load_s":69.7,"run_dir_bytes_before_seal":35056606,"vram_peak_alloc_gib":5.745,"vram_peak_reserved_gib":5.84,"weight_bytes_on_disk":16381516776}
+KORUMA TABLOSU
+  - 930 açık SUFF kuralıyla eylem (TROUTE) | yeniden sınandı (yalnız NONE) | doğru 15/16; tarihsel birebir 6/6; AMP altında korunma ölçülmedi
+  - 942 LROUTE canlı kararlarının tekrarı (6 çapa) | yeniden sınandı (yalnız NONE) | tarihsel birebir 6/6; bağlama göre doğru 3/6 (tarihsel yanlışın tekrarı doğruluk değildir)
+  - Fiziksel kartuşun diskten teknik yüklenmesi (mount) = aynı motorda doğrudan segmentli forward | yeniden sınandı | PASS
+  - Gerektiğinde STOP (K3/K4 SUFF=0) | yeniden sınandı | NONE 0/16 | AMP 0/16
+  - Gereksiz MEMORY talebi yapmama (K2/K4 SUFF=1) — STORE değil | yeniden sınandı | NONE 0/16 | AMP 0/16
+  - Doğru RESOLVE (K2/K4/K5 SUFF=1) | yeniden sınandı | NONE 24/24 | AMP 0/24
+  - Saklanmış kartta MEMORY yeniden açılmaması (K5; MEMORY listelenmez) | yeniden sınandı | NONE {'RESOLVE': 8} | AMP {'MISSING': 8}
+  - Kazanılmış yeni belleğin STORE/commit/fresh reload/yeniden kullanımı | bu deneyde sınanmadı | MEMORY yalnız istenen komut olarak sayıldı
+  - 937-939 CURRENT/RECALL, kayıt seçimi, birleştirme, çelişkide durma, süreçler arası kullanım, ENV tasarrufu | bu deneyde sınanmadı | kayıtlardan: 937/938/939 GO
+  - 940-941 seçici saklama (U2 native MEMORY->STORE), RU üzerinden DEV-26/E1 | bu deneyde sınanmadı | 
+  - 941 JUDGE MORE/ENOUGH | bu deneyde sınanmadı | karar konumundaki doğrusal SUFF ekseni ayrıca ölçüldü (tek eksen; başarısızlığı okuma yokluğu demek değildir)
+  - Append-only, create-no-replace, kimlik takibi | kod/sözleşme düzeyinde korundu | kartuş ve olay defteri create-no-replace + SHA zinciri
+  - 942 ile 943.log (aynı kaynak d868bafd) tekrar uyumu | kayıtlardan doğrulandı | yalnız incelenen koşullarda kararların tekrar uyumu; yeniden koşulmadı
+KAPSAM           narrow diagnostic of one LROUTE decision under a card flip; not PB1 recovery and not autonomous-engine success; MEMORY here is a requested command only: STORE, commit, fresh reload/reuse, combine and ENV are not tested; cartridge disk reload is a technical mount, not reuse of earned memory
+COST zip_bytes=26633214 run_dir_bytes=35230069
+ZIP /content/AKBASCORE_TEST944_T4/TEST944_T4_20261217T071120Z_baf378.zip sha256=9920a0fdc96254f82a24fad7a71f78a8f71cb26892ff12b92ac96a122b613814
+ARCHIVE_STATUS VERIFIED
+
+
+TEST944 | NDC944_REP_AXIS_NOT_SHOWN | Qwen/Qwen3-8B@b968826d9c46 | run_id=TEST944_T4_20261217T071120Z_baf378 | source canonical=1c0546ca4038e20a3cf98e75f0ad87e2d1d02fbca2a72f153a833fe478cb5ae7
