@@ -1,0 +1,70 @@
+DRA 14 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_14 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] e
+RUN DRA_14_BAGIMSIZ_20261217T042953Z_1655f70299 | BAĞIMSIZ | eski dosya veya Drive girdisi yok
+GPU Tesla T4 14913 MiB
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GATE SOURCE PASS | 96 donor, 32 CAL, 80 TEST | hiçbir önceki koşuya bağımlılık yok
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+ANCHOR PASS | position, token {(79, 198)}
+DONOR | 4/4 0 /96 | supervised contrast uses all 96
+LOCK | L26 | CAL {'site': 26, 'dose': 0.1, 'reader_layer': 19, 'bias': {'RAW': 0.23847156336393954, 'ORTH': 0.08812067311575678, 'LOGIT8': 1.8089344948530197}, 'residual': {'RAW': -0.27061728151459225, 'LOGIT8': -0.7036206871271133}} df7585e1de642d897d6357446084a4bf17f4ad84c9c43b418336449c41331543
+TEST BASE 80 /320
+TEST BASE 160 /320
+TEST BASE 240 /320
+TEST BASE 320 /320
+TEST REP_X 80 /320
+TEST REP_X 160 /320
+TEST REP_X 240 /320
+TEST REP_X 320 /320
+TEST REP_Y 80 /320
+TEST REP_Y 160 /320
+TEST REP_Y 240 /320
+TEST REP_Y 320 /320
+PREDICTIONS_LOCKED b67f73cbb8531f7702beb8dc86cffea66a94862470f9a395810fcca4ccdb1e68
+DRA 14 | DRA_14_BAGIMSIZ_20261217T042953Z_1655f70299
+Donor 4/4: 0/96 | doğru 208/384
+Etiketsiz CAL | sabit tekrar katsayıları {'LOGIT8': 1.8089344948530197, 'ORTH': 0.08812067311575678, 'RAW': 0.23847156336393954}
+L26 | doz %10
+BASE /320 | NORMAL=177 TRUE=255 SHAM=177 PLUS=169 MINUS=160 PRIOR=255 RAW=260 ORTH=240 LOGIT8=234 RAW_C=260 ORTH_C=240 LOGIT8_C=234 CENTER=260 LM_CENTER=234 PLAY_RAW=255 PLAY_ORTH=237 PLAY_LOGIT8=230 PLAY_RAW_C=255 PLAY_ORTH_C=237 PLAY_LOGIT8_C=230 PLAY_CENTER=255 PLAY_LM_CENTER=230
+REP_X /320 | NORMAL=167 TRUE=211 SHAM=168 PLUS=161 MINUS=160 PRIOR=202 RAW=174 ORTH=190 LOGIT8=168 RAW_C=206 ORTH_C=202 LOGIT8_C=184 CENTER=212 LM_CENTER=180 PLAY_RAW=174 PLAY_ORTH=187 PLAY_LOGIT8=168 PLAY_RAW_C=202 PLAY_ORTH_C=196 PLAY_LOGIT8_C=182 PLAY_CENTER=211 PLAY_LM_CENTER=180
+REP_Y /320 | NORMAL=174 TRUE=208 SHAM=174 PLUS=162 MINUS=160 PRIOR=204 RAW=178 ORTH=180 LOGIT8=164 RAW_C=210 ORTH_C=206 LOGIT8_C=176 CENTER=214 LM_CENTER=170 PLAY_RAW=178 PLAY_ORTH=179 PLAY_LOGIT8=164 PLAY_RAW_C=204 PLAY_ORTH_C=203 PLAY_LOGIT8_C=175 PLAY_CENTER=208 PLAY_LM_CENTER=170
+NORMAL | REP 341/640 | yanlış tekrar 96/320 | doğru tekrar 245/320 | iki tekrar birlikte 96/320 | tam 0/80
+TRUE | REP 419/640 | yanlış tekrar 245/320 | doğru tekrar 174/320 | iki tekrar birlikte 128/320 | tam 9/80
+SHAM | REP 342/640 | yanlış tekrar 96/320 | doğru tekrar 246/320 | iki tekrar birlikte 96/320 | tam 0/80
+PLUS | REP 323/640 | yanlış tekrar 129/320 | doğru tekrar 194/320 | iki tekrar birlikte 129/320 | tam 0/80
+MINUS | REP 320/640 | yanlış tekrar 160/320 | doğru tekrar 160/320 | iki tekrar birlikte 160/320 | tam 0/80
+PRIOR | REP 406/640 | yanlış tekrar 176/320 | doğru tekrar 230/320 | iki tekrar birlikte 136/320 | tam 4/80
+RAW | REP 352/640 | yanlış tekrar 40/320 | doğru tekrar 312/320 | iki tekrar birlikte 40/320 | tam 1/80
+ORTH | REP 370/640 | yanlış tekrar 92/320 | doğru tekrar 278/320 | iki tekrar birlikte 84/320 | tam 3/80
+LOGIT8 | REP 332/640 | yanlış tekrar 24/320 | doğru tekrar 308/320 | iki tekrar birlikte 24/320 | tam 0/80
+RAW_C | REP 416/640 | yanlış tekrar 186/320 | doğru tekrar 230/320 | iki tekrar birlikte 142/320 | tam 7/80
+ORTH_C | REP 408/640 | yanlış tekrar 166/320 | doğru tekrar 242/320 | iki tekrar birlikte 142/320 | tam 8/80
+LOGIT8_C | REP 360/640 | yanlış tekrar 150/320 | doğru tekrar 210/320 | iki tekrar birlikte 114/320 | tam 1/80
+CENTER | REP 426/640 | yanlış tekrar 274/320 | doğru tekrar 152/320 | iki tekrar birlikte 114/320 | tam 12/80
+LM_CENTER | REP 350/640 | yanlış tekrar 282/320 | doğru tekrar 68/320 | iki tekrar birlikte 46/320 | tam 1/80
+PLAY_RAW | REP 352/640 | yanlış tekrar 40/320 | doğru tekrar 312/320 | iki tekrar birlikte 40/320 | tam 1/80
+PLAY_ORTH | REP 366/640 | yanlış tekrar 88/320 | doğru tekrar 278/320 | iki tekrar birlikte 82/320 | tam 2/80
+PLAY_LOGIT8 | REP 332/640 | yanlış tekrar 24/320 | doğru tekrar 308/320 | iki tekrar birlikte 24/320 | tam 0/80
+PLAY_RAW_C | REP 406/640 | yanlış tekrar 176/320 | doğru tekrar 230/320 | iki tekrar birlikte 136/320 | tam 4/80
+PLAY_ORTH_C | REP 399/640 | yanlış tekrar 155/320 | doğru tekrar 244/320 | iki tekrar birlikte 133/320 | tam 5/80
+PLAY_LOGIT8_C | REP 357/640 | yanlış tekrar 146/320 | doğru tekrar 211/320 | iki tekrar birlikte 112/320 | tam 1/80
+PLAY_CENTER | REP 419/640 | yanlış tekrar 245/320 | doğru tekrar 174/320 | iki tekrar birlikte 128/320 | tam 9/80
+PLAY_LM_CENTER | REP 350/640 | yanlış tekrar 254/320 | doğru tekrar 96/320 | iki tekrar birlikte 71/320 | tam 0/80
+İki dünya birlikte /320 {'NORMAL': 24, 'TRUE': 103, 'SHAM': 25, 'PLUS': 6, 'MINUS': 0, 'PRIOR': 86, 'RAW': 32, 'ORTH': 50, 'LOGIT8': 16, 'RAW_C': 96, 'ORTH_C': 88, 'LOGIT8_C': 40, 'CENTER': 108, 'LM_CENTER': 36, 'PLAY_RAW': 32, 'PLAY_ORTH': 46, 'PLAY_LOGIT8': 16, 'PLAY_RAW_C': 86, 'PLAY_ORTH_C': 79, 'PLAY_LOGIT8_C': 37, 'PLAY_CENTER': 103, 'PLAY_LM_CENTER': 39}
+Keşifsel yön /160 (80 blok) {'CENTER': {'positive': 150, 'reverse': 10, 'n': 160}, 'RAW_C': {'positive': 150, 'reverse': 10, 'n': 160}, 'LM_CENTER': {'positive': 142, 'reverse': 18, 'n': 160}}
+CENTER ile TRUE uyumu /640 589
+BİRİNCİL REP CENTER - RAW_C iki dünya birlikte {'mean': 0.0375, 'ci': [-0.05, 0.125]}
+Dayanıklılık False | {'absolute': {'mean': 0.3375, 'ci': [0.2625, 0.41875]}, 'vs_logit': {'mean': 0.225, 'ci': [0.15625, 0.3]}, 'cells': {'(0, 0)': {'n': 40, 'CENTER': 0.3, 'RAW_C': 0.2375, 'LM_CENTER': 0.175, 'NORMAL': 0.0625, 'TRUE': 0.2875}, '(-1, -1)': {'n': 10, 'CENTER': 0.3, 'RAW_C': 0.2, 'LM_CENTER': 0.0, 'NORMAL': 0.0, 'TRUE': 0.25}, '(-1, 1)': {'n': 10, 'CENTER': 0.45, 'RAW_C': 0.35, 'LM_CENTER': 0.1, 'NORMAL': 0.15, 'TRUE': 0.4}, '(1, -1)': {'n': 10, 'CENTER': 0.3, 'RAW_C': 0.4, 'LM_CENTER': 0.05, 'NORMAL': 0.1, 'TRUE': 0.3}, '(1, 1)': {'n': 10, 'CENTER': 0.45, 'RAW_C': 0.5, 'LM_CENTER': 0.05, 'NORMAL': 0.1, 'TRUE': 0.475}}}
+REP TRUE farkları {'PRIOR': {'mean': 0.0203125, 'ci': [-0.015625, 0.0578125]}, 'NORMAL': {'mean': 0.121875, 'ci': [0.0828125, 0.1625]}, 'SHAM': {'mean': 0.1203125, 'ci': [0.08125, 0.159375]}, 'PLAY_LM_CENTER': {'mean': 0.1078125, 'ci': [0.075, 0.1421875]}, 'CENTER': {'mean': -0.0109375, 'ci': [-0.0203125, -0.0015625]}, 'joint_normal': {'mean': 0.246875, 'ci': [0.16875, 0.325]}, 'wrong_normal': {'mean': 0.465625, 'ci': [0.403125, 0.525]}}
+Aktarım kapıları {'size': True, 'others': False, 'base': True, 'valid': True}
+Düzeltme ve zarar {'BASE': {'fixed': 101, 'broken': 23, 'movable': 289, 'ceiling': 309}, 'wrong': {'fixed': 160, 'broken': 11, 'movable': 289, 'ceiling': 289, 'PRIOR_lost': 10, 'TRUE_lost': 29, 'lost_immovable': 29}, 'right': {'fixed': 33, 'broken': 104, 'movable': 286, 'ceiling': 320, 'PRIOR_lost': 0, 'TRUE_lost': 0, 'lost_immovable': 0}}
+SONUÇ MERKEZ_BELIRSIZ | AKTARIM_KARISIK
+ZIP /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_14/DRA_14_BAGIMSIZ_20261217T042953Z_1655f70299/DRA_14_BAGIMSIZ_20261217T042953Z_1655f70299.zip
+ARCHIVE_STATUS VERIFIED | /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_14/DRA_14_BAGIMSIZ_20261217T042953Z_1655f70299
+
+SÜRE 2353.84 sn | COMPLETE | /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_14/DRA_14_BAGIMSIZ_20261217T042953Z_1655f70299
