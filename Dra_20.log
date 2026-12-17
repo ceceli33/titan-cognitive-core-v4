@@ -1,0 +1,39 @@
+DRA 20 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_20 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] E
+DRA 20 | DRA_20_BAGIMSIZ_20261217T162219Z_c9d1d87d77 | /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_20/DRA_20_BAGIMSIZ_20261217T162219Z_c9d1d87d77
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GPU ('Tesla T4', 14913)
+960 doğal karar ve 10 kancasız tekrar | modelde müdahale yok
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+X-RAY 96 / 960 {'probe': 1, 'gen': 96, 'decode': 96, 'tokens': 14938, 'extra': 1}
+X-RAY 192 / 960 {'probe': 2, 'gen': 192, 'decode': 192, 'tokens': 29876, 'extra': 2}
+X-RAY 288 / 960 {'probe': 3, 'gen': 288, 'decode': 288, 'tokens': 44814, 'extra': 3}
+X-RAY 384 / 960 {'probe': 4, 'gen': 384, 'decode': 384, 'tokens': 59752, 'extra': 4}
+X-RAY 480 / 960 {'probe': 5, 'gen': 480, 'decode': 480, 'tokens': 74690, 'extra': 5}
+X-RAY 576 / 960 {'probe': 6, 'gen': 576, 'decode': 576, 'tokens': 89628, 'extra': 6}
+X-RAY 672 / 960 {'probe': 7, 'gen': 672, 'decode': 672, 'tokens': 104566, 'extra': 7}
+X-RAY 768 / 960 {'probe': 8, 'gen': 768, 'decode': 768, 'tokens': 119504, 'extra': 8}
+X-RAY 864 / 960 {'probe': 9, 'gen': 864, 'decode': 864, 'tokens': 134442, 'extra': 9}
+X-RAY 960 / 960 {'probe': 10, 'gen': 960, 'decode': 960, 'tokens': 149380, 'extra': 10}
+PREDICTIONS_LOCKED 1330dddfea522b38d1e8ae7d20e7ae772b804ff8b072c910e838837e2a522c53
+BASE_seen doğru /192 54 NEXT çift /48 0 eylem {'ACQUIRE': 26, 'MEMORY': 4, 'RESOLVE': 0, 'STOP': 24} BASE ile aynı /192 192
+NEXT özgül fark | L23, L27, attention, MLP 0.01824 -0.00915 -0.00558 -0.02181
+BASE_unseen doğru /192 58 NEXT çift /48 0 eylem {'ACQUIRE': 28, 'MEMORY': 4, 'RESOLVE': 1, 'STOP': 25} BASE ile aynı /192 192
+NEXT özgül fark | L23, L27, attention, MLP 0.01969 -0.00727 -0.00321 -0.02375
+LABEL_seen doğru /192 53 NEXT çift /48 0 eylem {'ACQUIRE': 24, 'MEMORY': 4, 'RESOLVE': 0, 'STOP': 25} BASE ile aynı /192 70
+NEXT özgül fark | L23, L27, attention, MLP -0.09585 -0.06945 0.02812 -0.00171
+LABEL_unseen doğru /192 56 NEXT çift /48 0 eylem {'ACQUIRE': 25, 'MEMORY': 4, 'RESOLVE': 0, 'STOP': 27} BASE ile aynı /192 87
+NEXT özgül fark | L23, L27, attention, MLP -0.07751 -0.05782 0.02166 -0.00197
+L23 sonrası NEXT özgül fark her lot ve görünümde azaldı mı? False
+Tanısal ölçüm | nedensel müdahale yok | 8B kapalı | lens hata 1.0675559074968533e-05
+Bilimsel hesap DIAGNOSTIC_COMPLETE | yerel arşiv denetimi bekleniyor
+ZIP parts 3 ['DRA_20_BAGIMSIZ_20261217T162219Z_c9d1d87d77_01.zip', 'DRA_20_BAGIMSIZ_20261217T162219Z_c9d1d87d77_02.zip', 'DRA_20_BAGIMSIZ_20261217T162219Z_c9d1d87d77_03.zip']
+SONUÇ {'run': 'DRA_20_BAGIMSIZ_20261217T162219Z_c9d1d87d77', 'status': 'COMPLETE', 'credit_8B': False, 'verdict': 'DIAGNOSTIC_COMPLETE', 'parts_sha': 'cdad03f183134a9df598fcc7275efa1ed3e104f785af59a83dc872fe53eb7506', 'seconds': 322.05} 
+YEREL /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_20/DRA_20_BAGIMSIZ_20261217T162219Z_c9d1d87d77
+
+ARCHIVE_STATUS VERIFIED /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_20/DRA_20_BAGIMSIZ_20261217T162219Z_c9d1d87d77
