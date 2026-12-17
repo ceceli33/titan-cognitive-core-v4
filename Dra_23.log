@@ -1,0 +1,51 @@
+DRA 23 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_23 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] E
+DRA 23 | DRA_23_BAGIMSIZ_20261217T184135Z_883afcb0b8 | /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_23/DRA_23_BAGIMSIZ_20261217T184135Z_883afcb0b8
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GPU ('Tesla T4', 14913)
+1536 CAL + 768 çift pilot | 1536 eşlenmiş hücre × 7 kol | 10752 doğal karar | 8B kapalı
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+CAL 384 {'probe': 384, 'gen': 0, 'decode': 0, 'tokens': 58752}
+CAL 768 {'probe': 768, 'gen': 0, 'decode': 0, 'tokens': 110976}
+CAL 1152 {'probe': 1152, 'gen': 0, 'decode': 0, 'tokens': 169728}
+CAL 1536 {'probe': 1536, 'gen': 0, 'decode': 0, 'tokens': 221952}
+PILOT 384 {'probe': 2304, 'gen': 0, 'decode': 0, 'tokens': 339456}
+PILOT 768 {'probe': 3072, 'gen': 0, 'decode': 0, 'tokens': 443904}
+PILOT median and scale [raw, clean] [[[0.3169194893335043, 0.10359275102112883], [0.10234706541573216, 0.037292075586164854]], [[0.3006721822415751, 0.125078962688137], [0.0749880632761433, 0.037860245413454036]]]
+CAL LOCK 7df492cebfc180d175d69273a08a2b07bc15a5a9f48a922e846780b69131f9a6 split cos [[0.976348086161535, 0.975014189609839, 0.9695726120774459], [0.9707636398223001, 0.9723389400558128, 0.9708123959519276]]
+DRA23 96 / 1536 {'probe': 3072, 'gen': 672, 'decode': 672, 'tokens': 541204}
+DRA23 192 / 1536 {'probe': 3072, 'gen': 1344, 'decode': 1344, 'tokens': 639337}
+DRA23 288 / 1536 {'probe': 3072, 'gen': 2016, 'decode': 2016, 'tokens': 737589}
+DRA23 384 / 1536 {'probe': 3072, 'gen': 2688, 'decode': 2688, 'tokens': 835246}
+DRA23 480 / 1536 {'probe': 3072, 'gen': 3360, 'decode': 3360, 'tokens': 932903}
+DRA23 576 / 1536 {'probe': 3072, 'gen': 4032, 'decode': 4032, 'tokens': 1030322}
+DRA23 672 / 1536 {'probe': 3072, 'gen': 4704, 'decode': 4704, 'tokens': 1128931}
+DRA23 768 / 1536 {'probe': 3072, 'gen': 5376, 'decode': 5376, 'tokens': 1226231}
+DRA23 864 / 1536 {'probe': 3072, 'gen': 6048, 'decode': 6048, 'tokens': 1324126}
+DRA23 960 / 1536 {'probe': 3072, 'gen': 6720, 'decode': 6720, 'tokens': 1422140}
+DRA23 1056 / 1536 {'probe': 3072, 'gen': 7392, 'decode': 7392, 'tokens': 1520392}
+DRA23 1152 / 1536 {'probe': 3072, 'gen': 8064, 'decode': 8064, 'tokens': 1618168}
+DRA23 1248 / 1536 {'probe': 3072, 'gen': 8736, 'decode': 8736, 'tokens': 1715587}
+DRA23 1344 / 1536 {'probe': 3072, 'gen': 9408, 'decode': 9408, 'tokens': 1813244}
+DRA23 1440 / 1536 {'probe': 3072, 'gen': 10080, 'decode': 10080, 'tokens': 1911258}
+DRA23 1536 / 1536 {'probe': 3072, 'gen': 10752, 'decode': 10752, 'tokens': 2008320}
+PREDICTIONS_LOCKED 9eed05adf86fea1a027835de9de4eab69359a487ebb055b8c9d0a787a7e9dfdf
+NORMAL {'right': 434, 'invalid': 0, 'next': 0, 'units': 0, 'joint': 0, 'open': 15, 'fixed': 0, 'broken': 0, 'family': 66, 'route': 0, 'strata': [0, 0, 0, 0, 0, 0], 'wrong_memory': 133, 'early_resolve': 78, 'by_target': [164, 58, 52, 160]}
+NOOP {'right': 434, 'invalid': 0, 'next': 0, 'units': 0, 'joint': 0, 'open': 15, 'fixed': 0, 'broken': 0, 'family': 66, 'route': 0, 'strata': [0, 0, 0, 0, 0, 0], 'wrong_memory': 133, 'early_resolve': 78, 'by_target': [164, 58, 52, 160]}
+COMMON {'right': 447, 'invalid': 0, 'next': 1, 'units': 0, 'joint': 0, 'open': 16, 'fixed': 22, 'broken': 9, 'family': 84, 'route': 0, 'strata': [0, 0, 0, 0, 0, 0], 'wrong_memory': 121, 'early_resolve': 73, 'by_target': [162, 63, 52, 170]}
+FIXED {'right': 425, 'invalid': 0, 'next': 0, 'units': 0, 'joint': 0, 'open': 16, 'fixed': 11, 'broken': 20, 'family': 69, 'route': 0, 'strata': [0, 0, 0, 0, 0, 0], 'wrong_memory': 135, 'early_resolve': 74, 'by_target': [163, 56, 49, 157]}
+RAW {'right': 426, 'invalid': 0, 'next': 0, 'units': 0, 'joint': 0, 'open': 16, 'fixed': 11, 'broken': 19, 'family': 69, 'route': 0, 'strata': [0, 0, 0, 0, 0, 0], 'wrong_memory': 135, 'early_resolve': 74, 'by_target': [163, 57, 49, 157]}
+LOOP {'right': 425, 'invalid': 0, 'next': 0, 'units': 0, 'joint': 0, 'open': 16, 'fixed': 11, 'broken': 20, 'family': 69, 'route': 0, 'strata': [0, 0, 0, 0, 0, 0], 'wrong_memory': 135, 'early_resolve': 74, 'by_target': [163, 56, 49, 157]}
+MIRROR {'right': 424, 'invalid': 0, 'next': 0, 'units': 0, 'joint': 0, 'open': 15, 'fixed': 10, 'broken': 20, 'family': 70, 'route': 0, 'strata': [0, 0, 0, 0, 0, 0], 'wrong_memory': 135, 'early_resolve': 74, 'by_target': [162, 56, 49, 157]}
+LOOP vs FIXED {'sign_correct': 1120, 'common_correct': 1057, 'split_cos': [[0.976348086161535, 0.975014189609839, 0.9695726120774459], [0.9707636398223001, 0.9723389400558128, 0.9708123959519276]], 'template_cos': [-0.13577168757194288, -0.20277995404992463, -0.1946429358069468], 'scales': [[[0.3169194893335043, 0.10359275102112883], [0.10234706541573216, 0.037292075586164854]], [[0.3006721822415751, 0.125078962688137], [0.0749880632761433, 0.037860245413454036]]], 'raw_positive': 1536, 'clean_positive': 1536, 'saturated_raw': 0, 'saturated_clean': 0, 'vs_raw_changed': 1, 'max_local_fraction': 0.01200000662356615, 'changed': 0, 'cells': {'gain': 0, 'loss': 0}, 'pairs': {'gain': 0, 'loss': 0}, 'units': {'gain': 0, 'loss': 0}}
+NO_COMPLETE_UNITS {'minimum': False, 'lead': False, 'subsets': False, 'more_pairs': False, 'accuracy': False, 'broken': True, 'format': True, 'open': True} | 8B kapalı
+Bilimsel hesap NO_COMPLETE_UNITS | yerel arşiv denetimi bekleniyor
+ZIP parts 2 ['DRA_23_BAGIMSIZ_20261217T184135Z_883afcb0b8_01.zip', 'DRA_23_BAGIMSIZ_20261217T184135Z_883afcb0b8_02.zip']
+SONUÇ {'run': 'DRA_23_BAGIMSIZ_20261217T184135Z_883afcb0b8', 'status': 'COMPLETE', 'credit_8B': False, 'verdict': 'NO_COMPLETE_UNITS', 'parts_sha': '05d909ef400dd1530a8102e4db69d6cd194dcd68f566207c190a586076391e70', 'seconds': 3254.97} 
+YEREL /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_23/DRA_23_BAGIMSIZ_20261217T184135Z_883afcb0b8
+ARCHIVE_STATUS VERIFIED /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_23/DRA_23_BAGIMSIZ_20261217T184135Z_883afcb0b8
