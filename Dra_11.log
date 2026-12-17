@@ -1,0 +1,81 @@
+DRA 11 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_11 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] e
+RUN DRA_11_BAGIMSIZ_20261217T012956Z_a586be6bd0 | BAĞIMSIZ | eski dosya veya Drive girdisi yok
+GPU Tesla T4 14913 MiB
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GATE SOURCE PASS | 96 donor, 32 CAL, 80 TEST | hiçbir önceki koşuya bağımlılık yok
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+ANCHOR PASS | position, token {(79, 198)}
+DONOR | 4/4 0 /96 | supervised contrast uses all 96
+CAL /128 [76] | READER 19
+LOCK | layer 26 dose 0.06 CAL median -2.389881134033203 610c61145d70be3a8dc5887510286a80ae1eda8192d5da940c316ae44a7ae7fe
+TEST BASE 80 /320
+TEST BASE 160 /320
+TEST BASE 240 /320
+TEST BASE 320 /320
+TEST REP_X 80 /320
+TEST REP_X 160 /320
+TEST REP_X 240 /320
+TEST REP_X 320 /320
+TEST REP_Y 80 /320
+TEST REP_Y 160 /320
+TEST REP_Y 240 /320
+TEST REP_Y 320 /320
+TEST BOOST 80 /320
+TEST BOOST 160 /320
+TEST BOOST 240 /320
+TEST BOOST 320 /320
+PREDICTIONS_LOCKED c4b67eb8c6af9123a050bc362c2cdddacfaa2c1d6028345259721e87b378e55b
+DRA 11 | DRA_11_BAGIMSIZ_20261217T012956Z_a586be6bd0
+Donor 4/4: 0/96 | doğru 216/384
+CAL NORMAL 66/128 | kilitli eşik -2.389881
+CAL /128 {19: 76} | seçilen L19
+Sekiz görünüm | ORTH, ham L19 ve son logit | sabit müdahale
+L26 | doz %6
+BASE /320 | NORMAL=180 NOOP=180 TRUE=233 SHAM=181 REV=113 LABEL=212 PLUS=186 MINUS=160 ORTH=250 RAW=258 LOGIT8=224 ORTH2=204 THRESH=199
+REP_X /320 | NORMAL=200 TRUE=205 SHAM=200 LABEL=176 ORTH=216 RAW=184 LOGIT8=174 ORTH2=216 THRESH=188
+REP_Y /320 | NORMAL=190 TRUE=204 SHAM=193 LABEL=176 ORTH=218 RAW=188 LOGIT8=176 ORTH2=196 THRESH=178
+BOOST /320 | NORMAL=180 ORTH=254 RAW=262 LOGIT8=244 ORTH2=196 THRESH=206
+BASE hareketli | {'NORMAL': 113, 'ORTH': 166, 'LOGIT8': 145, 'TRUE': 166, 'LABEL': 145, 'n': 212}
+BASE sabit | {'NORMAL': 67, 'ORTH': 84, 'LOGIT8': 79, 'TRUE': 67, 'LABEL': 67, 'n': 108}
+BASE yön değişiminde farklı çıktı /320 212 | iki yönün teorik tavanı 279
+Erişilebilir düzeltme 99 | gerçekleşen 75 | kaçan 24 | zorunlu kayıp 0
+Eşikle yönlendirme (kayıttan) /320 199
+REP ORTH /320 | doğru isim tekrarı 318 | yanlış isim tekrarı 116 | ikisi birlikte 116 | karar değişimi 202
+REP RAW /320 | doğru isim tekrarı 320 | yanlış isim tekrarı 52 | ikisi birlikte 52 | karar değişimi 268
+REP LOGIT8 /320 | doğru isim tekrarı 320 | yanlış isim tekrarı 30 | ikisi birlikte 30 | karar değişimi 290
+REP ORTH2 /320 | doğru isim tekrarı 312 | yanlış isim tekrarı 100 | ikisi birlikte 98 | karar değişimi 216
+REP NORMAL /320 | doğru isim tekrarı 283 | yanlış isim tekrarı 107 | ikisi birlikte 107 | karar değişimi 176
+REP TRUE /320 | doğru isim tekrarı 318 | yanlış isim tekrarı 91 | ikisi birlikte 91 | karar değişimi 227
+REP SHAM /320 | doğru isim tekrarı 287 | yanlış isim tekrarı 106 | ikisi birlikte 106 | karar değişimi 181
+REP LABEL /320 | doğru isim tekrarı 319 | yanlış isim tekrarı 33 | ikisi birlikte 33 | karar değişimi 286
+BİRİNCİL REP birlikte ORTH-RAW {'mean': 0.2, 'ci': [0.13125, 0.26875]}
+REP birlikte ORTH-LOGIT8 {'mean': 0.26875, 'ci': [0.19375, 0.34375]}
+Yanlış tekrar ORTH {'mean': 0.3625, 'ci': [0.29375, 0.43125]}
+Dayanıklılık False
+BASE tam doğru /80 {'ORTH': 45, 'RAW': 49, 'LOGIT8': 32, 'ORTH2': 22, 'NORMAL': 0, 'TRUE': 25, 'SHAM': 0, 'LABEL': 20}
+BASE TRUE-NORMAL {'mean': 0.165625, 'ci': [0.11875, 0.2125]}
+BASE TRUE-NOOP {'mean': 0.165625, 'ci': [0.11875, 0.2125]}
+BASE TRUE-SHAM {'mean': 0.1625, 'ci': [0.1125, 0.2125]}
+BASE TRUE-REV {'mean': 0.375, 'ci': [0.2875, 0.4625]}
+BASE TRUE-LABEL {'mean': 0.065625, 'ci': [0.0125, 0.11875]}
+BASE TRUE-PLUS {'mean': 0.146875, 'ci': [0.1, 0.19375]}
+BASE TRUE-MINUS {'mean': 0.228125, 'ci': [0.18125, 0.275]}
+BASE TRUE-ORTH {'mean': -0.053125, 'ci': [-0.08125, -0.025]}
+BASE TRUE-RAW {'mean': -0.078125, 'ci': [-0.11875, -0.0375]}
+BASE TRUE-LOGIT8 {'mean': 0.028125, 'ci': [-0.03125, 0.0875]}
+BASE TRUE-ORTH2 {'mean': 0.090625, 'ci': [0.021875, 0.159375]}
+BASE TRUE-THRESH {'mean': 0.10625, 'ci': [0.05625, 0.15625]}
+REP aktarım {'SHAM': {'mean': -0.046875, 'ci': [-0.10625, 0.0125]}, 'NORMAL': {'mean': -0.05, 'ci': [-0.115625, 0.0125]}, 'LABEL': {'mean': 0.18125, 'ci': [0.128125, 0.234375]}, 'ORTH': {'mean': -0.078125, 'ci': [-0.1125, -0.04375]}}
+BASE değişimler {'AB': {'fixed': 5, 'broken': 1, 'net': 4}, 'BA': {'fixed': 70, 'broken': 21, 'net': 49}}
+{'size': True, 'comparisons': True, 'both_directions': True, 'valid': True, 'repeat': False, 'variants': True}
+SONUÇ OKUMA_SINYALI | AKTARIM_KARISIK
+ZIP /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_11/DRA_11_BAGIMSIZ_20261217T012956Z_a586be6bd0/DRA_11_BAGIMSIZ_20261217T012956Z_a586be6bd0.zip
+ARCHIVE_STATUS VERIFIED | /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_11/DRA_11_BAGIMSIZ_20261217T012956Z_a586be6bd0
+
+SÜRE 1666.72 sn | COMPLETE | /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_11/DRA_11_BAGIMSIZ_20261217T012956Z_a586be6bd0
