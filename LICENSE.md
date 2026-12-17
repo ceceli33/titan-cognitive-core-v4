@@ -73,3 +73,21 @@ AKBASCORE Research Line
 Titan Cognitive Core → AkbasCore → SEASC → NIRVANA → MAM
 
 Copyright © 2026 Mustafa Akbaş
+
+9. DRA LICENSING CLARIFICATION
+
+The original AkbasCore DRA 1.3 (Damped Resonance Alignment)
+published in the first Titan Cognitive Core repository remains
+under its original MIT License.
+
+The DRA T4 experimental research series published in the
+titan-cognitive-core-v4 repository constitutes a distinct
+research and implementation series. Its new original software
+is governed by the AKBASCORE Research Software License
+of this repository.
+
+The shared DRA designation does not imply identical licensing
+terms. Previously MIT-licensed material retains its original
+license.
+
+Copyright © 2026 Mustafa Akbaş
