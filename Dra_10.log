@@ -1,0 +1,88 @@
+DRA 10 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_10 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] e
+RUN DRA_10_BAGIMSIZ_20261217T004438Z_253db4c989 | BAĞIMSIZ | eski dosya veya Drive girdisi yok
+GPU Tesla T4 14913 MiB
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GATE SOURCE PASS | 96 donor, 32 CAL, 80 TEST | hiçbir önceki koşuya bağımlılık yok
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+ANCHOR PASS | position, token {(79, 198)}
+DONOR | 4/4 0 /96 | supervised contrast uses all 96
+CAL /128 [84] | READER 19
+LOCK | layer 26 dose 0.06 CAL median -2.5691280364990234 592b73b7445d51d96c92cbabde29f95ea76ddaf0d568be67b83cc63b2899ece7
+TEST BASE 80 /320
+TEST BASE 160 /320
+TEST BASE 240 /320
+TEST BASE 320 /320
+TEST REP_X 80 /320
+TEST REP_X 160 /320
+TEST REP_X 240 /320
+TEST REP_X 320 /320
+TEST REP_Y 80 /320
+TEST REP_Y 160 /320
+TEST REP_Y 240 /320
+TEST REP_Y 320 /320
+TEST SHIFT 80 /320
+TEST SHIFT 160 /320
+TEST SHIFT 240 /320
+TEST SHIFT 320 /320
+TEST BOOST 80 /320
+TEST BOOST 160 /320
+TEST BOOST 240 /320
+TEST BOOST 320 /320
+PREDICTIONS_LOCKED 900a295dcdcd54daf3f2c59db5016462ec787a7fa90b1333d74ee9e741feccd0
+DRA 10 | DRA_10_BAGIMSIZ_20261217T004438Z_253db4c989
+Donor 4/4: 0/96 | doğru 213/384
+CAL NORMAL 68/128 | kilitli eşik -2.569128
+CAL /128 {19: 84} | seçilen L19
+Dört görünüm | L19 ve son logit | sabit müdahale
+L26 | doz %6
+BASE /320 | NORMAL=184 NOOP=184 TRUE=227 SHAM=182 REV=120 LABEL=205 PLUS=186 MINUS=161 SENSOR=238 LOGIT4=204 THRESH=196 ORTH=244 SINGLE=212 GEO2=216
+REP_X /320 | NORMAL=196 TRUE=210 SHAM=196 LABEL=188 SENSOR=218 LOGIT4=190 THRESH=181 ORTH=228 SINGLE=198 GEO2=198
+REP_Y /320 | NORMAL=201 TRUE=200 SHAM=201 LABEL=188 SENSOR=206 LOGIT4=190 THRESH=188 ORTH=212 SINGLE=201 GEO2=200
+SHIFT /320 | NORMAL=186 TRUE=218 SHAM=186 LABEL=212 SENSOR=226 LOGIT4=214 THRESH=196 ORTH=240 SINGLE=203 GEO2=196
+BOOST /320 | NORMAL=188 TRUE=232 SHAM=187 LABEL=211 SENSOR=246 LOGIT4=210 THRESH=196 ORTH=246 SINGLE=209 GEO2=226
+BASE hareketli | {'NORMAL': 113, 'SENSOR': 156, 'LOGIT4': 134, 'TRUE': 156, 'LABEL': 134, 'n': 205}
+BASE sabit | {'NORMAL': 71, 'SENSOR': 82, 'LOGIT4': 70, 'TRUE': 71, 'LABEL': 71, 'n': 115}
+BASE yön değişiminde farklı çıktı /320 205 | iki yönün teorik tavanı 276
+Erişilebilir düzeltme 92 | gerçekleşen 69 | kaçan 23 | zorunlu kayıp 0
+Eşikle yönlendirme (kayıttan) /320 196
+BASE 160 dünya / 80 senaryo | {'geo_only': 21, 'logit_only': 4, 'both': 98, 'neither': 37}
+BİRİNCİL OKUMA_SINYALI | SENSOR-LOGIT4 {'mean': 0.10625, 'ci': [0.05, 0.1625]}
+Dayanıklılık False | {'BASE': 34, 'REP_X': 28, 'REP_Y': 16, 'SHIFT': 12, 'BOOST': 36}
+{'slot0': {'NORMAL': 53, 'SENSOR': 70, 'LOGIT4': 72, 'n': 80}, 'slot1': {'NORMAL': 37, 'SENSOR': 42, 'LOGIT4': 30, 'n': 80}, 'slot2': {'NORMAL': 34, 'SENSOR': 48, 'LOGIT4': 30, 'n': 80}, 'slot3': {'NORMAL': 60, 'SENSOR': 78, 'LOGIT4': 72, 'n': 80}, 'template0': {'NORMAL': 92, 'SENSOR': 122, 'LOGIT4': 104, 'n': 160}, 'template1': {'NORMAL': 92, 'SENSOR': 116, 'LOGIT4': 100, 'n': 160}}
+SENSOR A_B | düzeltme 1 | bozma 0 | net +1
+SENSOR B_A | düzeltme 80 | bozma 27 | net +53
+SENSOR-NORMAL +0.1688 | %95 GA [0.1125, 0.225]
+SENSOR-THRESH +0.1313 | %95 GA [0.084375, 0.178125]
+SENSOR-LOGIT4 +0.1062 | %95 GA [0.05, 0.1625]
+SENSOR-ORTH -0.0187 | %95 GA [-0.06875, 0.03125]
+SENSOR-SINGLE +0.0813 | %95 GA [0.021875, 0.140625]
+SENSOR-GEO2 +0.0688 | %95 GA [0.01875, 0.11875]
+SENSOR birincil kapı True | LOGIT4 uyumu 270/320
+TRUE A_B | değişim 1 | düzeltme 1 | bozma 0 | net +1
+TRUE B_A | değişim 94 | düzeltme 68 | bozma 26 | net +42
+İki tekrar yönünde birlikte doğru /320 | NORMAL=112 TRUE=93 SHAM=113 LABEL=62 LOGIT4=66 SENSOR=106 THRESH=71
+BASE 4/4 /80 | NORMAL=0 NOOP=0 TRUE=29 SHAM=0 REV=0 LABEL=20 PLUS=1 MINUS=0 SENSOR=39 LOGIT4=22 THRESH=11 ORTH=42 SINGLE=9 GEO2=29
+TRUE-threshold_patch +0.0969 | %95 GA [0.053125, 0.140625]
+TRUE-SHAM +0.1406 | %95 GA [0.0875, 0.196875]
+TRUE-NORMAL +0.1344 | %95 GA [0.08125, 0.1875]
+TRUE-REV +0.3344 | %95 GA [0.24375, 0.425]
+TRUE-LABEL +0.0688 | %95 GA [0.021875, 0.115625]
+TRUE-PLUS +0.1281 | %95 GA [0.084375, 0.171875]
+TRUE-MINUS +0.2062 | %95 GA [0.153125, 0.259375]
+TRUE-SENSOR -0.0344 | %95 GA [-0.053125, -0.015625]
+TRUE-LOGIT4 +0.0719 | %95 GA [0.021875, 0.121875]
+TRUE-THRESH +0.0969 | %95 GA [0.053125, 0.140625]
+Düzeltme 69 | bozulma 26
+Basit okumalara karşı ek yarar: False
+{'transfer_size': True, 'normal': True, 'reverse': True, 'label': True, 'common': True, 'fixed_sign': True, 'threshold': True, 'bidirectional': True, 'valid': True, 'strata': True, 'identity': True, 'repeat': False, 'variants': False}
+SONUÇ OKUMA_SINYALI | BELIRSIZ_VEYA_KARISIK
+ZIP /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_10/DRA_10_BAGIMSIZ_20261217T004438Z_253db4c989/DRA_10_BAGIMSIZ_20261217T004438Z_253db4c989.zip
+ARCHIVE_STATUS VERIFIED | /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_10/DRA_10_BAGIMSIZ_20261217T004438Z_253db4c989
+
+SÜRE 1806.92 sn | COMPLETE | /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_10/DRA_10_BAGIMSIZ_20261217T004438Z_253db4c989
