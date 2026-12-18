@@ -1,0 +1,48 @@
+DRA 28 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_28 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] E
+DRA 28 | DRA_28_BAGIMSIZ_20261218T042514Z_a16242c86c | /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_28/DRA_28_BAGIMSIZ_20261218T042514Z_a16242c86c
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GPU ('Tesla T4', 14913)
+1536 CAL | 1536 × 4 doğal karar | 16 kancasız kontrol | 8B kapalı
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+CAL 384 {'probe': 384, 'gen': 0, 'decode': 0, 'tokens': 58752, 'extra': 0}
+CAL 768 {'probe': 768, 'gen': 0, 'decode': 0, 'tokens': 110976, 'extra': 0}
+CAL 1152 {'probe': 1152, 'gen': 0, 'decode': 0, 'tokens': 169728, 'extra': 0}
+CAL 1536 {'probe': 1536, 'gen': 0, 'decode': 0, 'tokens': 221952, 'extra': 0}
+CAL_LOCK df7d780370312252914c51fdee1c5eeed33e847f848ba6703449bbb4fe9bc507
+DRA28 96 /1536 {'probe': 1537, 'gen': 384, 'decode': 384, 'tokens': 277961, 'extra': 1}
+DRA28 192 /1536 {'probe': 1538, 'gen': 768, 'decode': 768, 'tokens': 333086, 'extra': 2}
+DRA28 288 /1536 {'probe': 1539, 'gen': 1152, 'decode': 1152, 'tokens': 388976, 'extra': 3}
+DRA28 384 /1536 {'probe': 1540, 'gen': 1536, 'decode': 1536, 'tokens': 444458, 'extra': 4}
+DRA28 480 /1536 {'probe': 1541, 'gen': 1920, 'decode': 1920, 'tokens': 500824, 'extra': 5}
+DRA28 576 /1536 {'probe': 1542, 'gen': 2304, 'decode': 2304, 'tokens': 556833, 'extra': 6}
+DRA28 672 /1536 {'probe': 1543, 'gen': 2688, 'decode': 2688, 'tokens': 613063, 'extra': 7}
+DRA28 768 /1536 {'probe': 1544, 'gen': 3072, 'decode': 3072, 'tokens': 668868, 'extra': 8}
+DRA28 864 /1536 {'probe': 1545, 'gen': 3456, 'decode': 3456, 'tokens': 725489, 'extra': 9}
+DRA28 960 /1536 {'probe': 1546, 'gen': 3840, 'decode': 3840, 'tokens': 781379, 'extra': 10}
+DRA28 1056 /1536 {'probe': 1547, 'gen': 4224, 'decode': 4224, 'tokens': 837524, 'extra': 11}
+DRA28 1152 /1536 {'probe': 1548, 'gen': 4608, 'decode': 4608, 'tokens': 894298, 'extra': 12}
+DRA28 1248 /1536 {'probe': 1549, 'gen': 4992, 'decode': 4992, 'tokens': 949984, 'extra': 13}
+DRA28 1344 /1536 {'probe': 1550, 'gen': 5376, 'decode': 5376, 'tokens': 1006129, 'extra': 14}
+DRA28 1440 /1536 {'probe': 1551, 'gen': 5760, 'decode': 5760, 'tokens': 1062274, 'extra': 15}
+DRA28 1536 /1536 {'probe': 1552, 'gen': 6144, 'decode': 6144, 'tokens': 1118215, 'extra': 16}
+PREDICTIONS_LOCKED 9e6a480ee07db92f85ca4d0563f5d69cd0912535f8ec58d92744cbb23aa490c9
+NORMAL {'right': 437, 'NEXT': 1, 'units': 0, 'OPEN': 18, 'same': 368, 'family_pairs': 112, 'family_same': 108, 'fixed': 0, 'broken': 0, 'invalid': 0, 'early_resolve': 84, 'wrong_memory': 142}
+XRAY NORMAL {'site': 'L22_ATTN', 'lot0': -0.03223520749105744, 'lot1': -0.04086285658159991, 'consistent': False}
+NOOP {'right': 437, 'NEXT': 1, 'units': 0, 'OPEN': 18, 'same': 368, 'family_pairs': 112, 'family_same': 108, 'fixed': 0, 'broken': 0, 'invalid': 0, 'early_resolve': 84, 'wrong_memory': 142}
+XRAY NOOP {'site': 'L22_ATTN', 'lot0': -0.03223520749105744, 'lot1': -0.04086285658159991, 'consistent': False}
+FAMILY {'right': 477, 'NEXT': 0, 'units': 0, 'OPEN': 10, 'same': 362, 'family_pairs': 130, 'family_same': 129, 'fixed': 65, 'broken': 25, 'invalid': 0, 'early_resolve': 58, 'wrong_memory': 128}
+XRAY FAMILY {'site': 'L22_ATTN', 'lot0': -0.03392643415423928, 'lot1': -0.042961063114785675, 'consistent': False}
+BOTH {'right': 504, 'NEXT': 3, 'units': 0, 'OPEN': 24, 'same': 346, 'family_pairs': 137, 'family_same': 132, 'fixed': 92, 'broken': 25, 'invalid': 0, 'early_resolve': 63, 'wrong_memory': 157}
+XRAY BOTH {'site': 'L23_ATTN', 'lot0': -0.026043048294005028, 'lot1': -0.016844839192243877, 'consistent': False}
+Bilimsel hesap XRAY_INCONCLUSIVE | yerel arşiv denetimi bekleniyor
+ZIP parts 3 ['DRA_28_BAGIMSIZ_20261218T042514Z_a16242c86c_01.zip', 'DRA_28_BAGIMSIZ_20261218T042514Z_a16242c86c_02.zip', 'DRA_28_BAGIMSIZ_20261218T042514Z_a16242c86c_03.zip']
+SONUÇ {'run': 'DRA_28_BAGIMSIZ_20261218T042514Z_a16242c86c', 'status': 'COMPLETE', 'credit_8B': False, 'verdict': 'XRAY_INCONCLUSIVE', 'parts_sha': 'ce907af59e05cbe20151c70d1f2e14fce1ec7c1f56c3f4748f418386f16d5e53', 'seconds': 1956.03} 
+YEREL /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_28/DRA_28_BAGIMSIZ_20261218T042514Z_a16242c86c
+
+ARCHIVE_STATUS VERIFIED /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_28/DRA_28_BAGIMSIZ_20261218T042514Z_a16242c86c
