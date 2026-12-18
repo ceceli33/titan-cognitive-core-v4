@@ -1,0 +1,14 @@
+ 
+Yeni DRA31 sonuçları Drive’a da kopyalansın mı? [e/H] e
+Yerel klasör /content/DRA31_20261218T101222Z_1b379033ff
+DRA31 HARM_BLOCK | 8B ve otonom bellek geçişi yok.
+NORMAL doğru 464/1536, açık ve kapalı geçiş [0, 3] /192, tüm sıralar 0/16
+NOOP doğru 464/1536, açık ve kapalı geçiş [0, 3] /192, tüm sıralar 0/16
+GATED doğru 506/1536, açık ve kapalı geçiş [4, 2] /192, tüm sıralar 0/16
+BIND doğru 549/1536, açık ve kapalı geçiş [26, 14] /192, tüm sıralar 0/16
+INVERSE doğru 467/1536, açık ve kapalı geçiş [3, 2] /192, tüm sıralar 0/16
+Yerel ZIP /content/DRA31_20261218T101222Z_1b379033ff.zip SHA256 ac38aec51817aa17aa9e7ab5142bef69830c637565fabe5dd2c79b9c7a6c1af1
+Drive kopyası tamamlanamadı mount failed Yerel sonuç HARM_BLOCK /content/DRA31_20261218T101222Z_1b379033ff.zip
+
+
+DRA31_20261218T101222Z_1b379033ff.zip
