@@ -1,0 +1,72 @@
+DRA 26 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_26 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] E
+DRA 26 | DRA_26_BAGIMSIZ_20261218T020854Z_10dfbaebce | /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_26/DRA_26_BAGIMSIZ_20261218T020854Z_10dfbaebce
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GPU ('Tesla T4', 14913)
+1536 CAL | 1536 × 7 doğal karar | 16 kancasız kontrol | 8B kapalı
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+CAL 384 {'probe': 384, 'gen': 0, 'decode': 0, 'tokens': 58752, 'extra': 0}
+CAL 768 {'probe': 768, 'gen': 0, 'decode': 0, 'tokens': 110976, 'extra': 0}
+CAL 1152 {'probe': 1152, 'gen': 0, 'decode': 0, 'tokens': 169728, 'extra': 0}
+CAL 1536 {'probe': 1536, 'gen': 0, 'decode': 0, 'tokens': 221952, 'extra': 0}
+CAL_LOCK bbf7c208639597dbcc1c3dcb71720772b7e311e8994dc8b811e2ad43eb9afc95 median norm 2.215146780014038
+DRA26 96 / 1536 {'probe': 1537, 'gen': 672, 'decode': 672, 'tokens': 320715, 'extra': 1}
+DRA26 192 / 1536 {'probe': 1538, 'gen': 1344, 'decode': 1344, 'tokens': 418050, 'extra': 2}
+DRA26 288 / 1536 {'probe': 1539, 'gen': 2016, 'decode': 2016, 'tokens': 516813, 'extra': 3}
+DRA26 384 / 1536 {'probe': 1540, 'gen': 2688, 'decode': 2688, 'tokens': 613315, 'extra': 4}
+DRA26 480 / 1536 {'probe': 1541, 'gen': 3360, 'decode': 3360, 'tokens': 712673, 'extra': 5}
+DRA26 576 / 1536 {'probe': 1542, 'gen': 4032, 'decode': 4032, 'tokens': 811317, 'extra': 6}
+DRA26 672 / 1536 {'probe': 1543, 'gen': 4704, 'decode': 4704, 'tokens': 908176, 'extra': 7}
+DRA26 768 / 1536 {'probe': 1544, 'gen': 5376, 'decode': 5376, 'tokens': 1006565, 'extra': 8}
+DRA26 864 / 1536 {'probe': 1545, 'gen': 6048, 'decode': 6048, 'tokens': 1102693, 'extra': 9}
+DRA26 960 / 1536 {'probe': 1546, 'gen': 6720, 'decode': 6720, 'tokens': 1200861, 'extra': 10}
+DRA26 1056 / 1536 {'probe': 1547, 'gen': 7392, 'decode': 7392, 'tokens': 1298655, 'extra': 11}
+DRA26 1152 / 1536 {'probe': 1548, 'gen': 8064, 'decode': 8064, 'tokens': 1396806, 'extra': 12}
+DRA26 1248 / 1536 {'probe': 1549, 'gen': 8736, 'decode': 8736, 'tokens': 1494855, 'extra': 13}
+DRA26 1344 / 1536 {'probe': 1550, 'gen': 9408, 'decode': 9408, 'tokens': 1593023, 'extra': 14}
+DRA26 1440 / 1536 {'probe': 1551, 'gen': 10080, 'decode': 10080, 'tokens': 1690460, 'extra': 15}
+DRA26 1536 / 1536 {'probe': 1552, 'gen': 10752, 'decode': 10752, 'tokens': 1788747, 'extra': 16}
+PREDICTIONS_LOCKED f7e0472fd464bd3a53c05ae6f77a400a578a106faf0601a176fdef14fe4c14df
+NORMAL {'right': 430, 'invalid': 0, 'fixed': 0, 'broken': 0, 'changed': 0, 'NEXT': 0, 'units': 0, 'joint': 0, 'OPEN': 12, 'by_group': [0, 0, 0, 0, 0, 0], 'wrong_memory': 141, 'early_resolve': 81, 'bias': 1.3733816146850586, 'MR': 4, 'rank': 384}
+NOOP {'right': 430, 'invalid': 0, 'fixed': 0, 'broken': 0, 'changed': 0, 'NEXT': 0, 'units': 0, 'joint': 0, 'OPEN': 12, 'by_group': [0, 0, 0, 0, 0, 0], 'wrong_memory': 141, 'early_resolve': 81, 'bias': 1.3733816146850586, 'MR': 4, 'rank': 384}
+DAMP {'right': 446, 'invalid': 0, 'fixed': 16, 'broken': 0, 'changed': 46, 'NEXT': 1, 'units': 0, 'joint': 0, 'OPEN': 12, 'by_group': [1, 0, 0, 1, 0, 1], 'wrong_memory': 145, 'early_resolve': 81, 'bias': 1.3726167678833008, 'MR': 7, 'rank': 384}
+FIXED {'right': 449, 'invalid': 0, 'fixed': 22, 'broken': 3, 'changed': 57, 'NEXT': 1, 'units': 0, 'joint': 0, 'OPEN': 12, 'by_group': [1, 0, 0, 1, 0, 1], 'wrong_memory': 147, 'early_resolve': 81, 'bias': 1.304173469543457, 'MR': 5, 'rank': 384}
+GATED {'right': 449, 'invalid': 0, 'fixed': 22, 'broken': 3, 'changed': 66, 'NEXT': 1, 'units': 0, 'joint': 0, 'OPEN': 12, 'by_group': [1, 0, 0, 1, 0, 1], 'wrong_memory': 150, 'early_resolve': 81, 'bias': 1.3635663986206055, 'MR': 11, 'rank': 384}
+INVERT {'right': 440, 'invalid': 0, 'fixed': 10, 'broken': 0, 'changed': 32, 'NEXT': 1, 'units': 0, 'joint': 0, 'OPEN': 12, 'by_group': [1, 0, 0, 1, 0, 1], 'wrong_memory': 142, 'early_resolve': 81, 'bias': 1.3676214218139648, 'MR': 13, 'rank': 384}
+SHUFFLE {'right': 445, 'invalid': 0, 'fixed': 17, 'broken': 2, 'changed': 51, 'NEXT': 1, 'units': 0, 'joint': 0, 'OPEN': 12, 'by_group': [1, 0, 0, 1, 0, 1], 'wrong_memory': 148, 'early_resolve': 81, 'bias': 1.4114899635314941, 'MR': 12, 'rank': 383}
+L17 {'S_correct': 1536, 'N_correct': 1280, 'active': 768, 'N_correct_S1': 653, 'false_on': 0}
+NEXT S1 DAMP NORMAL differential share 0.0009832046306913486 signed shift -0.0017539610465367634
+NEXT S1 DAMP DAMP differential share None signed shift 0.0
+NEXT S1 FIXED NORMAL differential share 0.0008872251840259263 signed shift -0.0012205069263776143
+NEXT S1 FIXED DAMP differential share 0.0009726965064968677 signed shift 0.0005334541201591492
+NEXT S1 GATED NORMAL differential share 0.4050724797275668 signed shift 0.03612338503201803
+NEXT S1 GATED DAMP differential share 0.5777936838980123 signed shift 0.03787734607855479
+NEXT S1 INVERT NORMAL differential share 0.4315405904025473 signed shift -0.03857368975877762
+NEXT S1 INVERT DAMP differential share 0.5491836189587044 signed shift -0.03681972871224085
+NEXT S1 SHUFFLE NORMAL differential share 0.37613135768689326 signed shift -0.001743122935295105
+NEXT S1 SHUFFLE DAMP differential share 0.5059746237845277 signed shift 1.083811124165853e-05
+GATED HARM_BLOCKED {'units': False, 'pairs': False, 'groups': False, 'accuracy': True, 'direction': True, 'retained': True, 'open': True, 'harm': False} | 8B kapalı
+L17, L22, L26 ve son çıkış | kol, aşama, NEXT sıralama, mutlak orta nokta medyanı, S0, S1, etkileşim, MR çift
+NORMAL L17_ATTN 384 2.769356081670726 -0.0005509276507451351 -0.0001489244331535309 0.0004020032175916042 2
+NORMAL L22_IN 384 1.588124120885512 0.0012097130468467453 -0.006382709423278042 -0.007592422470124788 3
+NORMAL L22_ATTN 384 1.8767052741416848 -0.0020363610026985085 -0.03214497730593846 -0.030108616303239952 4
+NORMAL L26_ATTN 384 1.2462030656833445 0.00214993001566594 -0.033245677038921166 -0.0353956070545871 5
+NORMAL L26_MLP 384 0.9654223021111727 0.006372534020736213 -0.021957146024800183 -0.028329680045536394 3
+NORMAL L27_MLP 384 1.3733816146850586 0.006258835395177205 -0.02814398209253947 -0.034402817487716675 4
+GATED L17_ATTN 384 2.769356081670726 -0.0005509276507451351 -0.0001489244331535309 0.0004020032175916042 2
+GATED L22_IN 384 1.588124120885512 0.0012097130468467453 -0.006382709423278042 -0.007592422470124788 3
+GATED L22_ATTN 384 1.8976855291062669 -0.0020363610026985085 0.07969075992034602 0.08172712092304453 29
+GATED L26_ATTN 384 1.2343208541717061 0.00214993001566594 0.023821516302835934 0.021671586287169992 14
+GATED L26_MLP 384 1.0081281576000163 0.006372534020736213 0.03720228832388007 0.030829754303143858 10
+GATED L27_MLP 384 1.3635663986206055 0.006258835395177205 0.04410278797149658 0.037843952576319374 11
+Bilimsel hesap HARM_BLOCKED | yerel arşiv denetimi bekleniyor
+ZIP parts 4 ['DRA_26_BAGIMSIZ_20261218T020854Z_10dfbaebce_01.zip', 'DRA_26_BAGIMSIZ_20261218T020854Z_10dfbaebce_02.zip', 'DRA_26_BAGIMSIZ_20261218T020854Z_10dfbaebce_03.zip', 'DRA_26_BAGIMSIZ_20261218T020854Z_10dfbaebce_04.zip']
+SONUÇ {'run': 'DRA_26_BAGIMSIZ_20261218T020854Z_10dfbaebce', 'status': 'COMPLETE', 'credit_8B': False, 'verdict': 'HARM_BLOCKED', 'parts_sha': 'aa76ef46aa964aaf14974b6dfa7a1503a145d93c86b10733b493e74e6dbdea05', 'seconds': 2492.12} 
+YEREL /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_26/DRA_26_BAGIMSIZ_20261218T020854Z_10dfbaebce
+
+ARCHIVE_STATUS VERIFIED /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_26/DRA_26_BAGIMSIZ_20261218T020854Z_10dfbaebce
