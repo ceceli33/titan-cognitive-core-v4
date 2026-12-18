@@ -1,0 +1,96 @@
+DRA 24 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_24 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] E
+DRA 24 | DRA_24_BAGIMSIZ_20261218T003849Z_9b6596dd90 | /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_24/DRA_24_BAGIMSIZ_20261218T003849Z_9b6596dd90
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GPU ('Tesla T4', 14913)
+1536 doğal karar ve 16 kancasız tekrar | modelde müdahale yok
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+X-RAY 96 / 1536 {'probe': 1, 'gen': 96, 'decode': 96, 'tokens': 14037, 'extra': 1}
+X-RAY 192 / 1536 {'probe': 2, 'gen': 192, 'decode': 192, 'tokens': 28210, 'extra': 2}
+X-RAY 288 / 1536 {'probe': 3, 'gen': 288, 'decode': 288, 'tokens': 42400, 'extra': 3}
+X-RAY 384 / 1536 {'probe': 4, 'gen': 384, 'decode': 384, 'tokens': 56488, 'extra': 4}
+X-RAY 480 / 1536 {'probe': 5, 'gen': 480, 'decode': 480, 'tokens': 70576, 'extra': 5}
+X-RAY 576 / 1536 {'probe': 6, 'gen': 576, 'decode': 576, 'tokens': 84630, 'extra': 6}
+X-RAY 672 / 1536 {'probe': 7, 'gen': 672, 'decode': 672, 'tokens': 98854, 'extra': 7}
+X-RAY 768 / 1536 {'probe': 8, 'gen': 768, 'decode': 768, 'tokens': 112908, 'extra': 8}
+X-RAY 864 / 1536 {'probe': 9, 'gen': 864, 'decode': 864, 'tokens': 127047, 'extra': 9}
+X-RAY 960 / 1536 {'probe': 10, 'gen': 960, 'decode': 960, 'tokens': 141203, 'extra': 10}
+X-RAY 1056 / 1536 {'probe': 11, 'gen': 1056, 'decode': 1056, 'tokens': 155393, 'extra': 11}
+X-RAY 1152 / 1536 {'probe': 12, 'gen': 1152, 'decode': 1152, 'tokens': 169515, 'extra': 12}
+X-RAY 1248 / 1536 {'probe': 13, 'gen': 1248, 'decode': 1248, 'tokens': 183569, 'extra': 13}
+X-RAY 1344 / 1536 {'probe': 14, 'gen': 1344, 'decode': 1344, 'tokens': 197657, 'extra': 14}
+X-RAY 1440 / 1536 {'probe': 15, 'gen': 1440, 'decode': 1440, 'tokens': 211796, 'extra': 15}
+X-RAY 1536 / 1536 {'probe': 16, 'gen': 1536, 'decode': 1536, 'tokens': 225799, 'extra': 16}
+PREDICTIONS_LOCKED 6be9d52896b51aec1eb7899893a2471e0e01329d020f984a018437e26503fcd7
+DRA23 NORMAL tam token eşleşmesi True | NEXT çift 0 /384
+Katman | NEXT sıralama S1 /384 | M/R çift /384 | dört seçenek çift /384 | etkileşim değişimi
+INPUT 0 0 0 0.0
+L00_ATTN 384 0 0 0.0
+L00_MLP 384 0 0 -0.0
+L01_ATTN 384 0 0 0.0
+L01_MLP 384 0 0 1e-06
+L02_ATTN 384 0 0 0.0
+L02_MLP 384 0 0 4e-06
+L03_ATTN 384 0 0 -4e-06
+L03_MLP 384 0 0 -1e-06
+L04_ATTN 384 0 0 -1.4e-05
+L04_MLP 384 0 0 1.5e-05
+L05_ATTN 384 0 0 -1e-05
+L05_MLP 384 0 0 -1.5e-05
+L06_ATTN 384 0 0 9e-06
+L06_MLP 384 0 0 -2.4e-05
+L07_ATTN 384 0 0 5e-06
+L07_MLP 384 0 0 3.5e-05
+L08_ATTN 384 2 0 -2.5e-05
+L08_MLP 384 2 0 3.4e-05
+L09_ATTN 384 1 0 8e-06
+L09_MLP 384 0 0 -3.2e-05
+L10_ATTN 384 0 0 5.3e-05
+L10_MLP 384 0 0 -4.3e-05
+L11_ATTN 384 0 0 3e-06
+L11_MLP 384 0 0 4e-06
+L12_ATTN 384 0 0 -5.8e-05
+L12_MLP 384 0 0 6.6e-05
+L13_ATTN 384 0 0 -6e-06
+L13_MLP 384 1 1 -0.0001
+L14_ATTN 384 0 0 -8.7e-05
+L14_MLP 384 1 0 2.9e-05
+L15_ATTN 384 0 0 -0.000111
+L15_MLP 384 0 0 2.2e-05
+L16_ATTN 384 0 0 -2.7e-05
+L16_MLP 384 0 0 0.000173
+L17_ATTN 384 1 0 0.000502
+L17_MLP 384 0 0 -0.0005
+L18_ATTN 384 2 2 0.001544
+L18_MLP 384 0 0 -0.000578
+L19_ATTN 384 3 1 0.000453
+L19_MLP 384 1 0 0.00091
+L20_ATTN 384 1 0 -0.000563
+L20_MLP 384 3 0 0.001202
+L21_ATTN 384 5 0 -0.007332
+L21_MLP 384 1 1 -0.002751
+L22_ATTN 384 5 3 -0.023156
+L22_MLP 384 6 4 -0.000372
+L23_ATTN 384 2 2 -0.004213
+L23_MLP 384 5 1 -0.010892
+L24_ATTN 384 5 2 0.003544
+L24_MLP 384 6 0 -0.004038
+L25_ATTN 384 5 0 0.005906
+L25_MLP 384 1 0 0.006521
+L26_ATTN 384 8 0 -0.003563
+L26_MLP 384 3 0 0.007725
+L27_ATTN 384 1 0 0.004289
+L27_MLP 384 8 0 -0.010863
+X-RAY {'mode': 'PASSIVE_XRAY_ONLY', 'normal23_exact': True, 'credit_8B': False, 'lens_error': 1.0580756594436025e-05, 'right': 434, 'invalid': 0, 'NEXT_pairs': 0, 'units': 0, 'MR_final': 8, 'MR_ever': 57, 'four_final': 0, 'four_ever': 14, 'positive': {'stage': 'L26_MLP', 'lot0': 0.0076841964329736065, 'lot1': 0.00776562034192943, 'same_sign_all_four': True, 'lot1_detail': [[9.315774452852328e-05, 0.014562386404809669], [0.012460017086015, 0.003946920132364529]]}, 'negative': {'stage': 'L22_ATTN', 'lot0': -0.019937807949725002, 'lot1': -0.026374568225271757, 'same_sign_all_four': True, 'lot1_detail': [[-0.0021012498813483735, -0.04911740971139622], [-0.0364334386606025, -0.017846174647739927]]}, 'attention': -0.022854166626532762, 'mlp': -0.013469595529743437}
+Ara katmanlar son norm ve çıkış matrisiyle okunur. Gözlemsel tanı, nedensel müdahale yok. 8B kapalı.
+Bilimsel hesap PASSIVE_XRAY_ONLY | yerel arşiv denetimi bekleniyor
+ZIP parts 4 ['DRA_24_BAGIMSIZ_20261218T003849Z_9b6596dd90_01.zip', 'DRA_24_BAGIMSIZ_20261218T003849Z_9b6596dd90_02.zip', 'DRA_24_BAGIMSIZ_20261218T003849Z_9b6596dd90_03.zip', 'DRA_24_BAGIMSIZ_20261218T003849Z_9b6596dd90_04.zip']
+SONUÇ {'run': 'DRA_24_BAGIMSIZ_20261218T003849Z_9b6596dd90', 'status': 'COMPLETE', 'credit_8B': False, 'verdict': 'PASSIVE_XRAY_ONLY', 'parts_sha': '17456a022cca1c7db2174b80d58ed5989ace2713f4d750fa52e6db3bb1b278b9', 'seconds': 476.14} 
+YEREL /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_24/DRA_24_BAGIMSIZ_20261218T003849Z_9b6596dd90
+
+ARCHIVE_STATUS VERIFIED /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_24/DRA_24_BAGIMSIZ_20261218T003849Z_9b6596dd90
