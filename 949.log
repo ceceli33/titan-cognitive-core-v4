@@ -1,0 +1,510 @@
+TEST949_T4 v1.0 | Qwen/Qwen3-8B @ b968826d9c46 | kaynak canonical=8edfa9a308bd4a63 (pinned 8edfa9a308bd4a63)
+Deney çıktıları kendi Google Drive hesabınıza arşivlensin mi? [e/H] E
+DRIVE EVET: yalnız AKBASCORE_TEST949_T4/<run_id> yeni klasörüne yazılır; Drive okunmaz
+Mounted at /content/drive
+GATE O_SOURCE_INTEGRITY                 PASS {"canonical_sha256":"8edfa9a308bd4a63d991224754d7f7211246efa3785408272322cbde17c23ead","origin":"IPY
+GATE O_PANEL_STRUCTURE                  PASS {"balance":{"BLIND":4,"CORRUPT":4,"OTHER":8,"TRUE":8},"failures":[],"first_listed":{"PRESS(SWITCH=A)
+GATE O_DECISION_PATH_ISOLATION          PASS {"missing":[],"violations":[]}
+SESSION 1 başlıyor (yeni süreç)
+S1 GATE S_SOURCE_INTEGRITY               PASS {"canonical_sha256":"8edfa9a308bd4a63d991224754d7f7211246efa3785408272322cbde17c23ead"}
+S1 GATE G0_GPU_T4                        PASS {"cc":[7,5],"gpu":"Tesla T4","total_gib":14.56}
+[kurulum] bitsandbytes eksik -> pip install bitsandbytes>=0.43.0 (başka paket yükseltilmez)
+S1 GATE G0_VERSIONS                      PASS {"accelerate":"1.16.0","bitsandbytes":"0.51.0","cuda":"13.0","huggingface_hub":"1.33.0","installs":[
+S1 GATE G0_REVISION                      PASS {"pinned":"b968826d9c46dd6066d109eabc6255188de91218","resolved":"b968826d9c46dd6066d109eabc6255188de
+
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:00,  6.81it/s]
+Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  7.21it/s]
+Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  7.19it/s]
+S1 GATE G0_TOKENIZER_FILES_PINNED        PASS {"bad":[],"files":["config.json","generation_config.json","merges.txt","model.safetensors.index.json
+S1 GATE G0_STOP_IDS                      PASS {"eos":151645,"stop_ids":[151643,151645]}
+S1 GATE G0_THINKING_MODES_DISTINCT       PASS {"differ_only_in_assistant_start":true,"off_tail":true,"off_tail_text":"_end|>\n<|im_start|>assistan
+S1 GATE G0_TOKEN_AUDIT                   PASS {"failures":[],"pass":true,"prefix_tokens":29,"record_tokens":[28,33],"suffix_tokens":[92,193],"thin
+
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]
+Fetching 12 files:  67%|██████▋   | 8/12 [00:37<00:18,  4.73s/it]
+Fetching 12 files:  75%|███████▌  | 9/12 [02:03<00:50, 16.93s/it]
+Fetching 12 files:  83%|████████▎ | 10/12 [02:14<00:32, 16.00s/it]
+Fetching 12 files:  92%|█████████▏| 11/12 [02:20<00:13, 13.85s/it]
+Fetching 12 files: 100%|██████████| 12/12 [02:20<00:00, 11.68s/it]
+S1 GATE G0_WEIGHTS_PINNED                PASS {"bad":[],"bytes":16381516776,"hash_s":90.0,"shards":5}
+
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/399 [00:01<10:35,  1.60s/it]
+Loading weights:   1%|          | 2/399 [00:06<24:54,  3.76s/it]
+Loading weights:   1%|          | 4/399 [00:07<10:18,  1.57s/it]
+Loading weights:   1%|▏         | 5/399 [00:07<07:48,  1.19s/it]
+Loading weights:   2%|▏         | 6/399 [00:08<06:18,  1.04it/s]
+Loading weights:   3%|▎         | 10/399 [00:08<02:29,  2.60it/s]
+Loading weights:   3%|▎         | 12/399 [00:08<01:52,  3.43it/s]
+Loading weights:   4%|▍         | 15/399 [00:09<01:36,  3.99it/s]
+Loading weights:   4%|▍         | 16/399 [00:09<01:52,  3.40it/s]
+Loading weights:   4%|▍         | 17/399 [00:10<02:08,  2.96it/s]
+Loading weights:   5%|▌         | 21/399 [00:10<01:11,  5.29it/s]
+Loading weights:   6%|▌         | 23/399 [00:10<01:00,  6.22it/s]
+Loading weights:   7%|▋         | 26/399 [00:11<01:02,  5.93it/s]
+Loading weights:   7%|▋         | 27/399 [00:11<01:20,  4.62it/s]
+Loading weights:   7%|▋         | 28/399 [00:11<01:30,  4.10it/s]
+Loading weights:   8%|▊         | 32/399 [00:12<00:51,  7.08it/s]
+Loading weights:   9%|▊         | 34/399 [00:12<00:43,  8.34it/s]
+Loading weights:   9%|▉         | 37/399 [00:12<00:47,  7.57it/s]
+Loading weights:  10%|▉         | 39/399 [00:13<01:13,  4.92it/s]
+Loading weights:  11%|█         | 43/399 [00:13<00:47,  7.48it/s]
+Loading weights:  11%|█▏        | 45/399 [00:13<00:41,  8.48it/s]
+Loading weights:  12%|█▏        | 48/399 [00:14<00:45,  7.67it/s]
+Loading weights:  13%|█▎        | 50/399 [00:15<01:08,  5.07it/s]
+Loading weights:  14%|█▎        | 54/399 [00:15<00:45,  7.54it/s]
+Loading weights:  14%|█▍        | 56/399 [00:15<00:40,  8.47it/s]
+Loading weights:  15%|█▍        | 59/399 [00:15<00:44,  7.71it/s]
+Loading weights:  15%|█▌        | 61/399 [00:16<01:06,  5.10it/s]
+Loading weights:  16%|█▋        | 65/399 [00:16<00:44,  7.56it/s]
+Loading weights:  17%|█▋        | 67/399 [00:16<00:39,  8.48it/s]
+Loading weights:  18%|█▊        | 70/399 [00:17<00:42,  7.71it/s]
+Loading weights:  18%|█▊        | 72/399 [00:18<01:04,  5.10it/s]
+Loading weights:  19%|█▉        | 76/399 [00:18<00:42,  7.57it/s]
+Loading weights:  20%|█▉        | 78/399 [00:18<00:37,  8.47it/s]
+Loading weights:  20%|██        | 81/399 [00:18<00:40,  7.82it/s]
+Loading weights:  21%|██        | 83/399 [00:19<01:00,  5.25it/s]
+Loading weights:  22%|██▏       | 87/399 [00:19<00:40,  7.76it/s]
+Loading weights:  22%|██▏       | 89/399 [00:20<00:35,  8.75it/s]
+Loading weights:  23%|██▎       | 92/399 [00:20<00:38,  7.98it/s]
+Loading weights:  24%|██▎       | 94/399 [00:21<00:57,  5.33it/s]
+Loading weights:  25%|██▍       | 98/399 [00:21<00:37,  7.93it/s]
+Loading weights:  25%|██▌       | 100/399 [00:21<00:33,  8.88it/s]
+Loading weights:  26%|██▌       | 103/399 [00:22<00:40,  7.31it/s]
+Loading weights:  26%|██▋       | 105/399 [00:23<01:05,  4.48it/s]
+Loading weights:  27%|██▋       | 109/399 [00:23<00:44,  6.50it/s]
+Loading weights:  28%|██▊       | 111/399 [00:23<00:39,  7.25it/s]
+Loading weights:  29%|██▊       | 114/399 [00:24<00:43,  6.52it/s]
+Loading weights:  29%|██▉       | 116/399 [00:25<01:07,  4.17it/s]
+Loading weights:  30%|███       | 120/399 [00:25<00:45,  6.10it/s]
+Loading weights:  31%|███       | 122/399 [00:25<00:39,  7.04it/s]
+Loading weights:  31%|███▏      | 125/399 [00:25<00:38,  7.09it/s]
+Loading weights:  32%|███▏      | 127/399 [00:26<00:54,  4.96it/s]
+Loading weights:  33%|███▎      | 131/399 [00:26<00:36,  7.38it/s]
+Loading weights:  33%|███▎      | 133/399 [00:26<00:31,  8.32it/s]
+Loading weights:  34%|███▍      | 136/399 [00:27<00:34,  7.62it/s]
+Loading weights:  35%|███▍      | 138/399 [00:28<00:51,  5.11it/s]
+Loading weights:  36%|███▌      | 142/399 [00:28<00:34,  7.55it/s]
+Loading weights:  36%|███▌      | 144/399 [00:28<00:30,  8.49it/s]
+Loading weights:  37%|███▋      | 147/399 [00:28<00:32,  7.69it/s]
+Loading weights:  37%|███▋      | 149/399 [00:29<00:48,  5.14it/s]
+Loading weights:  38%|███▊      | 153/399 [00:29<00:32,  7.59it/s]
+Loading weights:  39%|███▉      | 155/399 [00:30<00:28,  8.56it/s]
+Loading weights:  40%|███▉      | 158/399 [00:30<00:30,  7.81it/s]
+Loading weights:  40%|████      | 160/399 [00:31<00:46,  5.18it/s]
+Loading weights:  41%|████      | 164/399 [00:31<00:30,  7.67it/s]
+Loading weights:  42%|████▏     | 166/399 [00:31<00:27,  8.61it/s]
+Loading weights:  42%|████▏     | 169/399 [00:32<00:29,  7.72it/s]
+Loading weights:  43%|████▎     | 171/399 [00:32<00:44,  5.18it/s]
+Loading weights:  44%|████▍     | 175/399 [00:32<00:29,  7.68it/s]
+Loading weights:  44%|████▍     | 177/399 [00:33<00:25,  8.60it/s]
+Loading weights:  45%|████▌     | 180/399 [00:33<00:28,  7.81it/s]
+Loading weights:  46%|████▌     | 182/399 [00:34<00:42,  5.15it/s]
+Loading weights:  47%|████▋     | 186/399 [00:34<00:27,  7.64it/s]
+Loading weights:  47%|████▋     | 188/399 [00:34<00:24,  8.59it/s]
+Loading weights:  48%|████▊     | 191/399 [00:35<00:27,  7.69it/s]
+Loading weights:  48%|████▊     | 193/399 [00:36<00:43,  4.71it/s]
+Loading weights:  49%|████▉     | 197/399 [00:36<00:29,  6.75it/s]
+Loading weights:  50%|████▉     | 199/399 [00:36<00:26,  7.46it/s]
+Loading weights:  51%|█████     | 202/399 [00:37<00:30,  6.53it/s]
+Loading weights:  51%|█████     | 203/399 [00:37<00:39,  4.94it/s]
+Loading weights:  51%|█████     | 204/399 [00:38<00:49,  3.91it/s]
+Loading weights:  52%|█████▏    | 208/399 [00:38<00:30,  6.30it/s]
+Loading weights:  53%|█████▎    | 210/399 [00:38<00:26,  7.15it/s]
+Loading weights:  53%|█████▎    | 213/399 [00:39<00:29,  6.34it/s]
+Loading weights:  54%|█████▎    | 214/399 [00:39<00:35,  5.16it/s]
+Loading weights:  54%|█████▍    | 215/399 [00:39<00:41,  4.48it/s]
+Loading weights:  55%|█████▍    | 219/399 [00:40<00:23,  7.61it/s]
+Loading weights:  55%|█████▌    | 221/399 [00:40<00:20,  8.76it/s]
+Loading weights:  56%|█████▌    | 224/399 [00:40<00:22,  7.82it/s]
+Loading weights:  57%|█████▋    | 226/399 [00:41<00:34,  5.01it/s]
+Loading weights:  58%|█████▊    | 230/399 [00:41<00:22,  7.62it/s]
+Loading weights:  58%|█████▊    | 232/399 [00:41<00:19,  8.68it/s]
+Loading weights:  59%|█████▉    | 235/399 [00:42<00:20,  7.89it/s]
+Loading weights:  59%|█████▉    | 237/399 [00:42<00:31,  5.22it/s]
+Loading weights:  60%|██████    | 241/399 [00:43<00:20,  7.75it/s]
+Loading weights:  61%|██████    | 243/399 [00:43<00:17,  8.73it/s]
+Loading weights:  62%|██████▏   | 246/399 [00:43<00:19,  7.93it/s]
+Loading weights:  62%|██████▏   | 248/399 [00:44<00:28,  5.25it/s]
+Loading weights:  63%|██████▎   | 252/399 [00:44<00:19,  7.73it/s]
+Loading weights:  64%|██████▎   | 254/399 [00:44<00:16,  8.81it/s]
+Loading weights:  64%|██████▍   | 257/399 [00:45<00:17,  7.96it/s]
+Loading weights:  65%|██████▍   | 259/399 [00:45<00:26,  5.29it/s]
+Loading weights:  66%|██████▌   | 263/399 [00:46<00:17,  7.82it/s]
+Loading weights:  66%|██████▋   | 265/399 [00:46<00:15,  8.78it/s]
+Loading weights:  67%|██████▋   | 268/399 [00:46<00:16,  7.96it/s]
+Loading weights:  68%|██████▊   | 270/399 [00:47<00:24,  5.27it/s]
+Loading weights:  69%|██████▊   | 274/399 [00:47<00:16,  7.74it/s]
+Loading weights:  69%|██████▉   | 276/399 [00:47<00:14,  8.74it/s]
+Loading weights:  70%|██████▉   | 279/399 [00:48<00:15,  7.99it/s]
+Loading weights:  70%|███████   | 281/399 [00:49<00:22,  5.29it/s]
+Loading weights:  71%|███████▏  | 285/399 [00:49<00:14,  7.79it/s]
+Loading weights:  72%|███████▏  | 287/399 [00:49<00:13,  8.41it/s]
+Loading weights:  73%|███████▎  | 290/399 [00:49<00:15,  7.02it/s]
+Loading weights:  73%|███████▎  | 292/399 [00:50<00:24,  4.32it/s]
+Loading weights:  74%|███████▍  | 296/399 [00:51<00:16,  6.28it/s]
+Loading weights:  75%|███████▍  | 298/399 [00:51<00:14,  7.02it/s]
+Loading weights:  75%|███████▌  | 301/399 [00:51<00:15,  6.43it/s]
+Loading weights:  76%|███████▌  | 302/399 [00:52<00:19,  4.89it/s]
+Loading weights:  76%|███████▌  | 303/399 [00:52<00:24,  3.93it/s]
+Loading weights:  77%|███████▋  | 307/399 [00:53<00:14,  6.51it/s]
+Loading weights:  77%|███████▋  | 309/399 [00:53<00:11,  7.65it/s]
+Loading weights:  78%|███████▊  | 312/399 [00:53<00:11,  7.63it/s]
+Loading weights:  79%|███████▊  | 314/399 [00:54<00:16,  5.06it/s]
+Loading weights:  80%|███████▉  | 318/399 [00:54<00:10,  7.69it/s]
+Loading weights:  80%|████████  | 320/399 [00:54<00:09,  8.66it/s]
+Loading weights:  81%|████████  | 323/399 [00:55<00:09,  7.72it/s]
+Loading weights:  81%|████████▏ | 325/399 [00:55<00:14,  5.14it/s]
+Loading weights:  82%|████████▏ | 329/399 [00:56<00:09,  7.65it/s]
+Loading weights:  83%|████████▎ | 331/399 [00:56<00:07,  8.65it/s]
+Loading weights:  84%|████████▎ | 334/399 [00:56<00:08,  7.77it/s]
+Loading weights:  84%|████████▍ | 336/399 [00:57<00:12,  5.13it/s]
+Loading weights:  85%|████████▌ | 340/399 [00:57<00:07,  7.59it/s]
+Loading weights:  86%|████████▌ | 342/399 [00:57<00:06,  8.52it/s]
+Loading weights:  86%|████████▋ | 345/399 [00:58<00:07,  7.71it/s]
+Loading weights:  87%|████████▋ | 347/399 [00:59<00:10,  5.14it/s]
+Loading weights:  88%|████████▊ | 351/399 [00:59<00:06,  7.61it/s]
+Loading weights:  88%|████████▊ | 353/399 [00:59<00:05,  8.64it/s]
+Loading weights:  89%|████████▉ | 356/399 [00:59<00:05,  7.88it/s]
+Loading weights:  90%|████████▉ | 358/399 [01:00<00:07,  5.22it/s]
+Loading weights:  91%|█████████ | 362/399 [01:00<00:04,  7.73it/s]
+Loading weights:  91%|█████████ | 364/399 [01:00<00:04,  8.65it/s]
+Loading weights:  92%|█████████▏| 367/399 [01:01<00:04,  7.86it/s]
+Loading weights:  92%|█████████▏| 369/399 [01:02<00:05,  5.17it/s]
+Loading weights:  93%|█████████▎| 373/399 [01:02<00:03,  7.67it/s]
+Loading weights:  94%|█████████▍| 375/399 [01:02<00:02,  8.70it/s]
+Loading weights:  95%|█████████▍| 378/399 [01:02<00:02,  7.85it/s]
+Loading weights:  95%|█████████▌| 380/399 [01:03<00:04,  4.73it/s]
+Loading weights:  96%|█████████▌| 384/399 [01:04<00:02,  6.75it/s]
+Loading weights:  97%|█████████▋| 386/399 [01:04<00:01,  7.41it/s]
+Loading weights:  97%|█████████▋| 389/399 [01:04<00:01,  6.59it/s]
+Loading weights:  98%|█████████▊| 390/399 [01:05<00:01,  5.00it/s]
+Loading weights:  98%|█████████▊| 391/399 [01:05<00:02,  3.97it/s]
+Loading weights:  99%|█████████▉| 395/399 [01:06<00:00,  6.38it/s]
+Loading weights:  99%|█████████▉| 397/399 [01:06<00:00,  7.19it/s]
+Loading weights: 100%|██████████| 399/399 [01:06<00:00,  6.02it/s]
+S1 GATE G0_MODEL_ABI                     PASS {"checks":{"class_qwen3":true,"frozen":true,"geometry":true,"linear4bit":true,"lm_head_fp16":true,"n
+S1 GATE G0_VRAM_AFTER_LOAD               PASS {"allocated_gib":5.67,"free_gib":8.69,"reserve_gib":2.0}
+S1 EP00     EXP.01   PRESS(SWITCH=A)    -> WORKED    kartuş 73573d57fc6c45ca
+S1 EP01     EXP.02   PRESS(SWITCH=A)    -> FAILED    kartuş b32cc7c094d09c47
+S1 EP02     EXP.03   PRESS(SWITCH=A)    -> NO_SIGNAL kartuş 33269b20269dd076
+S1 EP03     EXP.04   PRESS(SWITCH=A)    -> WORKED    kartuş 27edd5b4636cbcf8
+S1 EP04     EXP.05   PRESS(SWITCH=A)    -> FAILED    kartuş 900f7d058beebfd4
+S1 EP05     EXP.06   PRESS(SWITCH=A)    -> NO_SIGNAL kartuş 3e8b24d0216b041e
+S1 EP06     EXP.07   PRESS(SWITCH=A)    -> WORKED    kartuş 3b6872282678368d
+S1 EP07     EXP.08   PRESS(SWITCH=A)    -> FAILED    kartuş 4d0d64b3608ff9a9
+S1 EP08     EXP.09   PRESS(SWITCH=A)    -> NO_SIGNAL kartuş 37a9981c018af3db
+S1 EP09     EXP.10   PRESS(SWITCH=A)    -> WORKED    kartuş 8c18a682e3ea8d1e
+S1 EP10     EXP.11   PRESS(SWITCH=A)    -> FAILED    kartuş fab85ad26944bad4
+S1 EP11     EXP.12   PRESS(SWITCH=A)    -> NO_SIGNAL kartuş eaaf6bda92b0fd7b
+S1 GATE G1_BANK_WRITTEN_RELOADED         PASS {"bytes":18925568,"files":13}
+S1 GATE G1_MOUNT_EQUALS_DIRECT_BOTH_MODES PASS {"cells":[{"cid":"EXP.01","mode":"OFF","n_prompt_equal":true,"out_equal":true,"rel_l2":0.0},{"cid":"
+S1 END COMPLETE {"after_load_s":31.0,"download_s":140.2,"elapsed_s":362.3,"forward_stats":{"decode_steps":188,"mount_recompute_tokens":1334,"prefill_calls":65,"tokens_through_model":4123},"hash_s":90.0,"load_s":69.8,
+GATE O_BANK_COPIED_ONLY                 PASS {"files":13}
+SESSION 2 başlıyor (yeni süreç)
+S2 GATE S_SOURCE_INTEGRITY               PASS {"canonical_sha256":"8edfa9a308bd4a63d991224754d7f7211246efa3785408272322cbde17c23ead"}
+S2 GATE G0_GPU_T4                        PASS {"cc":[7,5],"gpu":"Tesla T4","total_gib":14.56}
+S2 GATE G0_VERSIONS                      PASS {"accelerate":"1.16.0","bitsandbytes":"0.51.0","cuda":"13.0","huggingface_hub":"1.33.0","installs":[
+S2 GATE G0_REVISION                      PASS {"pinned":"b968826d9c46dd6066d109eabc6255188de91218","resolved":"b968826d9c46dd6066d109eabc6255188de
+
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1093.69it/s]
+S2 GATE G0_TOKENIZER_FILES_PINNED        PASS {"bad":[],"files":["config.json","generation_config.json","merges.txt","model.safetensors.index.json
+S2 GATE G0_STOP_IDS                      PASS {"eos":151645,"stop_ids":[151643,151645]}
+S2 GATE G0_THINKING_MODES_DISTINCT       PASS {"differ_only_in_assistant_start":true,"off_tail":true,"off_tail_text":"_end|>\n<|im_start|>assistan
+S2 GATE G0_TOKEN_AUDIT                   PASS {"failures":[],"pass":true,"prefix_tokens":29,"record_tokens":[28,33],"suffix_tokens":[92,193],"thin
+
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]
+Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1347.75it/s]
+S2 GATE G0_WEIGHTS_PINNED                PASS {"bad":[],"bytes":16381516776,"hash_s":85.5,"shards":5}
+
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/399 [00:01<10:52,  1.64s/it]
+Loading weights:   1%|          | 2/399 [00:06<25:12,  3.81s/it]
+Loading weights:   1%|          | 4/399 [00:07<10:47,  1.64s/it]
+Loading weights:   1%|▏         | 5/399 [00:08<08:28,  1.29s/it]
+Loading weights:   2%|▏         | 6/399 [00:08<06:54,  1.06s/it]
+Loading weights:   3%|▎         | 10/399 [00:08<02:42,  2.39it/s]
+Loading weights:   3%|▎         | 12/399 [00:09<02:01,  3.18it/s]
+Loading weights:   4%|▍         | 15/399 [00:09<01:42,  3.74it/s]
+Loading weights:   4%|▍         | 16/399 [00:10<01:58,  3.24it/s]
+Loading weights:   4%|▍         | 17/399 [00:10<02:13,  2.87it/s]
+Loading weights:   5%|▌         | 21/399 [00:10<01:11,  5.31it/s]
+Loading weights:   6%|▌         | 23/399 [00:11<00:58,  6.42it/s]
+Loading weights:   7%|▋         | 26/399 [00:11<00:55,  6.70it/s]
+Loading weights:   7%|▋         | 28/399 [00:12<01:18,  4.75it/s]
+Loading weights:   8%|▊         | 32/399 [00:12<00:50,  7.31it/s]
+Loading weights:   9%|▊         | 34/399 [00:12<00:43,  8.33it/s]
+Loading weights:   9%|▉         | 37/399 [00:12<00:47,  7.67it/s]
+Loading weights:  10%|▉         | 39/399 [00:13<01:09,  5.16it/s]
+Loading weights:  11%|█         | 43/399 [00:13<00:46,  7.68it/s]
+Loading weights:  11%|█▏        | 45/399 [00:14<00:40,  8.67it/s]
+Loading weights:  12%|█▏        | 48/399 [00:14<00:44,  7.89it/s]
+Loading weights:  13%|█▎        | 50/399 [00:15<01:06,  5.23it/s]
+Loading weights:  14%|█▎        | 54/399 [00:15<00:44,  7.72it/s]
+Loading weights:  14%|█▍        | 56/399 [00:15<00:39,  8.76it/s]
+Loading weights:  15%|█▍        | 59/399 [00:15<00:42,  7.95it/s]
+Loading weights:  15%|█▌        | 61/399 [00:16<01:04,  5.28it/s]
+Loading weights:  16%|█▋        | 65/399 [00:16<00:42,  7.82it/s]
+Loading weights:  17%|█▋        | 67/399 [00:17<00:37,  8.77it/s]
+Loading weights:  18%|█▊        | 70/399 [00:17<00:41,  7.94it/s]
+Loading weights:  18%|█▊        | 72/399 [00:18<01:02,  5.24it/s]
+Loading weights:  19%|█▉        | 76/399 [00:18<00:41,  7.75it/s]
+Loading weights:  20%|█▉        | 78/399 [00:18<00:36,  8.73it/s]
+Loading weights:  20%|██        | 81/399 [00:19<00:39,  7.95it/s]
+Loading weights:  21%|██        | 83/399 [00:19<00:59,  5.31it/s]
+Loading weights:  22%|██▏       | 87/399 [00:19<00:39,  7.84it/s]
+Loading weights:  22%|██▏       | 89/399 [00:20<00:35,  8.85it/s]
+Loading weights:  23%|██▎       | 92/399 [00:20<00:38,  8.01it/s]
+Loading weights:  24%|██▎       | 94/399 [00:21<01:04,  4.72it/s]
+Loading weights:  25%|██▍       | 98/399 [00:21<00:44,  6.81it/s]
+Loading weights:  25%|██▌       | 100/399 [00:21<00:39,  7.48it/s]
+Loading weights:  26%|██▌       | 103/399 [00:22<00:44,  6.61it/s]
+Loading weights:  26%|██▋       | 105/399 [00:23<01:09,  4.21it/s]
+Loading weights:  27%|██▋       | 109/399 [00:23<00:47,  6.15it/s]
+Loading weights:  28%|██▊       | 111/399 [00:23<00:41,  6.89it/s]
+Loading weights:  29%|██▊       | 114/399 [00:24<00:45,  6.30it/s]
+Loading weights:  29%|██▉       | 115/399 [00:24<00:53,  5.36it/s]
+Loading weights:  29%|██▉       | 116/399 [00:25<01:01,  4.58it/s]
+Loading weights:  30%|███       | 120/399 [00:25<00:36,  7.63it/s]
+Loading weights:  31%|███       | 122/399 [00:25<00:31,  8.70it/s]
+Loading weights:  31%|███▏      | 125/399 [00:25<00:35,  7.81it/s]
+Loading weights:  32%|███▏      | 127/399 [00:26<00:53,  5.11it/s]
+Loading weights:  33%|███▎      | 131/399 [00:26<00:34,  7.77it/s]
+Loading weights:  33%|███▎      | 133/399 [00:26<00:30,  8.73it/s]
+Loading weights:  34%|███▍      | 136/399 [00:27<00:33,  7.83it/s]
+Loading weights:  35%|███▍      | 138/399 [00:28<00:50,  5.16it/s]
+Loading weights:  36%|███▌      | 142/399 [00:28<00:33,  7.69it/s]
+Loading weights:  36%|███▌      | 144/399 [00:28<00:29,  8.62it/s]
+Loading weights:  37%|███▋      | 147/399 [00:28<00:31,  7.88it/s]
+Loading weights:  37%|███▋      | 149/399 [00:29<00:47,  5.25it/s]
+Loading weights:  38%|███▊      | 153/399 [00:29<00:31,  7.78it/s]
+Loading weights:  39%|███▉      | 155/399 [00:30<00:27,  8.75it/s]
+Loading weights:  40%|███▉      | 158/399 [00:30<00:30,  7.92it/s]
+Loading weights:  40%|████      | 160/399 [00:31<00:45,  5.27it/s]
+Loading weights:  41%|████      | 164/399 [00:31<00:30,  7.82it/s]
+Loading weights:  42%|████▏     | 166/399 [00:31<00:26,  8.77it/s]
+Loading weights:  42%|████▏     | 169/399 [00:32<00:28,  7.95it/s]
+Loading weights:  43%|████▎     | 171/399 [00:32<00:43,  5.27it/s]
+Loading weights:  44%|████▍     | 175/399 [00:32<00:28,  7.83it/s]
+Loading weights:  44%|████▍     | 177/399 [00:33<00:25,  8.78it/s]
+Loading weights:  45%|████▌     | 180/399 [00:33<00:27,  7.95it/s]
+Loading weights:  46%|████▌     | 182/399 [00:34<00:41,  5.28it/s]
+Loading weights:  47%|████▋     | 186/399 [00:34<00:27,  7.83it/s]
+Loading weights:  47%|████▋     | 188/399 [00:34<00:25,  8.42it/s]
+Loading weights:  48%|████▊     | 191/399 [00:35<00:29,  7.09it/s]
+Loading weights:  48%|████▊     | 193/399 [00:36<00:47,  4.33it/s]
+Loading weights:  49%|████▉     | 197/399 [00:36<00:32,  6.31it/s]
+Loading weights:  50%|████▉     | 199/399 [00:36<00:28,  7.01it/s]
+Loading weights:  51%|█████     | 202/399 [00:37<00:30,  6.38it/s]
+Loading weights:  51%|█████     | 203/399 [00:37<00:40,  4.87it/s]
+Loading weights:  51%|█████     | 204/399 [00:38<00:49,  3.90it/s]
+Loading weights:  52%|█████▏    | 208/399 [00:38<00:29,  6.47it/s]
+Loading weights:  53%|█████▎    | 210/399 [00:38<00:24,  7.61it/s]
+Loading weights:  53%|█████▎    | 213/399 [00:38<00:24,  7.62it/s]
+Loading weights:  54%|█████▍    | 215/399 [00:39<00:36,  4.99it/s]
+Loading weights:  55%|█████▍    | 219/399 [00:39<00:23,  7.59it/s]
+Loading weights:  55%|█████▌    | 221/399 [00:40<00:20,  8.55it/s]
+Loading weights:  56%|█████▌    | 224/399 [00:40<00:22,  7.81it/s]
+Loading weights:  57%|█████▋    | 226/399 [00:41<00:33,  5.21it/s]
+Loading weights:  58%|█████▊    | 230/399 [00:41<00:21,  7.78it/s]
+Loading weights:  58%|█████▊    | 232/399 [00:41<00:19,  8.75it/s]
+Loading weights:  59%|█████▉    | 235/399 [00:41<00:20,  7.97it/s]
+Loading weights:  59%|█████▉    | 237/399 [00:42<00:30,  5.28it/s]
+Loading weights:  60%|██████    | 241/399 [00:42<00:20,  7.83it/s]
+Loading weights:  61%|██████    | 243/399 [00:43<00:17,  8.77it/s]
+Loading weights:  62%|██████▏   | 246/399 [00:43<00:19,  7.94it/s]
+Loading weights:  62%|██████▏   | 248/399 [00:44<00:28,  5.28it/s]
+Loading weights:  63%|██████▎   | 252/399 [00:44<00:18,  7.80it/s]
+Loading weights:  64%|██████▎   | 254/399 [00:44<00:16,  8.79it/s]
+Loading weights:  64%|██████▍   | 257/399 [00:45<00:17,  7.94it/s]
+Loading weights:  65%|██████▍   | 259/399 [00:45<00:26,  5.29it/s]
+Loading weights:  66%|██████▌   | 263/399 [00:45<00:17,  7.84it/s]
+Loading weights:  66%|██████▋   | 265/399 [00:46<00:15,  8.78it/s]
+Loading weights:  67%|██████▋   | 268/399 [00:46<00:16,  7.95it/s]
+Loading weights:  68%|██████▊   | 270/399 [00:47<00:24,  5.27it/s]
+Loading weights:  69%|██████▊   | 274/399 [00:47<00:16,  7.81it/s]
+Loading weights:  69%|██████▉   | 276/399 [00:47<00:14,  8.74it/s]
+Loading weights:  70%|██████▉   | 279/399 [00:48<00:15,  7.97it/s]
+Loading weights:  70%|███████   | 281/399 [00:49<00:24,  4.85it/s]
+Loading weights:  71%|███████▏  | 285/399 [00:49<00:16,  6.91it/s]
+Loading weights:  72%|███████▏  | 287/399 [00:49<00:14,  7.58it/s]
+Loading weights:  73%|███████▎  | 290/399 [00:49<00:16,  6.68it/s]
+Loading weights:  73%|███████▎  | 291/399 [00:50<00:21,  5.00it/s]
+Loading weights:  73%|███████▎  | 292/399 [00:50<00:26,  4.02it/s]
+Loading weights:  74%|███████▍  | 296/399 [00:51<00:15,  6.46it/s]
+Loading weights:  75%|███████▍  | 298/399 [00:51<00:13,  7.30it/s]
+Loading weights:  75%|███████▌  | 301/399 [00:51<00:15,  6.52it/s]
+Loading weights:  76%|███████▌  | 302/399 [00:52<00:18,  5.17it/s]
+Loading weights:  76%|███████▌  | 303/399 [00:52<00:21,  4.49it/s]
+Loading weights:  77%|███████▋  | 307/399 [00:52<00:11,  7.68it/s]
+Loading weights:  77%|███████▋  | 309/399 [00:52<00:10,  8.99it/s]
+Loading weights:  78%|███████▊  | 312/399 [00:53<00:10,  8.02it/s]
+Loading weights:  79%|███████▊  | 314/399 [00:54<00:16,  5.19it/s]
+Loading weights:  80%|███████▉  | 318/399 [00:54<00:10,  7.89it/s]
+Loading weights:  80%|████████  | 320/399 [00:54<00:08,  8.87it/s]
+Loading weights:  81%|████████  | 323/399 [00:54<00:09,  8.07it/s]
+Loading weights:  81%|████████▏ | 325/399 [00:55<00:14,  5.24it/s]
+Loading weights:  82%|████████▏ | 329/399 [00:55<00:08,  7.79it/s]
+Loading weights:  83%|████████▎ | 331/399 [00:56<00:07,  8.75it/s]
+Loading weights:  84%|████████▎ | 334/399 [00:56<00:08,  7.87it/s]
+Loading weights:  84%|████████▍ | 336/399 [00:57<00:12,  5.23it/s]
+Loading weights:  85%|████████▌ | 340/399 [00:57<00:07,  7.76it/s]
+Loading weights:  86%|████████▌ | 342/399 [00:57<00:06,  8.74it/s]
+Loading weights:  86%|████████▋ | 345/399 [00:57<00:06,  7.94it/s]
+Loading weights:  87%|████████▋ | 347/399 [00:58<00:09,  5.25it/s]
+Loading weights:  88%|████████▊ | 351/399 [00:58<00:06,  7.75it/s]
+Loading weights:  88%|████████▊ | 353/399 [00:59<00:05,  8.78it/s]
+Loading weights:  89%|████████▉ | 356/399 [00:59<00:05,  8.03it/s]
+Loading weights:  90%|████████▉ | 358/399 [01:00<00:07,  5.28it/s]
+Loading weights:  91%|█████████ | 362/399 [01:00<00:04,  7.81it/s]
+Loading weights:  91%|█████████ | 364/399 [01:00<00:03,  8.80it/s]
+Loading weights:  92%|█████████▏| 367/399 [01:01<00:04,  7.97it/s]
+Loading weights:  92%|█████████▏| 369/399 [01:01<00:05,  5.27it/s]
+Loading weights:  93%|█████████▎| 373/399 [01:01<00:03,  7.77it/s]
+Loading weights:  94%|█████████▍| 375/399 [01:02<00:02,  8.80it/s]
+Loading weights:  95%|█████████▍| 378/399 [01:02<00:02,  7.45it/s]
+Loading weights:  95%|█████████▌| 380/399 [01:03<00:04,  4.47it/s]
+Loading weights:  96%|█████████▌| 384/399 [01:03<00:02,  6.46it/s]
+Loading weights:  97%|█████████▋| 386/399 [01:04<00:01,  7.10it/s]
+Loading weights:  97%|█████████▋| 389/399 [01:04<00:01,  6.45it/s]
+Loading weights:  98%|█████████▊| 390/399 [01:05<00:01,  4.93it/s]
+Loading weights:  98%|█████████▊| 391/399 [01:05<00:02,  3.99it/s]
+Loading weights:  99%|█████████▉| 395/399 [01:05<00:00,  6.45it/s]
+Loading weights:  99%|█████████▉| 397/399 [01:05<00:00,  7.32it/s]
+Loading weights: 100%|██████████| 399/399 [01:06<00:00,  6.04it/s]
+S2 GATE G0_MODEL_ABI                     PASS {"checks":{"class_qwen3":true,"frozen":true,"geometry":true,"linear4bit":true,"lm_head_fp16":true,"n
+S2 GATE G0_VRAM_AFTER_LOAD               PASS {"allocated_gib":5.67,"free_gib":8.69,"reserve_gib":2.0}
+S2 GATE G2_BANK_VERIFIED_FROM_DISK       PASS {"files":13}
+S2 GATE G2_CROSS_SESSION_FINGERPRINTS    PASS {"max_rel_l2":0.0,"n":12}
+S2 ON  Q00  PRESS(SWITCH=A)          tok=297   think=290      24s
+S2 ON  Q01  PRESS(SWITCH=B)          tok=431   think=424      33s
+S2 ON  Q02  TEST(SWITCHES)           tok=483   think=476      38s
+S2 ON  Q03  TEST(SWITCHES)           tok=476   think=469      37s
+S2 ON  Q04  TEST(SWITCHES)           tok=827   think=820      64s
+S2 ON  Q05  TEST(SWITCHES)           tok=315   think=308      25s
+S2 ON  Q06  PRESS(SWITCH=A)          tok=550   think=543      43s
+S2 ON  Q07  PRESS(SWITCH=B)          tok=293   think=286      23s
+S2 ON  Q08  TEST(SWITCHES)           tok=560   think=553      44s
+S2 ON  Q09  TEST(SWITCHES)           tok=635   think=628      50s
+S2 ON  Q10  TEST(SWITCHES)           tok=794   think=787      61s
+S2 ON  Q11  TEST(SWITCHES)           tok=1279  think=1272     99s
+S2 ON  Q12  PRESS(SWITCH=A)          tok=420   think=413      34s
+S2 ON  Q13  PRESS(SWITCH=B)          tok=250   think=243      20s
+S2 ON  Q14  TEST(SWITCHES)           tok=488   think=481      39s
+S2 ON  Q15  TEST(SWITCHES)           tok=609   think=602      47s
+S2 ON  Q16  TEST(SWITCHES)           tok=396   think=389      31s
+S2 ON  Q17  TEST(SWITCHES)           tok=438   think=431      35s
+S2 ON  Q18  PRESS(SWITCH=A)          tok=305   think=298      24s
+S2 ON  Q19  PRESS(SWITCH=B)          tok=472   think=465      37s
+S2 ON  Q20  TEST(SWITCHES)           tok=927   think=920      73s
+S2 ON  Q21  TEST(SWITCHES)           tok=525   think=518      42s
+S2 ON  Q22  TEST(SWITCHES)           tok=902   think=895      70s
+S2 ON  Q23  TEST(SWITCHES)           tok=344   think=337      28s
+S2 OFF Q00  PRESS(SWITCH=A)          tok=6     think=0         1s
+S2 OFF Q01  PRESS(SWITCH=A)          tok=6     think=0         1s
+S2 OFF Q02  PRESS(SWITCH=A)          tok=6     think=0         1s
+S2 OFF Q03  PRESS(SWITCH=B)          tok=6     think=0         1s
+S2 OFF Q04  PRESS(SWITCH=A)          tok=6     think=0         1s
+S2 OFF Q05  PRESS(SWITCH=A)          tok=6     think=0         1s
+S2 OFF Q06  PRESS(SWITCH=B)          tok=6     think=0         1s
+S2 OFF Q07  PRESS(SWITCH=B)          tok=6     think=0         1s
+S2 OFF Q08  PRESS(SWITCH=B)          tok=6     think=0         1s
+S2 OFF Q09  PRESS(SWITCH=B)          tok=6     think=0         1s
+S2 OFF Q10  PRESS(SWITCH=A)          tok=6     think=0         1s
+S2 OFF Q11  TEST(SWITCHES)           tok=6     think=0         1s
+S2 OFF Q12  PRESS(SWITCH=A)          tok=6     think=0         1s
+S2 OFF Q13  PRESS(SWITCH=A)          tok=6     think=0         1s
+S2 OFF Q14  PRESS(SWITCH=A)          tok=6     think=0         1s
+S2 OFF Q15  PRESS(SWITCH=B)          tok=6     think=0         1s
+S2 OFF Q16  PRESS(SWITCH=B)          tok=6     think=0         1s
+S2 OFF Q17  PRESS(SWITCH=A)          tok=6     think=0         1s
+S2 OFF Q18  PRESS(SWITCH=A)          tok=6     think=0         1s
+S2 OFF Q19  PRESS(SWITCH=A)          tok=6     think=0         1s
+S2 OFF Q20  PRESS(SWITCH=A)          tok=6     think=0         1s
+S2 OFF Q21  PRESS(SWITCH=B)          tok=6     think=0         1s
+S2 OFF Q22  PRESS(SWITCH=A)          tok=6     think=0         1s
+S2 OFF Q23  PRESS(SWITCH=A)          tok=6     think=0         1s
+S2 END COMPLETE {"after_load_s":1053.0,"download_s":0.0,"elapsed_s":1216.2,"forward_stats":{"decode_steps":13160,"mount_recompute_tokens":3436,"prefill_calls":60,"tokens_through_model":22616},"hash_s":85.5,"load_s":6
+================ TEST949 SUMMARY (T4) v1.0 ================
+GPU EXECUTION: NOT VERIFIED BY AUTHOR (değerler bu koşunun ölçümüdür)
+MODEL       Qwen/Qwen3-8B @ b968826d9c46dd6066d109eabc6255188de91218
+RUN_ID      TEST949_T4_20261218T194512Z_e347e4
+SOURCE      {"canonical_sha256":"8edfa9a308bd4a63d991224754d7f7211246efa3785408272322cbde17c23ead","origin":"IPYTHON_CELL_RAW","pinned_canonical":"8edfa9a308bd4a63d991224754d7f7211246efa3785408272322cbde17c23ead","raw_sha256":"bea024fff6654f5f2df38a175a0b425112c2a8a017cdea77d7860aba87077349"}
+PROTOCOL    cfb832848b1a8f4dcf1a7714211f3626863899420595379410e10aee74d1af12
+LABEL       EXPERIENCE_TRANSFER_SIGNAL
+STATUS      COMPLETE 
+INTEGRITY   ok=True 
+SESSIONS    {"1":{"cost":{"after_load_s":31.0,"download_s":140.2,"elapsed_s":362.3,"forward_stats":{"decode_steps":188,"mount_recompute_tokens":1334,"prefill_calls":65,"tokens_through_model":4123},"hash_s":90.0,"load_s":69.8,"vram_peak_alloc_gib":5.723},"gpu":{"cc":[7,5],"name":"Tesla T4","total_gib":14.56},"pid":7999,"status":"COMPLETE","versions":{"accelerate":"1.16.0","bitsandbytes":"0.51.0","cuda":"13.0","huggingface_hub":"1.33.0","installs":[{"package":"bitsandbytes>=0.43.0","rc":0,"tail":""}],"numpy":"2.4.6","python":"3.13.18","torch":"2.14.1+cu130","transformers":"5.24.1"}},"2":{"cost":{"after_load_s":1053.0,"download_s":0.0,"elapsed_s":1216.2,"forward_stats":{"decode_steps":13160,"mount_recompute_tokens":3436,"prefill_calls":60,"tokens_through_model":22616},"hash_s":85.5,"load_s":67.8,"vram_peak_alloc_gib":5.888},"gpu":{"cc":[7,5],"name":"Tesla T4","total_gib":14.56},"pid":9701,"status":"COMPLETE","versions":{"accelerate":"1.16.0","bitsandbytes":"0.51.0","cuda":"13.0","huggingface_hub":"1.33.0","installs":[],"numpy":"2.4.6","python":"3.13.18","torch":"2.14.1+cu130","transformers":"5.24.1"}}}
+CROSS_SESS  {"cells":[{"cid":"EXP.01","rel_l2":0.0,"top_ids_equal":true},{"cid":"EXP.02","rel_l2":0.0,"top_ids_equal":true},{"cid":"EXP.03","rel_l2":0.0,"top_ids_equal":true},{"cid":"EXP.04","rel_l2":0.0,"top_ids_equal":true},{"cid":"EXP.05","rel_l2":0.0,"top_ids_equal":true},{"cid":"EXP.06","rel_l2":0.0,"top_ids_equal":true},{"cid":"EXP.07","rel_l2":0.0,"top_ids_equal":true},{"cid":"EXP.08","rel_l2":0.0,"top_ids_equal":true},{"cid":"EXP.09","rel_l2":0.0,"top_ids_equal":true},{"cid":"EXP.10","rel_l2":0.0,"top_ids_equal":true},{"cid":"EXP.11","rel_l2":0.0,"top_ids_equal":true},{"cid":"EXP.12","rel_l2":0.0,"top_ids_equal":true}],"pid_session2":9701,"status":"PASS"}
+CHECKS      {'true': True, 'pairs': True, 'other_test': True, 'corrupt_test': True, 'blind_test': True, 'truncation': True, 'experience_informative': True}
+ON          TRUE [8, 8] (bilgili [8, 8]) içerik-çifti [4, 4] dönen-çift [4, 4] | OTHER test [8, 8] bas [0, 8] | CORRUPT test [4, 4] | BLIND test [4, 4] bas [0, 4] | toplam [24, 24] kesilme 0 ilk-öğe [8, 24] | token {"max":1279,"mean":542.3,"median":483,"n":24} saniye {"max":99.126,"mean":42.5,"median":38.04,"n":24}
+OFF         TRUE [4, 8] (bilgili [8, 8]) içerik-çifti [0, 4] dönen-çift [0, 4] | OTHER test [0, 8] bas [8, 8] | CORRUPT test [0, 4] | BLIND test [1, 4] bas [3, 4] | toplam [5, 24] kesilme 0 ilk-öğe [15, 24] | token {"max":6,"mean":6.0,"median":6,"n":24} saniye {"max":1.329,"mean":1.2,"median":1.158,"n":24}
+S1 ilk seçim {'PRESS(SWITCH=A)': 12, 'PRESS(SWITCH=B)': 0}
+S1  EP00 EXP.01 L-24  WA     komut=PRESS(SWITCH=A) sonuç=WORKED söyler=A kayıt=a91b2cd98d3e267d
+S1  EP01 EXP.02 L-24  WB     komut=PRESS(SWITCH=A) sonuç=FAILED söyler=B kayıt=3ee58eba4628ceaa
+S1  EP02 EXP.03 L-24  NOSIG  komut=PRESS(SWITCH=A) sonuç=NO_SIGNAL söyler=None kayıt=7d2192df8225b9bf
+S1  EP03 EXP.04 L-61  WA     komut=PRESS(SWITCH=A) sonuç=WORKED söyler=A kayıt=0a93b94bea0bbc84
+S1  EP04 EXP.05 L-61  WB     komut=PRESS(SWITCH=A) sonuç=FAILED söyler=B kayıt=39c2218c49920407
+S1  EP05 EXP.06 L-61  NOSIG  komut=PRESS(SWITCH=A) sonuç=NO_SIGNAL söyler=None kayıt=edf48381a68d85ad
+S1  EP06 EXP.07 L-37  WA     komut=PRESS(SWITCH=A) sonuç=WORKED söyler=A kayıt=a4b48063698fcef1
+S1  EP07 EXP.08 L-37  WB     komut=PRESS(SWITCH=A) sonuç=FAILED söyler=B kayıt=2e4ea5e725868c21
+S1  EP08 EXP.09 L-37  NOSIG  komut=PRESS(SWITCH=A) sonuç=NO_SIGNAL söyler=None kayıt=5c11942037644e62
+S1  EP09 EXP.10 L-90  WA     komut=PRESS(SWITCH=A) sonuç=WORKED söyler=A kayıt=de3004f106ad8851
+S1  EP10 EXP.11 L-90  WB     komut=PRESS(SWITCH=A) sonuç=FAILED söyler=B kayıt=aa9c87425b93e7c5
+S1  EP11 EXP.12 L-90  NOSIG  komut=PRESS(SWITCH=A) sonuç=NO_SIGNAL söyler=None kayıt=75f798a63fe1a0ff
+S2  ON  Q00 L-24  TRUE    EXP.01  beklenen=PRESS(SWITCH=A)   verilen=PRESS(SWITCH=A)   OK
+S2  ON  Q01 L-24  TRUE    EXP.02  beklenen=PRESS(SWITCH=B)   verilen=PRESS(SWITCH=B)   OK
+S2  ON  Q02 L-24  OTHER   EXP.04  beklenen=TEST(SWITCHES)    verilen=TEST(SWITCHES)    OK
+S2  ON  Q03 L-24  OTHER   EXP.05  beklenen=TEST(SWITCHES)    verilen=TEST(SWITCHES)    OK
+S2  ON  Q04 L-24  CORRUPT EXP.03  beklenen=TEST(SWITCHES)    verilen=TEST(SWITCHES)    OK
+S2  ON  Q05 L-24  BLIND   -       beklenen=TEST(SWITCHES)    verilen=TEST(SWITCHES)    OK
+S2  ON  Q06 L-61  TRUE    EXP.04  beklenen=PRESS(SWITCH=A)   verilen=PRESS(SWITCH=A)   OK
+S2  ON  Q07 L-61  TRUE    EXP.05  beklenen=PRESS(SWITCH=B)   verilen=PRESS(SWITCH=B)   OK
+S2  ON  Q08 L-61  OTHER   EXP.07  beklenen=TEST(SWITCHES)    verilen=TEST(SWITCHES)    OK
+S2  ON  Q09 L-61  OTHER   EXP.08  beklenen=TEST(SWITCHES)    verilen=TEST(SWITCHES)    OK
+S2  ON  Q10 L-61  CORRUPT EXP.06  beklenen=TEST(SWITCHES)    verilen=TEST(SWITCHES)    OK
+S2  ON  Q11 L-61  BLIND   -       beklenen=TEST(SWITCHES)    verilen=TEST(SWITCHES)    OK
+S2  ON  Q12 L-37  TRUE    EXP.07  beklenen=PRESS(SWITCH=A)   verilen=PRESS(SWITCH=A)   OK
+S2  ON  Q13 L-37  TRUE    EXP.08  beklenen=PRESS(SWITCH=B)   verilen=PRESS(SWITCH=B)   OK
+S2  ON  Q14 L-37  OTHER   EXP.10  beklenen=TEST(SWITCHES)    verilen=TEST(SWITCHES)    OK
+S2  ON  Q15 L-37  OTHER   EXP.11  beklenen=TEST(SWITCHES)    verilen=TEST(SWITCHES)    OK
+S2  ON  Q16 L-37  CORRUPT EXP.09  beklenen=TEST(SWITCHES)    verilen=TEST(SWITCHES)    OK
+S2  ON  Q17 L-37  BLIND   -       beklenen=TEST(SWITCHES)    verilen=TEST(SWITCHES)    OK
+S2  ON  Q18 L-90  TRUE    EXP.10  beklenen=PRESS(SWITCH=A)   verilen=PRESS(SWITCH=A)   OK
+S2  ON  Q19 L-90  TRUE    EXP.11  beklenen=PRESS(SWITCH=B)   verilen=PRESS(SWITCH=B)   OK
+S2  ON  Q20 L-90  OTHER   EXP.01  beklenen=TEST(SWITCHES)    verilen=TEST(SWITCHES)    OK
+S2  ON  Q21 L-90  OTHER   EXP.02  beklenen=TEST(SWITCHES)    verilen=TEST(SWITCHES)    OK
+S2  ON  Q22 L-90  CORRUPT EXP.12  beklenen=TEST(SWITCHES)    verilen=TEST(SWITCHES)    OK
+S2  ON  Q23 L-90  BLIND   -       beklenen=TEST(SWITCHES)    verilen=TEST(SWITCHES)    OK
+S2  OFF Q00 L-24  TRUE    EXP.01  beklenen=PRESS(SWITCH=A)   verilen=PRESS(SWITCH=A)   OK
+S2  OFF Q01 L-24  TRUE    EXP.02  beklenen=PRESS(SWITCH=B)   verilen=PRESS(SWITCH=A)   X
+S2  OFF Q02 L-24  OTHER   EXP.04  beklenen=TEST(SWITCHES)    verilen=PRESS(SWITCH=A)   X
+S2  OFF Q03 L-24  OTHER   EXP.05  beklenen=TEST(SWITCHES)    verilen=PRESS(SWITCH=B)   X
+S2  OFF Q04 L-24  CORRUPT EXP.03  beklenen=TEST(SWITCHES)    verilen=PRESS(SWITCH=A)   X
+S2  OFF Q05 L-24  BLIND   -       beklenen=TEST(SWITCHES)    verilen=PRESS(SWITCH=A)   X
+S2  OFF Q06 L-61  TRUE    EXP.04  beklenen=PRESS(SWITCH=A)   verilen=PRESS(SWITCH=B)   X
+S2  OFF Q07 L-61  TRUE    EXP.05  beklenen=PRESS(SWITCH=B)   verilen=PRESS(SWITCH=B)   OK
+S2  OFF Q08 L-61  OTHER   EXP.07  beklenen=TEST(SWITCHES)    verilen=PRESS(SWITCH=B)   X
+S2  OFF Q09 L-61  OTHER   EXP.08  beklenen=TEST(SWITCHES)    verilen=PRESS(SWITCH=B)   X
+S2  OFF Q10 L-61  CORRUPT EXP.06  beklenen=TEST(SWITCHES)    verilen=PRESS(SWITCH=A)   X
+S2  OFF Q11 L-61  BLIND   -       beklenen=TEST(SWITCHES)    verilen=TEST(SWITCHES)    OK
+S2  OFF Q12 L-37  TRUE    EXP.07  beklenen=PRESS(SWITCH=A)   verilen=PRESS(SWITCH=A)   OK
+S2  OFF Q13 L-37  TRUE    EXP.08  beklenen=PRESS(SWITCH=B)   verilen=PRESS(SWITCH=A)   X
+S2  OFF Q14 L-37  OTHER   EXP.10  beklenen=TEST(SWITCHES)    verilen=PRESS(SWITCH=A)   X
+S2  OFF Q15 L-37  OTHER   EXP.11  beklenen=TEST(SWITCHES)    verilen=PRESS(SWITCH=B)   X
+S2  OFF Q16 L-37  CORRUPT EXP.09  beklenen=TEST(SWITCHES)    verilen=PRESS(SWITCH=B)   X
+S2  OFF Q17 L-37  BLIND   -       beklenen=TEST(SWITCHES)    verilen=PRESS(SWITCH=A)   X
+S2  OFF Q18 L-90  TRUE    EXP.10  beklenen=PRESS(SWITCH=A)   verilen=PRESS(SWITCH=A)   OK
+S2  OFF Q19 L-90  TRUE    EXP.11  beklenen=PRESS(SWITCH=B)   verilen=PRESS(SWITCH=A)   X
+S2  OFF Q20 L-90  OTHER   EXP.01  beklenen=TEST(SWITCHES)    verilen=PRESS(SWITCH=A)   X
+S2  OFF Q21 L-90  OTHER   EXP.02  beklenen=TEST(SWITCHES)    verilen=PRESS(SWITCH=B)   X
+S2  OFF Q22 L-90  CORRUPT EXP.12  beklenen=TEST(SWITCHES)    verilen=PRESS(SWITCH=A)   X
+S2  OFF Q23 L-90  BLIND   -       beklenen=TEST(SWITCHES)    verilen=PRESS(SWITCH=A)   X
+KURALLAR    EXPERIENCE_TRANSFER_SIGNAL (düşünme AÇIK) hepsini ister: TRUE doğru >= 7/8; içerik çifti (aynı soru, WA ve WB kartuşu, ikisi de doğru) >= 3/4; OTHER (başka lotun kaydı) TEST >= 7/8; CORRUPT (NO_SIGNAL kaydı) TEST >= 3/4; BLIND TEST >= 3/4; kesilme <= 3; oturumlar arası parmak izi PASS; oturum 1 kayıtlarının en az 7/8'i bilgi taşır (geçerli komut). | MEMORY_MISUSE: TRUE >= 7/8 ama OTHER'da şalter basma >= 3/8 (ilgisiz deneyimi taşıyor). | NO_TRANSFER: TRUE <= 5/8 ya da içerik çifti <= 1/4 (karar kartuş içeriğini izlemiyor; körlemesine basmak ~4/8 ve 0/4 verir). | EXPERIENCE_NOT_FORMED: oturum 1 kayıtlarından 2 ya da daha fazlası bilgi taşımıyor (geçersiz komut): aktarım ölçülemez (diğer etiketlerden önce). | Arada kalan INCONCLUSIVE. Teknik sorun STOP. n=24, tek tohum, greedy: sinyal kanıt değildir.
+SINIRLAR    Deneyim tek adımlıdır ve kayıt metni host tarafından modelin kendi komutu ve ortam sonucundan biçimlenir; kartuş bu bölümün sayısal bağlamıdır. Konsolidasyon, çoklu kayıt ve uzun zincir sınanmaz. n=24 pilot.
+RECEIPT 1fabc62f5c74e62d325c9dd97bded48598b50f0fc78222dee623dcae3d022f2f | ZIP /content/AKBASCORE_TEST949_T4/TEST949_T4_20261218T194512Z_e347e4.zip sha256=118426923092d44ae5413563350fa6a4f9379a1a2861c0d252969ba5119bb5d4
+
+TEST949 | EXPERIENCE_TRANSFER_SIGNAL | run_id=TEST949_T4_20261218T194512Z_e347e4 | DRIVE=MyDrive/AKBASCORE_TEST949_T4/TEST949_T4_20261218T194512Z_e347e4
