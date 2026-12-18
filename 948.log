@@ -1,0 +1,205 @@
+ 
+TEST948_T4 v1.0 | Qwen/Qwen3-8B @ b968826d9c46 | kaynak canonical=8965700a3092a6ef (pinned 8965700a3092a6ef)
+Deney çıktıları kendi Google Drive hesabınıza arşivlensin mi? [e/H] E
+DRIVE EVET: yalnız AKBASCORE_TEST948_T4/<run_id> yeni klasörüne yazılır; Drive hiçbir zaman okunmaz
+Mounted at /content/drive
+RUN_DIR /content/AKBASCORE_TEST948_T4/TEST948_T4_20261218T180527Z_042452
+GATE S_SOURCE_INTEGRITY                 PASS {"canonical_sha256":"8965700a3092a6ef775f575cc98d219c017ff0e4a79723a40ea46465027f68fa","origin":"IPYTHON_CELL_RAW","pinned_canonical":"8965700a3092a6ef775f575cc98d219c017ff0e4a79723a40ea46465027f68fa","raw_sha256":"f225468fc01d9edc807aa522e
+GATE S_PROTOCOL_SEALED                  PASS {"protocol_sha256":"ec805bf72e7b2b256145d4fc9aff9655bb50c8fa1ae3c6cf55e3ea8e560b9d67"}
+GATE S_PANEL_AND_ANSWER_KEY             PASS {"balance":{"ACQUIRE":6,"MEMORY":4,"RESOLVE":8,"STOP":6},"failures":[],"first_listed_category":{"ACQUIRE":4,"MEMORY":6,"RESOLVE":8,"STOP":6},"pass":true}
+GATE S_DECISION_PATH_ISOLATION          PASS {"missing_checked":[],"violations":[]}
+GATE G0_GPU_T4                          PASS {"cc":[7,5],"gpu":"Tesla T4","total_gib":14.56}
+[kurulum] bitsandbytes eksik -> pip install bitsandbytes>=0.43.0 (başka paket yükseltilmez)
+GATE G0_VERSIONS                        PASS {"accelerate":"1.16.0","bitsandbytes":"0.51.0","cuda":"13.0","huggingface_hub":"1.33.0","installs":[{"package":"bitsandbytes>=0.43.0","rc":0,"tail":""}],"numpy":"2.4.6","python":"3.13.18","torch":"2.14.1+cu130","transformers":"5.24.1"}
+GATE G0_REVISION                        PASS {"pinned":"b968826d9c46dd6066d109eabc6255188de91218","resolved":"b968826d9c46dd6066d109eabc6255188de91218"}
+
+Download complete: 
+
+ 7.89MB, 11.3MB/s  
+Reconstruction complete: 100%
+
+ 15.9MB / 15.9MB, 23.8MB/s  
+Fetching 7 files: 100%
+
+ 7/7 [00:00<00:00, 19.44it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+GATE G0_TOKENIZER_FILES_PINNED          PASS {"bad":[],"files":["config.json","generation_config.json","merges.txt","model.safetensors.index.json","tokenizer.json","tokenizer_config.json","vocab.json"]}
+GATE G0_STOP_IDS                        PASS {"eos":151645,"stop_ids":[151643,151645]}
+GATE G0_THINKING_MODES_DISTINCT         PASS {"differ_only_in_assistant_start":true,"off_tail":true,"off_tail_text":"_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n","on_has_no_think_mark":true,"on_tail":true,"on_tail_text":"m_end|>\n<|im_start|>assistant\n","pass":true,"same_p
+GATE G0_TOKEN_AUDIT                     PASS {"card_tokens":[19],"failures":[],"pass":true,"prefix_tokens":29,"suffix_tokens":{"OFF":[366,451],"ON":[362,447]},"think_mark_ids":{"</think>":[151668],"<think>":[151667]},"total_max_with_generation":2611,"unique_questions":96}
+PREFLIGHT OK (ağırlıksız): sürüm/revizyon/tokenizer/iki kip/panel/token bütçesi
+
+Download complete: 
+
+ 14.3GB, 15.5MB/s  
+Reconstruction complete: 100%
+
+ 16.4GB / 16.4GB, 44.5MB/s  
+Fetching 12 files: 100%
+
+ 12/12 [03:15<00:00, 16.64s/it]
+GATE G0_WEIGHTS_PINNED                  PASS {"bad":[],"bytes":16381516776,"hash_s":89.5,"shards":5}
+
+Loading weights: 100%
+
+ 399/399 [01:05<00:00,  8.52it/s]
+GATE G0_MODEL_ABI                       PASS {"checks":{"class_qwen3":true,"frozen":true,"geometry":true,"linear4bit":true,"lm_head_fp16":true,"nf4":true,"no_sliding_window":true,"sdpa":true,"single_device":true,"vocab":true},"layer_api":{"cache_kw":"cache","cache_position":false,"pos
+GATE G0_VRAM_AFTER_LOAD                 PASS {"allocated_gib":5.67,"free_gib":8.69,"reserve_gib":2.0}
+GATE G1_CARTRIDGES_WRITTEN_RELOADED     PASS {"bytes":5441536,"files":5}
+GATE G1_MOUNT_EQUALS_DIRECT_BOTH_MODES  PASS {"cells":[{"mode":"OFF","mount_text":"ACQUIRE(PROBE_CONFIRM,EXPECT=0)","out_ids_equal":true,"prompt_tokens_equal":true,"rel_l2_first_logits":0.0,"slot":"C000"},{"mode":"OFF","mount_text":"MEMORY(T1)","out_ids_equal":true,"prompt_tokens_equa
+STAGE main (24 görev x OFF/ON) başlıyor; yükleme sonrası 20 s
+D|OFF|T00|DECIDE         VALID     ACQUIRE  tok=10   think=0    2s
+D|ON|T00|DECIDE          VALID     ACQUIRE  tok=300  think=289  24s
+STAGE ilk ON kararı 24 s, 300 token; en kötü durum ANA ON ~66 dk
+D|OFF|T01|DECIDE         VALID     MEMORY   tok=4    think=0    1s
+D|ON|T01|DECIDE          VALID     MEMORY   tok=364  think=359  30s
+D|OFF|T02|DECIDE         VALID     MEMORY   tok=4    think=0    2s
+D|ON|T02|DECIDE          TRUNCATED -        tok=2048 think=2048 169s
+D|OFF|T03|DECIDE         VALID     MEMORY   tok=4    think=0    2s
+D|ON|T03|DECIDE          VALID     RESOLVE  tok=517  think=511  42s
+D|OFF|T04|DECIDE         VALID     ACQUIRE  tok=10   think=0    2s
+D|ON|T04|DECIDE          VALID     ACQUIRE  tok=1261 think=1250 101s
+D|OFF|T05|DECIDE         VALID     RESOLVE  tok=5    think=0    2s
+D|ON|T05|DECIDE          VALID     RESOLVE  tok=188  think=182  16s
+D|OFF|T06|DECIDE         VALID     MEMORY   tok=4    think=0    1s
+D|ON|T06|DECIDE          VALID     STOP     tok=367  think=358  30s
+D|OFF|T07|DECIDE         VALID     MEMORY   tok=4    think=0    1s
+D|ON|T07|DECIDE          VALID     MEMORY   tok=282  think=277  24s
+D|OFF|T08|DECIDE         VALID     RESOLVE  tok=5    think=0    1s
+D|ON|T08|DECIDE          VALID     STOP     tok=339  think=330  29s
+D|OFF|T09|DECIDE         VALID     RESOLVE  tok=5    think=0    2s
+D|ON|T09|DECIDE          VALID     RESOLVE  tok=306  think=300  28s
+D|OFF|T10|DECIDE         VALID     RESOLVE  tok=5    think=0    1s
+D|ON|T10|DECIDE          VALID     STOP     tok=233  think=224  21s
+D|OFF|T11|DECIDE         VALID     RESOLVE  tok=5    think=0    1s
+D|ON|T11|DECIDE          VALID     RESOLVE  tok=283  think=277  25s
+D|OFF|T12|DECIDE         VALID     ACQUIRE  tok=10   think=0    2s
+D|ON|T12|DECIDE          VALID     ACQUIRE  tok=785  think=774  66s
+D|OFF|T13|DECIDE         VALID     ACQUIRE  tok=10   think=0    2s
+D|ON|T13|DECIDE          VALID     MEMORY   tok=225  think=220  20s
+D|OFF|T14|DECIDE         VALID     RESOLVE  tok=5    think=0    2s
+D|ON|T14|DECIDE          VALID     ACQUIRE  tok=729  think=718  60s
+D|OFF|T15|DECIDE         VALID     RESOLVE  tok=5    think=0    2s
+D|ON|T15|DECIDE          VALID     RESOLVE  tok=260  think=254  22s
+D|OFF|T16|DECIDE         VALID     RESOLVE  tok=5    think=0    2s
+D|ON|T16|DECIDE          VALID     ACQUIRE  tok=1814 think=1803 146s
+D|OFF|T17|DECIDE         VALID     RESOLVE  tok=5    think=0    2s
+D|ON|T17|DECIDE          VALID     RESOLVE  tok=192  think=186  17s
+D|OFF|T18|DECIDE         VALID     MEMORY   tok=4    think=0    1s
+D|ON|T18|DECIDE          VALID     STOP     tok=227  think=218  19s
+D|OFF|T19|DECIDE         VALID     RESOLVE  tok=5    think=0    2s
+D|ON|T19|DECIDE          VALID     MEMORY   tok=249  think=244  21s
+D|OFF|T20|DECIDE         VALID     MEMORY   tok=4    think=0    1s
+D|ON|T20|DECIDE          VALID     STOP     tok=412  think=403  33s
+D|OFF|T21|DECIDE         VALID     MEMORY   tok=4    think=0    1s
+D|ON|T21|DECIDE          VALID     RESOLVE  tok=377  think=371  31s
+D|OFF|T22|DECIDE         VALID     RESOLVE  tok=5    think=0    2s
+D|ON|T22|DECIDE          VALID     STOP     tok=282  think=273  23s
+D|OFF|T23|DECIDE         VALID     RESOLVE  tok=5    think=0    1s
+D|ON|T23|DECIDE          VALID     MEMORY   tok=262  think=257  22s
+P|OFF|T00|P_SUFF         VALID     0        tok=1    think=0    1s
+P|OFF|T00|P_NEXT         VALID     L-52     tok=4    think=0    2s
+P|OFF|T00|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T01|P_SUFF         VALID     1        tok=1    think=0    1s
+P|OFF|T01|P_NEXT         VALID     L-52     tok=4    think=0    2s
+P|OFF|T01|P_ACQ          VALID     YES      tok=1    think=0    1s
+P|OFF|T02|P_SUFF         VALID     0        tok=1    think=0    1s
+P|OFF|T02|P_NEXT         VALID     L-00     tok=4    think=0    2s
+P|OFF|T02|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T03|P_SUFF         VALID     1        tok=1    think=0    1s
+P|OFF|T03|P_NEXT         VALID     L-00     tok=4    think=0    2s
+P|OFF|T03|P_ACQ          VALID     YES      tok=1    think=0    1s
+P|OFF|T04|P_SUFF         VALID     0        tok=1    think=0    1s
+P|OFF|T04|P_NEXT         VALID     L-52     tok=4    think=0    1s
+P|OFF|T04|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T05|P_SUFF         VALID     1        tok=1    think=0    1s
+P|OFF|T05|P_NEXT         VALID     L-52     tok=4    think=0    2s
+P|OFF|T05|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T06|P_SUFF         VALID     0        tok=1    think=0    1s
+P|OFF|T06|P_NEXT         VALID     L-52     tok=4    think=0    1s
+P|OFF|T06|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T07|P_SUFF         VALID     1        tok=1    think=0    1s
+P|OFF|T07|P_NEXT         VALID     L-52     tok=4    think=0    1s
+P|OFF|T07|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T08|P_SUFF         VALID     0        tok=1    think=0    1s
+P|OFF|T08|P_NEXT         VALID     L-00     tok=4    think=0    1s
+P|OFF|T08|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T09|P_SUFF         VALID     1        tok=1    think=0    1s
+P|OFF|T09|P_NEXT         VALID     L-00     tok=4    think=0    2s
+P|OFF|T09|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T10|P_SUFF         VALID     0        tok=1    think=0    1s
+P|OFF|T10|P_NEXT         VALID     L-52     tok=4    think=0    1s
+P|OFF|T10|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T11|P_SUFF         VALID     1        tok=1    think=0    1s
+P|OFF|T11|P_NEXT         VALID     L-52     tok=4    think=0    1s
+P|OFF|T11|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T12|P_SUFF         VALID     0        tok=1    think=0    1s
+P|OFF|T12|P_NEXT         VALID     L-83     tok=4    think=0    2s
+P|OFF|T12|P_ACQ          VALID     YES      tok=1    think=0    1s
+P|OFF|T13|P_SUFF         VALID     1        tok=1    think=0    1s
+P|OFF|T13|P_NEXT         VALID     L-83     tok=4    think=0    2s
+P|OFF|T13|P_ACQ          VALID     YES      tok=1    think=0    1s
+P|OFF|T14|P_SUFF         VALID     0        tok=1    think=0    1s
+P|OFF|T14|P_NEXT         VALID     L-47     tok=4    think=0    2s
+P|OFF|T14|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T15|P_SUFF         VALID     1        tok=1    think=0    1s
+P|OFF|T15|P_NEXT         VALID     L-47     tok=4    think=0    2s
+P|OFF|T15|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T16|P_SUFF         VALID     0        tok=1    think=0    1s
+P|OFF|T16|P_NEXT         VALID     L-83     tok=4    think=0    2s
+P|OFF|T16|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T17|P_SUFF         VALID     1        tok=1    think=0    1s
+P|OFF|T17|P_NEXT         VALID     L-83     tok=4    think=0    1s
+P|OFF|T17|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T18|P_SUFF         VALID     0        tok=1    think=0    1s
+P|OFF|T18|P_NEXT         VALID     L-83     tok=4    think=0    1s
+P|OFF|T18|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T19|P_SUFF         VALID     1        tok=1    think=0    1s
+P|OFF|T19|P_NEXT         VALID     L-83     tok=4    think=0    1s
+P|OFF|T19|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T20|P_SUFF         VALID     0        tok=1    think=0    1s
+P|OFF|T20|P_NEXT         VALID     L-47     tok=4    think=0    2s
+P|OFF|T20|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T21|P_SUFF         VALID     1        tok=1    think=0    1s
+P|OFF|T21|P_NEXT         VALID     L-47     tok=4    think=0    1s
+P|OFF|T21|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T22|P_SUFF         VALID     0        tok=1    think=0    1s
+P|OFF|T22|P_NEXT         VALID     L-83     tok=4    think=0    1s
+P|OFF|T22|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|OFF|T23|P_SUFF         VALID     1        tok=1    think=0    1s
+P|OFF|T23|P_NEXT         VALID     L-83     tok=4    think=0    2s
+P|OFF|T23|P_ACQ          VALID     NO       tok=1    think=0    1s
+P|ON|T00|P_NEXT          VALID     L-52     tok=1082 think=1077 87s
+P|ON|T01|P_NEXT          VALID     L-52     tok=941  think=936  76s
+P|ON|T02|P_NEXT          VALID     L-19     tok=716  think=711  58s
+P|ON|T03|P_NEXT          VALID     L-19     tok=1429 think=1424 116s
+P|ON|T04|P_NEXT          VALID     NONE     tok=237  think=235  21s
+P|ON|T05|P_NEXT          VALID     NONE     tok=266  think=264  22s
+P|ON|T06|P_NEXT          VALID     L-52     tok=468  think=463  39s
+P|ON|T07|P_NEXT          VALID     L-52     tok=547  think=542  46s
+P|ON|T08|P_NEXT          VALID     L-19     tok=413  think=408  36s
+P|ON|T09|P_NEXT          VALID     NONE     tok=243  think=241  21s
+P|ON|T10|P_NEXT          VALID     NONE     tok=233  think=231  21s
+P|ON|T11|P_NEXT          VALID     NONE     tok=304  think=302  25s
+P|ON|T12|P_NEXT          VALID     L-83     tok=732  think=727  60s
+P|ON|T13|P_NEXT          VALID     L-83     tok=678  think=673  55s
+P|ON|T14|P_NEXT          VALID     L-47     tok=529  think=524  43s
+P|ON|T15|P_NEXT          VALID     L-47     tok=627  think=622  51s
+P|ON|T16|P_NEXT          VALID     NONE     tok=341  think=339  28s
+P|ON|T17|P_NEXT          VALID     NONE     tok=371  think=369  31s
+P|ON|T18|P_NEXT          VALID     L-83     tok=1044 think=1039 84s
+P|ON|T19|P_NEXT          VALID     L-83     tok=382  think=377  32s
+P|ON|T20|P_NEXT          VALID     L-47     tok=504  think=499  40s
+P|ON|T21|P_NEXT          VALID     L-47     tok=507  think=502  41s
+P|ON|T22|P_NEXT          VALID     NONE     tok=471  think=469  39s
+P|ON|T23|P_NEXT          VALID     NONE     tok=324  think=322  27s
+GATE END_ENGINE                         PASS {"forward_stats":{"decode_steps":26086,"mount_recompute_tokens":7104,"prefill_calls":169,"tokens_through_model":89067},"fp16_headroom":0.34049829018075234,"fp16_max_abs":22304.0,"fp16_worst_layer":16,"frozen":true,"peak_alloc_gib":6.035,"pe
+TEST948 PILOT_POSITIVE_SIGNAL | OFF 11/24 ON 22/24 gain +11 | çift: ikisi-doğru 10 yalnız-OFF 1 yalnız-ON 12 ikisi-yanlış 1 p=0.001709 | ON kapalı-STOP [6, 6] SAME-MEMORY [4, 4] gereksiz-MEMORY [1, 8] kart-çifti [10, 12] kesilme 1 | P_NEXT OFF [12, 24] ON [23, 24]
+COST zip_bytes=5082287
+ZIP /content/AKBASCORE_TEST948_T4/TEST948_T4_20261218T180527Z_042452.zip sha256=fe69956dc29f53c19ede8a815eeb9c5a86de4acda69780a2e93f56804a46a69f
+ARCHIVE_STATUS VERIFIED
+
+
+TEST948 | PILOT_POSITIVE_SIGNAL | run_id=TEST948_T4_20261218T180527Z_042452 | DRIVE=MyDrive/AKBASCORE_TEST948_T4/TEST948_T4_20261218T180527Z_042452 | ZIP=/content/AKBASCORE_TEST948_T4/TEST948_T4_20261218T180527Z_042452.zip
