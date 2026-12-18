@@ -1,0 +1,57 @@
+DRA 30 v1.0  |  BAĞIMSIZ DENEY  |  Ana TEST serisinden ayrı
+Drive seçilirse yalnız bu koşunun arşivi AKBASCORE_BAGIMSIZ_DENEYLER/DRA_30 altına yazılır.
+Bu bağımsız deneyin sonuçları kendi Google Drive hesabınıza kaydedilsin mi? [e/H] E
+DRA 30 | DRA_30_BAGIMSIZ_20261218T062243Z_5e476055e3 | /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_30/DRA_30_BAGIMSIZ_20261218T062243Z_5e476055e3
+Mounted at /content/drive
+DRIVE   AÇIK | yalnızca yeni arşiv yazılacak
+GPU ('Tesla T4', 14913)
+1536 CAL | 1536 × 7 doğal karar | 16 kancasız kontrol | 8B kapalı
+SETUP   Sabit paketler ayrı klasöre kuruluyor. Colab PyTorch korunuyor.
+GPU Tesla T4 | torch 2.14.1+cu130 | transformers 4.57.6 | FP32
+MODEL Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | indirme ve SHA-256 doğrulaması
+GATE MODEL_FILES PASS | 7 dosya
+CAL 384 {'probe': 384, 'gen': 0, 'decode': 0, 'tokens': 58752, 'extra': 0}
+CAL 768 {'probe': 768, 'gen': 0, 'decode': 0, 'tokens': 110976, 'extra': 0}
+CAL 1152 {'probe': 1152, 'gen': 0, 'decode': 0, 'tokens': 169728, 'extra': 0}
+CAL 1536 {'probe': 1536, 'gen': 0, 'decode': 0, 'tokens': 221952, 'extra': 0}
+L26 CAL median fraction 0.034211677077885166
+CAL_LOCK f29cde1ff5554ffdef692ab20225d340490673d48e1db660812842de2106b835
+DRA30 96 /1536 {'probe': 1537, 'gen': 672, 'decode': 672, 'tokens': 319406, 'extra': 1}
+DRA30 192 /1536 {'probe': 1538, 'gen': 1344, 'decode': 1344, 'tokens': 417574, 'extra': 2}
+DRA30 288 /1536 {'probe': 1539, 'gen': 2016, 'decode': 2016, 'tokens': 515861, 'extra': 3}
+DRA30 384 /1536 {'probe': 1540, 'gen': 2688, 'decode': 2688, 'tokens': 614148, 'extra': 4}
+DRA30 480 /1536 {'probe': 1541, 'gen': 3360, 'decode': 3360, 'tokens': 711228, 'extra': 5}
+DRA30 576 /1536 {'probe': 1542, 'gen': 4032, 'decode': 4032, 'tokens': 808206, 'extra': 6}
+DRA30 672 /1536 {'probe': 1543, 'gen': 4704, 'decode': 4704, 'tokens': 906714, 'extra': 7}
+DRA30 768 /1536 {'probe': 1544, 'gen': 5376, 'decode': 5376, 'tokens': 1004508, 'extra': 8}
+DRA30 864 /1536 {'probe': 1545, 'gen': 6048, 'decode': 6048, 'tokens': 1102200, 'extra': 9}
+DRA30 960 /1536 {'probe': 1546, 'gen': 6720, 'decode': 6720, 'tokens': 1200232, 'extra': 10}
+DRA30 1056 /1536 {'probe': 1547, 'gen': 7392, 'decode': 7392, 'tokens': 1298638, 'extra': 11}
+DRA30 1152 /1536 {'probe': 1548, 'gen': 8064, 'decode': 8064, 'tokens': 1396670, 'extra': 12}
+DRA30 1248 /1536 {'probe': 1549, 'gen': 8736, 'decode': 8736, 'tokens': 1494821, 'extra': 13}
+DRA30 1344 /1536 {'probe': 1550, 'gen': 9408, 'decode': 9408, 'tokens': 1592870, 'extra': 14}
+DRA30 1440 /1536 {'probe': 1551, 'gen': 10080, 'decode': 10080, 'tokens': 1690681, 'extra': 15}
+DRA30 1536 /1536 {'probe': 1552, 'gen': 10752, 'decode': 10752, 'tokens': 1788713, 'extra': 16}
+PREDICTIONS_LOCKED cf219c05aba86d4def1a025d793bbf2a3dacbbf78ac4d6e57ff7258476d53588
+NORMAL {'right': 435, 'NEXT': 0, 'units': 0, 'OPEN': 15, 'same': 367, 'family_pairs': 109, 'family_same': 107, 'fixed': 0, 'broken': 0, 'invalid': 0, 'early_resolve': 80, 'wrong_memory': 136, 'bias26': 1.0195956870553073, 'bias_final': 1.1870011310915796, 'full192': 0, 'right0': 324, 'right1': 111, 'by_group': [0, 0, 0, 0, 0, 0], 'per_action': [161, 57, 54, 163]}
+XRAY NORMAL {'site': 'L22_ATTN', 'lot0': -0.02318947763356932, 'lot1': -0.03338634125868982, 'consistent': False}
+NOOP {'right': 435, 'NEXT': 0, 'units': 0, 'OPEN': 15, 'same': 367, 'family_pairs': 109, 'family_same': 107, 'fixed': 0, 'broken': 0, 'invalid': 0, 'early_resolve': 80, 'wrong_memory': 136, 'bias26': 1.0195956870553073, 'bias_final': 1.1870011310915796, 'full192': 0, 'right0': 324, 'right1': 111, 'by_group': [0, 0, 0, 0, 0, 0], 'per_action': [161, 57, 54, 163]}
+XRAY NOOP {'site': 'L22_ATTN', 'lot0': -0.02318947763356932, 'lot1': -0.03338634125868982, 'consistent': False}
+BOTH {'right': 493, 'NEXT': 1, 'units': 0, 'OPEN': 17, 'same': 350, 'family_pairs': 143, 'family_same': 138, 'fixed': 87, 'broken': 29, 'invalid': 0, 'early_resolve': 61, 'wrong_memory': 157, 'bias26': 0.9663742402004526, 'bias_final': 1.1215011678235287, 'full192': 0, 'right0': 338, 'right1': 155, 'by_group': [1, 0, 1, 0, 1, 0], 'per_action': [149, 87, 68, 189]}
+XRAY BOTH {'site': 'L23_ATTN', 'lot0': -0.022864157709227347, 'lot1': -0.015310200238260583, 'consistent': False}
+COMBO {'right': 522, 'NEXT': 7, 'units': 0, 'OPEN': 17, 'same': 329, 'family_pairs': 187, 'family_same': 178, 'fixed': 159, 'broken': 72, 'invalid': 0, 'early_resolve': 96, 'wrong_memory': 203, 'bias26': 0.8903655510074235, 'bias_final': 1.0120454576234479, 'full192': 0, 'right0': 307, 'right1': 215, 'by_group': [3, 4, 7, 0, 4, 3], 'per_action': [120, 117, 98, 187]}
+XRAY COMBO {'site': 'L23_ATTN', 'lot0': -0.022864157709227347, 'lot1': -0.015310200238260583, 'consistent': False}
+GATED {'right': 553, 'NEXT': 7, 'units': 0, 'OPEN': 17, 'same': 329, 'family_pairs': 187, 'family_same': 178, 'fixed': 152, 'broken': 34, 'invalid': 0, 'early_resolve': 61, 'wrong_memory': 171, 'bias26': 0.9127719445424991, 'bias_final': 1.048988938397463, 'full192': 0, 'right0': 338, 'right1': 215, 'by_group': [3, 4, 7, 0, 4, 3], 'per_action': [149, 117, 98, 189]}
+XRAY GATED {'site': 'L23_ATTN', 'lot0': -0.022864157709227347, 'lot1': -0.015310200238260583, 'consistent': False}
+HOLD {'right': 557, 'NEXT': 7, 'units': 0, 'OPEN': 17, 'same': 324, 'family_pairs': 187, 'family_same': 178, 'fixed': 156, 'broken': 34, 'invalid': 0, 'early_resolve': 61, 'wrong_memory': 172, 'bias26': 0.9127719445424991, 'bias_final': 1.0492545129719963, 'full192': 0, 'right0': 338, 'right1': 219, 'by_group': [3, 4, 7, 0, 4, 3], 'per_action': [149, 121, 98, 189]}
+XRAY HOLD {'site': 'L23_ATTN', 'lot0': -0.022864157709227347, 'lot1': -0.015310200238260583, 'consistent': False}
+REVERSE {'right': 557, 'NEXT': 7, 'units': 0, 'OPEN': 17, 'same': 333, 'family_pairs': 189, 'family_same': 181, 'fixed': 156, 'broken': 34, 'invalid': 0, 'early_resolve': 61, 'wrong_memory': 171, 'bias26': 0.9127719445424991, 'bias_final': 1.0488789328429051, 'full192': 0, 'right0': 338, 'right1': 219, 'by_group': [3, 4, 7, 0, 4, 3], 'per_action': [149, 118, 101, 189]}
+XRAY REVERSE {'site': 'L23_ATTN', 'lot0': -0.022864157709227347, 'lot1': -0.015310200238260583, 'consistent': False}
+GATED vs COMBO {'right': True, 'broken': True, 'next_retained': True, 'safe': False}
+HOLD HARM_BLOCKED {'units': False, 'pairs': False, 'accuracy': False, 'groups': False, 'open_pairs': True, 'harm': False} | 8B kapalı
+Bilimsel hesap HARM_BLOCKED | yerel arşiv denetimi bekleniyor
+ZIP parts 5 ['DRA_30_BAGIMSIZ_20261218T062243Z_5e476055e3_01.zip', 'DRA_30_BAGIMSIZ_20261218T062243Z_5e476055e3_02.zip', 'DRA_30_BAGIMSIZ_20261218T062243Z_5e476055e3_03.zip', 'DRA_30_BAGIMSIZ_20261218T062243Z_5e476055e3_04.zip', 'DRA_30_BAGIMSIZ_20261218T062243Z_5e476055e3_05.zip']
+SONUÇ {'run': 'DRA_30_BAGIMSIZ_20261218T062243Z_5e476055e3', 'status': 'COMPLETE', 'credit_8B': False, 'verdict': 'HARM_BLOCKED', 'parts_sha': '6389d8033d582e3192b172ab0ae56b7766a4af7cf73d8263923a1209c6d554cd', 'seconds': 2729.34} 
+YEREL /content/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_30/DRA_30_BAGIMSIZ_20261218T062243Z_5e476055e3
+
+ARCHIVE_STATUS VERIFIED /content/drive/MyDrive/AKBASCORE_BAGIMSIZ_DENEYLER/DRA_30/DRA_30_BAGIMSIZ_20261218T062243Z_5e476055e3
