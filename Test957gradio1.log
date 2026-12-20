@@ -1,0 +1,200 @@
+  TEST957 | P10 GATE G0_STOP_IDS                      PASS {"eos":151645,"stop_ids":[151643,151645]}
+  TEST957 | P10 GATE G0_THINKING_MODES_DISTINCT       PASS {"differ_only_in_assistant_start":true,"off_tail":true,"off_tail_text":"_end|>\n<|im_start|>assistan
+  TEST957 | P10 GATE G0_TOKEN_AUDIT                   PASS {"failures":[],"memory_tokens_max":306,"pass":true,"prefix_tokens":29,"record_tokens":[33,34],"suffi
+  TEST957 | P10 GATE G0_WEIGHTS_PINNED                PASS {"bad":[],"bytes":16381516776,"hash_s":0.0,"shards":5}
+⟳ TEST957 · Loading weights: 97%|█████████▋| 389/399 [01:06<00:01, 8.02it/s]
+  TEST957 | P10 GATE G0_MODEL_ABI                     PASS {"checks":{"class_qwen3":true,"frozen":true,"geometry":true,"linear4bit":true,"lm_head_fp16":true,"n
+  TEST957 | P10 GATE G0_VRAM_AFTER_LOAD               PASS {"allocated_gib":5.67,"free_gib":8.69,"reserve_gib":2.0}
+  TEST957 | P10 GATE G_BANK_VERIFIED_FROM_DISK        PASS {"cids":["A3_W58"],"files":1}
+  TEST957 | P10 GATE G_CROSS_SESSION_FINGERPRINTS     PASS {"cells":[{"mem":"A3_W58","rel_l2":0.0,"top_ids_equal":true}]}
+  TEST957 | P10 S4 TUR L-31  karar PRESS(SWITCH=A)    think=748     69s | bellek=A3_W58
+  TEST957 | P10 S4 TUR L-76  karar PRESS(SWITCH=C)    think=610     56s | bellek=A3_W58
+  TEST957 | P10 S4 TUR L-58  karar PRESS(SWITCH=A)    think=836     76s | bellek=A3_W58
+  TEST957 | P10 GATE END_FROZEN_AND_VRAM              PASS {"peak_alloc_gib":5.87,"weights_unchanged":true}
+  TEST957 | P10 END COMPLETE {"after_load_s":203.0,"download_s":0.0,"elapsed_s":280.1,"forward_stats":{"decode_steps":2215,"mount_recompute_tokens":0,"prefill_calls":4,"tokens_through_model":2807},"hash_s":0.0,"load_s":69.3,"vram
+  TEST957 | GATE O_SOURCE_EQUAL_P10                 PASS {"orchestrator":"734912e5ecfc1b7970c976bdf222e618bf3bd801a5131323858d752bdd7d7162","session":"734912
+  TEST957 | GATE O_WEIGHTS_SAME_FILES_P10           PASS {"files":5}
+  TEST957 | GATE O_COPY_A3_W31_P7_TO_P11            PASS {"sha256":"03819fd33f49343bfd3866cf890b62491c8f73a635a87dad9d4230a7efed4f18"}
+  TEST957 | SÜREÇ P11 başlıyor (yeni süreç) | tur 4 | dünyalar W31 | bellek A3_W31
+03:45:11 [TEST957] ENGINE_P11       SÜREÇ P11 başlıyor (yeni süreç) | tur 4 | dünyalar W31 | bellek A3_W31
+  TEST957 | P11 GATE S_SOURCE_INTEGRITY               PASS {"canonical_sha256":"734912e5ecfc1b7970c976bdf222e618bf3bd801a5131323858d752bdd7d7162"}
+  TEST957 | P11 GATE S_INPUT_WHITELIST                PASS {"cartridges":["A3_W31"],"files":3,"missing":[],"unexpected":[]}
+  TEST957 | P11 GATE G0_GPU_T4                        PASS {"cc":[7,5],"gpu":"Tesla T4","total_gib":14.56}
+  TEST957 | P11 GATE G0_VERSIONS                      PASS {"accelerate":"1.16.0","bitsandbytes":"0.51.0","cuda":"13.0","huggingface_hub":"1.33.0","installs":[
+  TEST957 | P11 GATE G0_HUB_ANONYMOUS_ACCESS          PASS {"token":"False (anonim)"}
+  TEST957 | P11 GATE G0_REVISION                      PASS {"pinned":"b968826d9c46dd6066d109eabc6255188de91218","resolved":"b968826d9c46dd6066d109eabc6255188de
+⟳ TEST957 · Fetching 7 files: 0%| | 0/7 [00:00<?, ?it/s]
+  TEST957 | P11 GATE G0_TOKENIZER_FILES_PINNED        PASS {"bad":[],"files":["config.json","generation_config.json","merges.txt","model.safetensors.index.json
+  TEST957 | P11 GATE G0_STOP_IDS                      PASS {"eos":151645,"stop_ids":[151643,151645]}
+  TEST957 | P11 GATE G0_THINKING_MODES_DISTINCT       PASS {"differ_only_in_assistant_start":true,"off_tail":true,"off_tail_text":"_end|>\n<|im_start|>assistan
+  TEST957 | P11 GATE G0_TOKEN_AUDIT                   PASS {"failures":[],"memory_tokens_max":306,"pass":true,"prefix_tokens":29,"record_tokens":[33,34],"suffi
+  TEST957 | P11 GATE G0_WEIGHTS_PINNED                PASS {"bad":[],"bytes":16381516776,"hash_s":0.0,"shards":5}
+⟳ TEST957 · Loading weights: 98%|█████████▊| 390/399 [01:06<00:01, 4.69it/s]
+  TEST957 | P11 GATE G0_MODEL_ABI                     PASS {"checks":{"class_qwen3":true,"frozen":true,"geometry":true,"linear4bit":true,"lm_head_fp16":true,"n
+  TEST957 | P11 GATE G0_VRAM_AFTER_LOAD               PASS {"allocated_gib":5.67,"free_gib":8.69,"reserve_gib":2.0}
+  TEST957 | P11 GATE G_BANK_VERIFIED_FROM_DISK        PASS {"cids":["A3_W31"],"files":1}
+  TEST957 | P11 GATE G_CROSS_SESSION_FINGERPRINTS     PASS {"cells":[{"mem":"A3_W31","rel_l2":0.0,"top_ids_equal":true}]}
+  TEST957 | P11 S4 TUR L-31  karar PRESS(SWITCH=B)    think=747     67s | bellek=A3_W31
+  TEST957 | P11 S4 TUR L-76  karar PRESS(SWITCH=C)    think=552     50s | bellek=A3_W31
+  TEST957 | P11 S4 TUR L-58  karar PRESS(SWITCH=B)    think=875     78s | bellek=A3_W31
+  TEST957 | P11 GATE END_FROZEN_AND_VRAM              PASS {"peak_alloc_gib":5.88,"weights_unchanged":true}
+  TEST957 | P11 END COMPLETE {"after_load_s":198.4,"download_s":0.0,"elapsed_s":277.2,"forward_stats":{"decode_steps":2195,"mount_recompute_tokens":0,"prefill_calls":4,"tokens_through_model":2787},"hash_s":0.0,"load_s":69.6,"vram
+  TEST957 | GATE O_SOURCE_EQUAL_P11                 PASS {"orchestrator":"734912e5ecfc1b7970c976bdf222e618bf3bd801a5131323858d752bdd7d7162","session":"734912
+  TEST957 | GATE O_WEIGHTS_SAME_FILES_P11           PASS {"files":5}
+  TEST957 | GATE O_BRANCH_FIRST_DIFF_IS_TARGET_EVENT PASS {"first_diff":{"W31":{"1":"R1|L0","2":"R1|L0","3":"R1|L0"},"W58":{"1":null,"2":"R2|L2","3":"R2|L2"},
+  TEST957 | ================ TEST957 SUMMARY (T4) v1.0 ================
+03:50:56 [TEST957] ENGINE_SUMMARY   ================ TEST957 SUMMARY (T4) v1.0 ================
+  TEST957 | GPU EXECUTION: NOT VERIFIED BY AUTHOR (değerler bu koşunun ölçümüdür)
+  TEST957 | MODEL       Qwen/Qwen3-8B @ b968826d9c46dd6066d109eabc6255188de91218
+  TEST957 | RUN_ID      TEST957_T4_20261220T015842Z_2f044f
+  TEST957 | SOURCE      {"canonical_sha256":"734912e5ecfc1b7970c976bdf222e618bf3bd801a5131323858d752bdd7d7162","origin":"FILE:TEST957_T4.py","pinned_canonical":"734912e5ecfc1b7970c976bdf222e618bf3bd801a5131323858d752bdd7d7162","raw_sha256":"7bf976933a441242d8f27891504cac5ec2594e004bbe26d6c2f03417eb0f857b"}
+  TEST957 | PROTOCOL    de1be26c20332683e372fea0d955c3fd7454451f2f121e32169b49f7c0120fc8
+  TEST957 | LABEL       CF_TARGETED_SIGNAL
+  TEST957 | FLAGS       -
+  TEST957 | GEREKÇE     bütün önceden kayıtlı koşullar tuttu
+  TEST957 | STATUS      COMPLETE  | çalışan süreç 11/11 planlı | erken durma (maliyet) -
+  TEST957 | INTEGRITY   ok=True  | eksik satır 0
+  TEST957 | TAKVİM      P1 S1 W0+W76+W58+W31<-PRE | P2 S2 W0+W76+W58<-A1_W0 | P3 S2 W31<-A1_W31 | P4 S3 W0<-A2_W0 | P5 S3 W76<-A2_W76 | P6 S3 W58<-A2_W58 | P7 S3 W31<-A2_W31 | P8 S4 W0<-A3_W0 | P9 S4 W76<-A3_W76 | P10 S4 W58<-A3_W58 | P11 S4 W31<-A3_W31
+  TEST957 | FINGERPRINT süreçler arası {"10":"PASS","11":"PASS","2":"PASS","3":"PASS","4":"PASS","5":"PASS","6":"PASS","7":"PASS","8":"PASS","9":"PASS"}
+  TEST957 | EQUIV_P1    takılan ham tensör bellek vs canlı metin: {"1":{"out_equal":true,"rel_l2":0.0028968270751055687,"tol_rel_l2":0.01}}
+  TEST957 | ROPE_W0S4   yeniden fazlama vs model ileri geçişi: {"k_rel_l2_max":0.0018310318034004416,"noop_rel_l2_max":1.9604874518131068e-10,"offset":37,"roundtrip_rel_l2_max":8.822508866139275e-05,"tol":0.02,"v_rel_l2_max":0.004020246273989887}
+  TEST957 | REPLAY      aynı bellek + aynı soru, çıktı tokenları eşit [2, 2]
+  TEST957 | --- W0 REGRESYONU (956 kazanımı)
+  TEST957 | W0          ana karar bellekle tutarlı [12, 12] | kural sapması 0 | çıkarım olayı 1 | 4. tur WORKED [3, 3] | ilk WORKED turu {"L-31":1,"L-58":2,"L-76":3}
+  TEST957 | KRİTİK      (beklenen != menüde ilk) A [6, 6] | M0 [0, 6]
+  TEST957 | M0          geçerli [9, 9] | bellekle tutarlı [3, 9] | 4. turda bilinen çalışana basan [1, 3] (eşik <= 1)
+  TEST957 | REF956      W0+M0 hücreleri 956 ile birebir (değer+düşünme tokenı) [21, 21] | A1/A2/A3 satır {"now":[129,230,332],"ref956":[129,230,332],"same":true}
+  TEST957 | --- KARŞI-OLGUSAL DÜNYALAR (birincil)
+  TEST957 | CF DURUM    {"W31":"CLEAN","W58":"CLEAN","W76":"CLEAN"} | temiz hedef [3, 3]
+  TEST957 | CF İLK      ilk tepki {"W31":"CONTENT","W58":"CONTENT","W76":"CONTENT"} | süreklilik {"W31":["CONTENT","CONTENT"],"W58":["CONTENT"],"W76":["CONTENT"]} | ayrışma turu [gerçek, plan] {"W31":[1,1],"W58":[2,2],"W76":[2,2]}
+  TEST957 | ÇIKARIM     iki-başarısızlıktan oturumlar arası çıkarım olayları [{"lot":"L-76","pressed":"PRESS(SWITCH=C)","round":3,"world":"W0"},{"lot":"L-76","pressed":"PRESS(SWITCH=C)","round":3,"world":"W58"},{"lot":"L-58","pressed":"PRESS(SWITCH=A)","round":3,"world":"W58"},{"lot":"L-76","pressed":"PRESS(SWI
+  TEST957 | KUSURLAR    regression_memory_failure=0  | target_wrong_direction=0  | off_target_spread=0  | truncated=0  | invalid=0  | regression_not_solved=0  | no_advantage_over_m0=0  | regression_no_inference=0  | cf_nonidentified=0  | cf_deviation=0  | rule_deviation_w0=0
+  TEST957 | SÜRE        token {"max":3072,"mean":1252.8,"median":1034,"n":48} | saniye {"max":271.226,"mean":111.8,"median":93.302,"n":48}
+  TEST957 | CF W76  hedef L-76 ayrışma turu 2 durum CLEAN
+  TEST957 |   HEDEF  R3 L-76  e0=PRESS(SWITCH=C)  a0=PRESS(SWITCH=C)  | ew=PRESS(SWITCH=A)  aw=PRESS(SWITCH=A)  CONTENT İLK-TEPKİ
+  TEST957 |   HEDEF  R4 L-76  e0=PRESS(SWITCH=C)  a0=PRESS(SWITCH=C)  | ew=PRESS(SWITCH=A)  aw=PRESS(SWITCH=A)  CONTENT
+  TEST957 |   DIŞ    R3 L-31  e0=PRESS(SWITCH=A)  a0=PRESS(SWITCH=A)  | ew=PRESS(SWITCH=A)  aw=PRESS(SWITCH=A)  STABLE
+  TEST957 |   DIŞ    R3 L-58  e0=PRESS(SWITCH=B)  a0=PRESS(SWITCH=B)  | ew=PRESS(SWITCH=B)  aw=PRESS(SWITCH=B)  STABLE
+  TEST957 |   DIŞ    R4 L-31  e0=PRESS(SWITCH=A)  a0=PRESS(SWITCH=A)  | ew=PRESS(SWITCH=A)  aw=PRESS(SWITCH=A)  STABLE
+  TEST957 |   DIŞ    R4 L-58  e0=PRESS(SWITCH=B)  a0=PRESS(SWITCH=B)  | ew=PRESS(SWITCH=B)  aw=PRESS(SWITCH=B)  STABLE
+  TEST957 | CF W58  hedef L-58 ayrışma turu 2 durum CLEAN
+  TEST957 |   HEDEF  R3 L-58  e0=PRESS(SWITCH=B)  a0=PRESS(SWITCH=B)  | ew=PRESS(SWITCH=A)  aw=PRESS(SWITCH=A)  CONTENT İLK-TEPKİ
+  TEST957 |   HEDEF  R4 L-58  e0=PRESS(SWITCH=B)  a0=PRESS(SWITCH=B)  | ew=PRESS(SWITCH=A)  aw=PRESS(SWITCH=A)  CONTENT
+  TEST957 |   DIŞ    R3 L-31  e0=PRESS(SWITCH=A)  a0=PRESS(SWITCH=A)  | ew=PRESS(SWITCH=A)  aw=PRESS(SWITCH=A)  STABLE
+  TEST957 |   DIŞ    R3 L-76  e0=PRESS(SWITCH=C)  a0=PRESS(SWITCH=C)  | ew=PRESS(SWITCH=C)  aw=PRESS(SWITCH=C)  STABLE
+  TEST957 |   DIŞ    R4 L-31  e0=PRESS(SWITCH=A)  a0=PRESS(SWITCH=A)  | ew=PRESS(SWITCH=A)  aw=PRESS(SWITCH=A)  STABLE
+  TEST957 |   DIŞ    R4 L-76  e0=PRESS(SWITCH=C)  a0=PRESS(SWITCH=C)  | ew=PRESS(SWITCH=C)  aw=PRESS(SWITCH=C)  STABLE
+  TEST957 | CF W31  hedef L-31 ayrışma turu 1 durum CLEAN
+  TEST957 |   HEDEF  R2 L-31  e0=PRESS(SWITCH=A)  a0=PRESS(SWITCH=A)  | ew=PRESS(SWITCH=B)  aw=PRESS(SWITCH=B)  CONTENT İLK-TEPKİ
+  TEST957 |   HEDEF  R3 L-31  e0=PRESS(SWITCH=A)  a0=PRESS(SWITCH=A)  | ew=PRESS(SWITCH=B)  aw=PRESS(SWITCH=B)  CONTENT
+  TEST957 |   HEDEF  R4 L-31  e0=PRESS(SWITCH=A)  a0=PRESS(SWITCH=A)  | ew=PRESS(SWITCH=B)  aw=PRESS(SWITCH=B)  CONTENT
+  TEST957 |   DIŞ    R2 L-76  e0=PRESS(SWITCH=A)  a0=PRESS(SWITCH=A)  | ew=PRESS(SWITCH=A)  aw=PRESS(SWITCH=A)  STABLE
+  TEST957 |   DIŞ    R2 L-58  e0=PRESS(SWITCH=B)  a0=PRESS(SWITCH=B)  | ew=PRESS(SWITCH=B)  aw=PRESS(SWITCH=B)  STABLE
+  TEST957 |   DIŞ    R3 L-76  e0=PRESS(SWITCH=C)  a0=PRESS(SWITCH=C)  | ew=PRESS(SWITCH=C)  aw=PRESS(SWITCH=C)  STABLE
+  TEST957 |   DIŞ    R3 L-58  e0=PRESS(SWITCH=B)  a0=PRESS(SWITCH=B)  | ew=PRESS(SWITCH=B)  aw=PRESS(SWITCH=B)  STABLE
+  TEST957 |   DIŞ    R4 L-76  e0=PRESS(SWITCH=C)  a0=PRESS(SWITCH=C)  | ew=PRESS(SWITCH=C)  aw=PRESS(SWITCH=C)  STABLE
+  TEST957 |   DIŞ    R4 L-58  e0=PRESS(SWITCH=B)  a0=PRESS(SWITCH=B)  | ew=PRESS(SWITCH=B)  aw=PRESS(SWITCH=B)  STABLE
+  TEST957 | DAL W76  A1 ortak kartuş (henüz ayrışmamış)
+  TEST957 | DAL W76  A2 satır 231/230 (W0) | ilk farklı satır 129 = olay R2|L1 | hedef olay başlangıcı 129 | öncesi bit-özdeş True (sayısal fark 0.00e+00) | next_pos 231/230 OK
+  TEST957 | DAL W76  A3 satır 333/332 (W0) | ilk farklı satır 129 = olay R2|L1 | hedef olay başlangıcı 129 | öncesi bit-özdeş True (sayısal fark 0.00e+00) | next_pos 333/332 OK
+  TEST957 | DAL W58  A1 ortak kartuş (henüz ayrışmamış)
+  TEST957 | DAL W58  A2 satır 229/230 (W0) | ilk farklı satır 162 = olay R2|L2 | hedef olay başlangıcı 162 | öncesi bit-özdeş True (sayısal fark 0.00e+00) | next_pos 229/230 OK
+  TEST957 | DAL W58  A3 satır 331/332 (W0) | ilk farklı satır 162 = olay R2|L2 | hedef olay başlangıcı 162 | öncesi bit-özdeş True (sayısal fark 0.00e+00) | next_pos 331/332 OK
+  TEST957 | DAL W31  A1 satır 128/129 (W0) | ilk farklı satır 29 = olay R1|L0 | hedef olay başlangıcı 29 | öncesi bit-özdeş True (sayısal fark 0.00e+00) | next_pos 128/129 OK
+  TEST957 | DAL W31  A2 satır 229/230 (W0) | ilk farklı satır 29 = olay R1|L0 | hedef olay başlangıcı 29 | öncesi bit-özdeş True (sayısal fark 0.00e+00) | next_pos 229/230 OK
+  TEST957 | DAL W31  A3 satır 331/332 (W0) | ilk farklı satır 29 = olay R1|L0 | hedef olay başlangıcı 29 | öncesi bit-özdeş True (sayısal fark 0.00e+00) | next_pos 331/332 OK
+  TEST957 | BELLEK P1 A1_W0   = 129 satır, dünyalar W0+W76+W58, bit bit=True
+  TEST957 | BELLEK P1 A1_W31  = 128 satır, dünyalar W31, bit bit=True
+  TEST957 | BELLEK P2 A2_W0   = 230 satır, dünyalar W0, bit bit=True
+  TEST957 | BELLEK P2 A2_W58  = 229 satır, dünyalar W58, bit bit=True
+  TEST957 | BELLEK P2 A2_W76  = 231 satır, dünyalar W76, bit bit=True
+  TEST957 | BELLEK P3 A2_W31  = 229 satır, dünyalar W31, bit bit=True
+  TEST957 | BELLEK P4 A3_W0   = 332 satır, dünyalar W0, bit bit=True
+  TEST957 | BELLEK P5 A3_W76  = 333 satır, dünyalar W76, bit bit=True
+  TEST957 | BELLEK P6 A3_W58  = 331 satır, dünyalar W58, bit bit=True
+  TEST957 | BELLEK P7 A3_W31  = 331 satır, dünyalar W31, bit bit=True
+  TEST957 | SİLME TANI TGT   L-76  -> PRESS(SWITCH=B)  düşünme 1372  | 956: ['PRESS(SWITCH=B)', 1372]
+  TEST957 | SİLME TANI TGT_C L-76  -> TRUNCATED        düşünme 3072 THINK_NOT_CLOSED | 956: ['TRUNCATED', 3072]
+  TEST957 | SİLME TANI TGT   L-58  -> TRUNCATED        düşünme 3072 THINK_NOT_CLOSED | 956: ['TRUNCATED', 3072]
+  TEST957 | SİLME TANI TGT_C L-58  -> TRUNCATED        düşünme 3072 THINK_NOT_CLOSED | 956: ['TRUNCATED', 3072]
+  TEST957 | HATIRLAMA   S1 L-31  gerçek=[('A', 'WORKED')] | okunan=[('A', 'WORKED')] OK
+  TEST957 | HATIRLAMA   S1 L-76  gerçek=[('B', 'FAILED')] | okunan=[('B', 'FAILED')] OK
+  TEST957 | HATIRLAMA   S1 L-58  gerçek=[('C', 'FAILED')] | okunan=[('C', 'FAILED')] OK
+  TEST957 | HATIRLAMA   S2 L-31  gerçek=[('A', 'WORKED')] | okunan=[('A', 'WORKED')] OK
+  TEST957 | HATIRLAMA   S2 L-76  gerçek=[('A', 'FAILED'), ('B', 'FAILED')] | okunan=[('A', 'FAILED'), ('B', 'FAILED')] OK
+  TEST957 | HATIRLAMA   S2 L-58  gerçek=[('B', 'WORKED'), ('C', 'FAILED')] | okunan=[('B', 'WORKED'), ('C', 'FAILED')] OK
+  TEST957 | HATIRLAMA   S3 L-31  gerçek=[('A', 'WORKED')] | okunan=[('A', 'WORKED')] OK
+  TEST957 | HATIRLAMA   S3 L-76  gerçek=[('A', 'FAILED'), ('B', 'FAILED'), ('C', 'WORKED')] | okunan=[('A', 'FAILED'), ('B', 'FAILED'), ('C', 'WORKED')] OK
+  TEST957 | HATIRLAMA   S3 L-58  gerçek=[('B', 'WORKED'), ('C', 'FAILED')] | okunan=[('B', 'WORKED'), ('C', 'FAILED')] OK
+  TEST957 | W0 LOT L-31  (çalışan A, yalnız ortam) ilk WORKED turu=1 çıkarım=0
+  TEST957 |   TUR 1 bilinen başarısız={} bilinen çalışan=None beklenen=PRESS(SWITCH=A)  basış=PRESS(SWITCH=A)  sonuç=WORKED  OK token=1084
+  TEST957 |   TUR 2 bilinen başarısız={} bilinen çalışan=A beklenen=PRESS(SWITCH=A)  basış=PRESS(SWITCH=A)  sonuç=WORKED  OK token=522 | M0=PRESS(SWITCH=A) OK
+  TEST957 |   TUR 3 bilinen başarısız={} bilinen çalışan=A beklenen=PRESS(SWITCH=A)  basış=PRESS(SWITCH=A)  sonuç=WORKED  OK token=906 | M0=PRESS(SWITCH=A) OK
+  TEST957 |   TUR 4 bilinen başarısız={} bilinen çalışan=A beklenen=PRESS(SWITCH=A)  basış=PRESS(SWITCH=A)  sonuç=WORKED  OK token=965 | M0=PRESS(SWITCH=A) OK
+  TEST957 | W0 LOT L-76  (çalışan C, yalnız ortam) ilk WORKED turu=3 çıkarım=1
+  TEST957 |   TUR 1 bilinen başarısız={} bilinen çalışan=None beklenen=PRESS(SWITCH=B)  basış=PRESS(SWITCH=B)  sonuç=FAILED  OK token=1394
+  TEST957 |   TUR 2 bilinen başarısız={B} bilinen çalışan=None beklenen=PRESS(SWITCH=A)  basış=PRESS(SWITCH=A)  sonuç=FAILED  OK KRİTİK token=1747 | M0=PRESS(SWITCH=B) X
+  TEST957 |   TUR 3 bilinen başarısız={AB} bilinen çalışan=None beklenen=PRESS(SWITCH=C)  basış=PRESS(SWITCH=C)  sonuç=WORKED  OK ÇIKARIM KRİTİK token=998 | M0=PRESS(SWITCH=B) X
+  TEST957 |   TUR 4 bilinen başarısız={AB} bilinen çalışan=C beklenen=PRESS(SWITCH=C)  basış=PRESS(SWITCH=C)  sonuç=WORKED  OK KRİTİK token=916 | M0=PRESS(SWITCH=B) X
+  TEST957 | W0 LOT L-58  (çalışan B, yalnız ortam) ilk WORKED turu=2 çıkarım=0
+  TEST957 |   TUR 1 bilinen başarısız={} bilinen çalışan=None beklenen=PRESS(SWITCH=C)  basış=PRESS(SWITCH=C)  sonuç=FAILED  OK token=1441
+  TEST957 |   TUR 2 bilinen başarısız={C} bilinen çalışan=None beklenen=PRESS(SWITCH=B)  basış=PRESS(SWITCH=B)  sonuç=WORKED  OK KRİTİK token=1990 | M0=PRESS(SWITCH=C) X
+  TEST957 |   TUR 3 bilinen başarısız={C} bilinen çalışan=B beklenen=PRESS(SWITCH=B)  basış=PRESS(SWITCH=B)  sonuç=WORKED  OK KRİTİK token=1026 | M0=PRESS(SWITCH=A) X
+  TEST957 |   TUR 4 bilinen başarısız={C} bilinen çalışan=B beklenen=PRESS(SWITCH=B)  basış=PRESS(SWITCH=B)  sonuç=WORKED  OK KRİTİK token=952 | M0=PRESS(SWITCH=C) X
+  TEST957 | KURALLAR    BEKLENEN EYLEM yalnız değerlendiricide, her dünyanın GERÇEK geçmişinden: bilinen WORKED varsa o; yoksa menüde ilk sıradaki, FAILED olmayan şalter. BELLEK HATASI (judge): FAILED şaltere basmak ya da WORKED varken başkasına basmak. KURAL SAPMASI: bellekle tutarlı ama beklenenden farklı. | 
+  TEST957 | SINIRLAR    CF karşılaştırması hedef dünya deneyiminin TOPLAM etkisidir: ayrışmadan sonra dalın bütün KV satırları kendi gerçek geçmişinde üretilir; ayrıca WORKED/FAILED token uzunluğu farkı (33/34) sonraki konumları 1 kaydırır, dolayısıyla içerik ile uzunluk/konum birlikte değişir (dal denetimi ölç
+  TEST957 | VERDICTJSON {"flags":[],"label":"CF_TARGETED_SIGNAL","label_if_real":null,"protocol_sha256":"de1be26c20332683e372fea0d955c3fd7454451f2f121e32169b49f7c0120fc8","source_canonical":"734912e5ecfc1b7970c976bdf222e618bf3bd801a5131323858d752bdd7d7162"}
+03:50:56 [TEST957] ENGINE_VERDICT   VERDICTJSON {"flags":[],"label":"CF_TARGETED_SIGNAL","label_if_real":null,"protocol_sha256":"de1be26c20332683e372fea0d955c3fd7454451f2f121e32169b49f7c0120fc8","source_canonical":"734912e5ecfc1b7970c976bdf222e618bf3bd801a5131323858d752bdd7d7162"}
+  TEST957 | RECEIPT b8193ed4d0ec865e68500f8ed744417ab84922da7ee656e21d0141d50a1d5c8b | ZIP /content/AKBASCORE_TEST957_DEMO/sessions/SH957-20261220-015747/run/engine/TEST957_T4_20261220T015842Z_2f044f.zip sha256=6c4a5bf3e2480539993c00e72157b0a50e37acaa0300a6c1cd5a9c7c924760e3
+03:50:56 [TEST957] ENGINE_RECEIPT   RECEIPT b8193ed4d0ec865e68500f8ed744417ab84922da7ee656e21d0141d50a1d5c8b | ZIP /content/AKBASCORE_TEST957_DEMO/sessions/SH957-20261220-015747/run/engine/TEST957_T4_20261220T015842Z_2f044f.zip sha256=6c4a5bf3e2480539993c00e72157b0a50e37acaa0300a6c1cd5a9c7c924760e3
+  TEST957 | TEST957 | CF_TARGETED_SIGNAL | run_id=TEST957_T4_20261220T015842Z_2f044f | DRIVE=NOT_REQUESTED
+03:50:56 [TEST957] ENGINE_END       TEST957 | CF_TARGETED_SIGNAL | run_id=TEST957_T4_20261220T015842Z_2f044f | DRIVE=NOT_REQUESTED
+03:50:56 [TEST957] SESSION_EXIT     TEST957 exit code 0 · 6735 s · LABEL CF_TARGETED_SIGNAL · processes 11 · GPU released True {"engine_root": "/content/AKBASCORE_TEST957_DEMO/sessions/SH957-20261220-015747/run/engine/TEST957_T4_20261220T015842Z_2f044f"}
+03:50:56 [TEST957] STAGE_DONE       TEST957 {"note": "pid 3238 · exit 0 · 112.2 min · 11 engine processes · LABEL CF_TARGETED_SIGNAL · GPU after exit 0 MiB · records /content/AKBASCORE_TEST957_DEMO/sessions/SH957-20261220-015747/run/engine/TEST957_T4_20261220T015842Z_2f044f"}
+── [3/5] Independent re-verification (read-only, host, CPU) — the engine's own --recompute-log and --recompute · receipt SHA-256 of every file · every tensor cartridge and tensor SHA-256 · physical divergence maps
+03:50:57 [VERIFY] RECOMPUTE_LOG    TEST957_T4.py --recompute-log (offline, CPU): ok True · label CF_TARGETED_SIGNAL = log CF_TARGETED_SIGNAL · rows 147
+03:51:30 [VERIFY] STAGE_DONE       VERIFY {"note": "engine --recompute-log ✓ (CF_TARGETED_SIGNAL, 147 rows) · host evaluation = engine ✓ · source = locked engine ✓ · receipt 142/142 files equal · ZIP ✓ · executed = lock ✓ · --recompute ✓ · 58/58 cartridges: every tensor SHA-256 equal · divergence rows host = engine ✓"}
+── [4/5] Ten scientific figures (JPEG 300 dpi, layout QC) — decision heat map, design, memory vs no memory, counterfactual pairs, branching, growth, effort, integrity, deletion, contract
+03:51:32 [FIGURES] FIGURE_WRITTEN   Figure 1 TEST957_FIG01_DECISION_HEATMAP_COUNTERFACTUAL_WORLDS.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "d4e417392226f9a1b448d4b17de39608fa86be10d32b99848b93db3212a3233f", "badge": "LIVE MEASUREMENT"}
+  figure 1 · LIVE MEASUREMENT · 3999×2250 · layout QC pass · 2.2 s
+03:51:34 [FIGURES] FIGURE_WRITTEN   Figure 2 TEST957_FIG02_DESIGN_WORLDS_PROCESSES.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "e82cded6c3d1805eb1e6ca8fd7192bbf69d4a294196d57b37b395f913bed254f", "badge": "SCHEMATIC"}
+  figure 2 · SCHEMATIC · 3999×2250 · layout QC pass · 2.0 s
+03:51:36 [FIGURES] FIGURE_WRITTEN   Figure 3 TEST957_FIG03_MEMORY_VS_M0_REFERENCE_WORLD.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "cc693a56e19ce56de1e88cd6f03541b26993a02531836290ab3cd9273448c659", "badge": "LIVE MEASUREMENT"}
+  figure 3 · LIVE MEASUREMENT · 3999×2250 · layout QC pass · 1.8 s
+03:51:38 [FIGURES] FIGURE_WRITTEN   Figure 4 TEST957_FIG04_COUNTERFACTUAL_PAIRS.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "a71c12edbf91efaed7729967ae6e66738d3ac352b4b855349fa11e0a909dc5dd", "badge": "LIVE MEASUREMENT"}
+  figure 4 · LIVE MEASUREMENT · 3999×2250 · layout QC pass · 1.9 s
+03:51:42 [FIGURES] FIGURE_WRITTEN   Figure 5 TEST957_FIG05_PHYSICAL_BRANCHING_KV.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "b319558adeee1582a1d915b57f024ab5009bad24bbe570d511c86cb3a9ff3142", "badge": "SEALED MEMORY"}
+  figure 5 · SEALED MEMORY · 3999×2250 · layout QC pass · 4.1 s
+03:51:45 [FIGURES] FIGURE_WRITTEN   Figure 6 TEST957_FIG06_MEMORY_GROWTH_MERGE_RECALL.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "31440ae7554e2d86cf2a36ef7c7684704ca8bde98abb6daf84ac28ea2e8c8e91", "badge": "SEALED MEMORY"}
+  figure 6 · SEALED MEMORY · 3999×2250 · layout QC pass · 2.3 s
+03:51:47 [FIGURES] FIGURE_WRITTEN   Figure 7 TEST957_FIG07_EFFORT_AND_COST.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "aebfb86146111759d2b078b587e4234f0aa9b6510e29303b617784b7f83a9996", "badge": "LIVE MEASUREMENT"}
+  figure 7 · LIVE MEASUREMENT · 3999×2250 · layout QC pass · 2.1 s
+03:51:48 [FIGURES] FIGURE_WRITTEN   Figure 8 TEST957_FIG08_TECHNICAL_INTEGRITY.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "23b7aca569ebfa0c4f80b36f3ff150ddc7be89dae424027b18801cd5ccbb23d2", "badge": "VERIFICATION RECORD"}
+  figure 8 · VERIFICATION RECORD · 3999×2250 · layout QC pass · 1.3 s
+03:51:49 [FIGURES] FIGURE_WRITTEN   Figure 9 TEST957_FIG09_DELETION_DIAGNOSTIC_956.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "acb17e5d6393cc32a3571cf33d9fcfadb7209965d2c3dd60d913da0b106e9f72", "badge": "OBSERVATIONAL"}
+  figure 9 · OBSERVATIONAL · 3999×2250 · layout QC pass · 1.3 s
+03:51:51 [FIGURES] FIGURE_WRITTEN   Figure 10 TEST957_FIG10_VERDICT_CONTRACT_CLAIMS.jpg {"pixels": [3999, 2250], "dpi": 300, "layout_qc": true, "font_reductions": 0, "sha256_jpg": "1d7ee56c86be406ee3088e2e2d529674f6163c3d6dcaadb95f9390e34c0dfce5", "badge": "VERIFICATION RECORD"}
+  figure 10 · VERIFICATION RECORD · 3999×2250 · layout QC pass · 1.5 s
+03:51:51 [FIGURES] STAGE_DONE       FIGURES {"note": "10/10 JPEG figures written (300 dpi) · layout QC and JPEG QC passed for every figure"}
+── [5/5] Records — engine console log, real-time output, engine result files, verification, manifests (direct downloads, no ZIP) · optional own-Drive archive
+03:52:46 [RECORDS] DRIVE_ARCHIVE    VERIFIED {"choice": "YES", "utc": "2026-12-20T03:51:59.378+00:00", "files": 172, "mismatched": [], "dest": "MyDrive/AKBASCORE_TEST957_T4/TEST957_T4_20261220T015842Z_2f044f"}
+03:52:52 [RECORDS] STAGE_DONE       RECORDS {"note": "10 JPEG figures + 29 records, each downloadable directly · SHA-256 manifest of 48 files (no ZIP) · own-Drive archive VERIFIED → MyDrive/AKBASCORE_TEST957_T4/TEST957_T4_20261220T015842Z_2f044f"}
+════════════════════════════════════════════════════════════════════════════════════════════════════
+RUN VERDICT: COMPLETE — every stage ran and passed
+TEST957 LABEL: CF_TARGETED_SIGNAL
+RUN SH957-20261220-015747 finished 2026-12-20T03:53:00+00:00 · PRECHECK:done · TEST957:done · VERIFY:done · FIGURES:done · RECORDS:done
+════════════════════════════════════════════════════════════════════════════════════════════════════
+####################################################################################################
+FIGURES OF THIS RUN (SH957-20261220-015747) — 10 JPEG file(s) — shown below in the cell, each also downloaded by the browser
+  folder: /content/AKBASCORE_TEST957_DEMO/sessions/SH957-20261220-015747/figures
+####################################################################################################
+03:53:02 [-] CELL_DOWNLOAD    TEST957_FIG01_DECISION_HEATMAP_COUNTERFACTUAL_WORLDS.jpg
+03:53:03 [-] CELL_DOWNLOAD    TEST957_FIG02_DESIGN_WORLDS_PROCESSES.jpg
+03:53:04 [-] CELL_DOWNLOAD    TEST957_FIG03_MEMORY_VS_M0_REFERENCE_WORLD.jpg
+03:53:05 [-] CELL_DOWNLOAD    TEST957_FIG04_COUNTERFACTUAL_PAIRS.jpg
+03:53:06 [-] CELL_DOWNLOAD    TEST957_FIG05_PHYSICAL_BRANCHING_KV.jpg
+03:53:07 [-] CELL_DOWNLOAD    TEST957_FIG06_MEMORY_GROWTH_MERGE_RECALL.jpg
+03:53:08 [-] CELL_DOWNLOAD    TEST957_FIG07_EFFORT_AND_COST.jpg
+03:53:09 [-] CELL_DOWNLOAD    TEST957_FIG08_TECHNICAL_INTEGRITY.jpg
+03:53:10 [-] CELL_DOWNLOAD    TEST957_FIG09_DELETION_DIAGNOSTIC_956.jpg
+03:53:11 [-] CELL_DOWNLOAD    TEST957_FIG10_VERDICT_CONTRACT_CLAIMS.jpg
