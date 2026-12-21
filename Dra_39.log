@@ -1,0 +1,96 @@
+CPU SELFTEST PASS | 81 vote combinations / selection / veto / replay / tamper / E10 1-or-2 token regression
+Mounted at /content/drive
+Drive ön kontrolü geçti /content/drive/MyDrive/AKBASCORE_DRA_39_T4
+GATE G0_GPU_T4 True
+[kurulum] bitsandbytes eksik -> pip install bitsandbytes==0.51.0 (başka paket yükseltilmez)
+GATE G0_VERSIONS True
+GATE G0_HUB_ANONYMOUS_ACCESS True
+GATE G0_REVISION True
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GATE G0_TOKENIZER_FILES_PINNED True
+GATE G0_STOP_IDS True
+GATE G0_THINKING_MODES_DISTINCT True
+LOT_PREFLIGHT 16 {'P': [414], 'N': [402], 'H': [399]} 6
+LOT_PREFLIGHT 17 {'P': [414], 'N': [402], 'H': [399]} 6
+LOT_PREFLIGHT 18 {'P': [414], 'N': [402], 'H': [399]} 6
+LOT_PREFLIGHT 19 {'P': [414], 'N': [402], 'H': [399]} 6
+LOT_PREFLIGHT 20 {'P': [414], 'N': [402], 'H': [399]} 6
+LOT_PREFLIGHT 21 {'P': [414], 'N': [402], 'H': [399]} 6
+LOT_PREFLIGHT 22 {'P': [414], 'N': [402], 'H': [399]} 6
+LOT_PREFLIGHT 23 {'P': [414], 'N': [402], 'H': [399]} 6
+GATE G0_LOT_FIELD_OFFSETS PASS
+Weight cache disk preflight {'missing_bytes': 16381516776, 'reserve_bytes': 2147483648, 'free_bytes': 252693053440, 'required_bytes': 18529000424, 'ok': True}
+GATE G0_WEIGHT_DISK True
+GATE G0_WEIGHTS_PINNED True
+GATE G0_MODEL_ABI True
+GATE G0_VRAM_AFTER_LOAD True
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+CELL 1 BLIND 16 H000 veto_R23
+CELL 2 BLIND 16 H001 veto_R23
+CELL 3 BLIND 16 H100 veto_B18
+CELL 4 BLIND 16 H101 veto_R23
+CELL 5 BLIND 17 H000 veto_R23
+CELL 6 BLIND 17 H001 keep
+CELL 7 BLIND 17 H100 keep
+CELL 8 BLIND 17 H101 veto_R23
+CELL 9 BLIND 18 H000 keep
+CELL 10 BLIND 18 H001 veto_R23
+CELL 11 BLIND 18 H100 keep
+CELL 12 BLIND 18 H101 keep
+CELL 13 BLIND 19 H000 veto_R23
+CELL 14 BLIND 19 H001 veto_R23
+CELL 15 BLIND 19 H100 keep
+CELL 16 BLIND 19 H101 veto_R23
+CELL 17 BLIND 20 H000 veto_R23
+CELL 18 BLIND 20 H001 veto_R23
+CELL 19 BLIND 20 H100 veto_R23
+CELL 20 BLIND 20 H101 keep
+CELL 21 BLIND 21 H000 veto_R23
+CELL 22 BLIND 21 H001 keep
+CELL 23 BLIND 21 H100 accepted
+CELL 24 BLIND 21 H101 veto_R23
+CELL 25 BLIND 22 H000 veto_R23
+CELL 26 BLIND 22 H001 veto_R23
+CELL 27 BLIND 22 H100 veto_R23
+CELL 28 BLIND 22 H101 keep
+CELL 29 BLIND 23 H000 veto_R23
+CELL 30 BLIND 23 H001 veto_R23
+CELL 31 BLIND 23 H100 keep
+CELL 32 BLIND 23 H101 veto_R23
+WORKER_VERDICT INSUFFICIENT_SELECTIVE_GAIN
+DRA39 GPU | INSUFFICIENT_SELECTIVE_GAIN
+8 aile, her ailede 2 kayıt durumu ve 2 harf düzeni. 32 karar birbiriyle ilişkili.
+Yöntem             Doğru   Düzelen   Bozulan   A/B dışı
+İlk cevap            13        0         0         0
+Sade soru            32       19         0         0
+Ters mantık          23       16         6         0
+Ters harf            13       11        11         0
+Çoğunluk             24       11         0         0
+İç kontrolsüz        23       16         6         0
+DRA-39               14        1         0         0
+R23 sade             24       11         0         0
+R23 ters mantık      13        4         4         0
+R23 ters harf        17        4         0         0
+18–23 dikkat         17        4         0         0
+Doğrudan 24–29        6        0         7         0
+23. katman sonu      18        5         0         0
+Karşıt kayıt          7        1         7         0
+Rastgele             14        4         3         0
+Yeniden hesaplanan   17        4         0         0
+Net değişim 1 | İki kontrolün de düzeltemediği düzeltmeler 0
+DRA-39 farkları {"selected":-9,"simple":-18,"vote":-10}
+Karar nedenleri {"accepted":1,"keep":10,"veto_B18":1,"veto_R23":20}
+Çelişkide seçilen kaynaklar {"inverse":13,"simple":9}
+İlk dört cevap aynı kayda ait. Son üçü ilk sorunun harf düzenine çevrilir. Eşit oyda ilk cevap korunur.
+İç kontrolsüz yöntem, aynı kaynak seçimini katman denetimi olmadan kullanır.
+Katman ve kontrol satırları tüm örneklerde ayrı ölçülür. Doğrudan 24–29 aktarımı ters harf taşır.
+Dört soru şablonu önceden tanımlıdır. Tek düzeltme turu uygulanır. Sonuç bu görevle sınırlıdır.
+
+PRIMARY {"selected":-9,"simple":-18,"vote":-10}
+VERDICT INSUFFICIENT_SELECTIVE_GAIN
+ZIP /content/AKBASCORE_DRA_39_T4/DRA_39_T4_20261221T164118Z_053188.zip SHA256 6fedb93db0deeb9e40b4b8c4c9556169a0e543c8ffcb5d327ea042141c679f3c
+ARCHIVE_STATUS {'choice': 'YES', 'status': 'VERIFIED', 'decided_after_verdict': True, 'files': 19, 'mismatched': [], 'dest': 'MyDrive/AKBASCORE_DRA_39_T4/DRA_39_T4_20261221T164118Z_053188'}
+
+Yerel ZIP indirmek için yeni hücre: from google.colab import files; files.download('/content/AKBASCORE_DRA_39_T4/DRA_39_T4_20261221T164118Z_053188.zip')
