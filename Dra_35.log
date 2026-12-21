@@ -1,0 +1,49 @@
+CPU SELFTEST PASS: panel, localization, null, heldout, random, side harm, self identity, evidence preservation, truncation, scope, replay coverage/hash, simulation isolation
+Deney çıktıları kendi Google Drive hesabınıza arşivlensin mi? [e/H] E
+Mounted at /content/drive
+Drive ön kontrolü geçti /content/drive/MyDrive/AKBASCORE_DRA_35_T4
+GATE G0_GPU_T4 True
+[kurulum] bitsandbytes eksik -> pip install bitsandbytes==0.51.0 (başka paket yükseltilmez)
+GATE G0_VERSIONS True
+GATE G0_HUB_ANONYMOUS_ACCESS True
+GATE G0_REVISION True
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GATE G0_TOKENIZER_FILES_PINNED True
+GATE G0_STOP_IDS True
+GATE G0_THINKING_MODES_DISTINCT True
+Weight cache disk preflight {'missing_bytes': 16381516776, 'reserve_bytes': 2147483648, 'free_bytes': 252694294528, 'required_bytes': 18529000424, 'ok': True}
+GATE G0_WEIGHT_DISK True
+GATE G0_WEIGHTS_PINNED True
+GATE G0_MODEL_ABI True
+GATE G0_VRAM_AFTER_LOAD True
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+CELL D1 0
+CELL D1 1
+CELL D1 2
+CELL D1 3
+D1 LOCALIZATION_GO ATTN_L24-29
+CELL D2 4
+CELL D2 5
+CELL D2 6
+CELL D2 7
+D2 CAUSAL_PATH_PILOT
+NATURAL BASE F4_T- TEST(SWITCHES) FILTERED 916
+CELL natural F4_T-
+NATURAL BASE F5_T- TEST(SWITCHES) FILTERED 758
+CELL natural F5_T-
+NATURAL BASE F6_T- TEST(SWITCHES) WHOLE_MEMORY_SCAN 918
+CELL natural F6_T-
+NATURAL BASE F7_T- TEST(SWITCHES) FILTERED 931
+CELL natural F7_T-
+NATURAL BASE F4_U- PRESS(SWITCH=D) FILTERED 1110
+CELL natural F4_U-
+NATURAL BASE F6_U- PRESS(SWITCH=B) FILTERED 535
+CELL natural F6_U-
+WORKER_VERDICT NATURAL_EVENTS_INSUFFICIENT
+VERDICT NATURAL_EVENTS_INSUFFICIENT
+ZIP /content/AKBASCORE_DRA_35_T4/DRA_35_T4_20261221T122550Z_a08e46.zip SHA256 ba9dc318111e1868cf9324b44b5ea723ed3ddfcb6ef805ded1932a4e6d805c68
+ARCHIVE_STATUS {'choice': 'YES', 'status': 'VERIFIED', 'decided_after_verdict': True, 'files': 22, 'mismatched': [], 'dest': 'MyDrive/AKBASCORE_DRA_35_T4/DRA_35_T4_20261221T122550Z_a08e46'}
+
+Yerel ZIP indirmek için yeni hücre: from google.colab import files; files.download('/content/AKBASCORE_DRA_35_T4/DRA_35_T4_20261221T122550Z_a08e46.zip')
