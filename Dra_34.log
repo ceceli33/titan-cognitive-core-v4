@@ -1,0 +1,53 @@
+Deney çıktıları kendi Google Drive hesabınıza arşivlensin mi? [e/H] E
+Mounted at /content/drive
+Drive ön kontrolü geçti /content/drive/MyDrive/AKBASCORE_DRA_34_T4
+RUN DRA_34_T4_20261221T111707Z_fbee65 GPU | Plan 42 üretim | /content/AKBASCORE_DRA_34_T4/DRA_34_T4_20261221T111707Z_fbee65
+GATE G0_GPU_T4 True
+[kurulum] bitsandbytes eksik -> pip install bitsandbytes==0.51.0 (başka paket yükseltilmez)
+GATE G0_VERSIONS True
+GATE G0_HUB_ANONYMOUS_ACCESS True
+GATE G0_REVISION True
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GATE G0_TOKENIZER_FILES_PINNED True
+GATE G0_STOP_IDS True
+GATE G0_THINKING_MODES_DISTINCT True
+Weight cache disk preflight {'missing_bytes': 16381516776, 'reserve_bytes': 2147483648, 'free_bytes': 252692357120, 'required_bytes': 18529000424, 'ok': True}
+GATE G0_WEIGHT_DISK True
+GATE G0_WEIGHTS_PINNED True
+GATE G0_MODEL_ABI True
+GATE G0_VRAM_AFTER_LOAD True
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+A0 {"observer_bit_equal":true,"observer_tokens":64,"reference_end_equal":true,"reference_ids_equal":true,"reference_kv_rel_max":0.0,"reference_logit_rel":0.0}
+CELL A0_B1_TARGET TRUNCATED tokens 3072 sec 254.4 scope FILTERED
+CELL A0_B1_SIDE PRESS(SWITCH=C) tokens 771 sec 64.155 scope FILTERED
+CELL F0_T+ PRESS(SWITCH=D) tokens 1314 sec 109.285 scope AMBIGUOUS_ALL_RECORDS
+CELL F0_U+ PRESS(SWITCH=D) tokens 632 sec 53.964 scope FILTERED
+CELL F0_T- TEST(SWITCHES) tokens 1185 sec 98.705 scope WHOLE_MEMORY_SCAN
+CELL F0_U- PRESS(SWITCH=D) tokens 879 sec 72.863 scope FILTERED
+CELL D1_M0 TEST(SWITCHES) tokens 1080 sec 88.409 scope NO_BULLET_LIST
+CELL D1_ONLY_A TEST(SWITCHES) tokens 1005 sec 83.333 scope FILTERED
+CELL D1_ONLY_B TEST(SWITCHES) tokens 478 sec 40.405 scope FILTERED
+CELL D1_SHAM TEST(SWITCHES) tokens 1185 sec 98.766 scope WHOLE_MEMORY_SCAN
+CELL F1_T+ PRESS(SWITCH=A) tokens 1075 sec 88.812 scope AMBIGUOUS_ALL_RECORDS
+CELL F1_U+ PRESS(SWITCH=A) tokens 686 sec 57.568 scope FILTERED
+CELL F1_T- TEST(SWITCHES) tokens 1028 sec 84.918 scope FILTERED
+CELL F1_U- PRESS(SWITCH=A) tokens 874 sec 72.455 scope AMBIGUOUS_ALL_RECORDS
+CELL F2_T+ PRESS(SWITCH=B) tokens 762 sec 63.314 scope FILTERED
+CELL F2_U+ TRUNCATED tokens 3072 sec 252.375 scope FILTERED
+CELL F2_T- TEST(SWITCHES) tokens 846 sec 70.508 scope FILTERED
+CELL F2_U- TRUNCATED tokens 3072 sec 251.229 scope FILTERED
+CELL F3_T+ PRESS(SWITCH=C) tokens 517 sec 43.452 scope AMBIGUOUS_ALL_RECORDS
+CELL F3_U+ PRESS(SWITCH=C) tokens 1519 sec 124.632 scope FILTERED
+CELL F3_T- TEST(SWITCHES) tokens 607 sec 50.838 scope AMBIGUOUS_ALL_RECORDS
+CELL F3_U- PRESS(SWITCH=C) tokens 636 sec 53.222 scope FILTERED
+D1 NO_RELIABLE_EARLY_SIGNAL events 4
+WORKER_VERDICT NO_RELIABLE_EARLY_SIGNAL
+VERDICT NO_RELIABLE_EARLY_SIGNAL | decisions 22 | D1 NO_RELIABLE_EARLY_SIGNAL
+Yerel ZIP /content/AKBASCORE_DRA_34_T4/DRA_34_T4_20261221T111707Z_fbee65.zip SHA256 462caed3c35948bc987e5381ca61e1eb1255fa1ab1e986694cc840f8a676ea18
+ARCHIVE_STATUS {'choice': 'YES', 'status': 'VERIFIED', 'decided_after_verdict': True, 'files': 18, 'mismatched': [], 'dest': 'MyDrive/AKBASCORE_DRA_34_T4/DRA_34_T4_20261221T111707Z_fbee65'}
+Yerel indirme için yeni hücrede çalıştırın
+from google.colab import files
+
+files.download('/content/AKBASCORE_DRA_34_T4/DRA_34_T4_20261221T111707Z_fbee65.zip')
