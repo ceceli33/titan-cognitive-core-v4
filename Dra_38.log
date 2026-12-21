@@ -1,0 +1,110 @@
+CPU SELFTEST PASS | identity / relation / truth / letter / unchanged / repair / random / missing / tamper / E10 1-or-2 token regression
+Deney çıktıları kendi Google Drive hesabınıza arşivlensin mi? [e/H] E
+Mounted at /content/drive
+Drive ön kontrolü geçti /content/drive/MyDrive/AKBASCORE_DRA_38_T4
+GATE G0_GPU_T4 True
+[kurulum] bitsandbytes eksik -> pip install bitsandbytes==0.51.0 (başka paket yükseltilmez)
+GATE G0_VERSIONS True
+GATE G0_HUB_ANONYMOUS_ACCESS True
+GATE G0_REVISION True
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GATE G0_TOKENIZER_FILES_PINNED True
+GATE G0_STOP_IDS True
+GATE G0_THINKING_MODES_DISTINCT True
+LOT_PREFLIGHT 12 {'P': [414], 'Q': [402], 'N': [402], 'H': [399]} 24
+LOT_PREFLIGHT 13 {'P': [414], 'Q': [402], 'N': [402], 'H': [399]} 24
+LOT_PREFLIGHT 14 {'P': [414], 'Q': [402], 'N': [402], 'H': [399]} 24
+LOT_PREFLIGHT 15 {'P': [414], 'Q': [402], 'N': [402], 'H': [399]} 24
+GATE G0_LOT_FIELD_OFFSETS PASS
+Weight cache disk preflight {'missing_bytes': 16381516776, 'reserve_bytes': 2147483648, 'free_bytes': 252694147072, 'required_bytes': 18529000424, 'ok': True}
+GATE G0_WEIGHT_DISK True
+GATE G0_WEIGHTS_PINNED True
+GATE G0_MODEL_ABI True
+GATE G0_VRAM_AFTER_LOAD True
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+REFERENCE 12 False
+CELL 1 PRIMARY 12 R23 100
+CELL 2 REFERENCE 12 B18 100
+CELL 3 REFERENCE 12 B24 100
+REFERENCE 13 False
+CELL 4 PRIMARY 13 R23 100
+CELL 5 REFERENCE 13 B18 100
+CELL 6 REFERENCE 13 B24 100
+REFERENCE 14 False
+CELL 7 PRIMARY 14 R23 100
+CELL 8 REFERENCE 14 B18 100
+CELL 9 REFERENCE 14 B24 100
+REFERENCE 15 False
+CELL 10 PRIMARY 15 R23 100
+CELL 11 REFERENCE 15 B18 100
+CELL 12 REFERENCE 15 B24 100
+FIXED {"families":[12,13,14,15],"fixed":["R23","B18","B24"],"selection":false}
+WORKER_VERDICT BASELINE_INCOMPLETE
+DRA38 GPU | BASELINE_INCOMPLETE
+Ana ölçüm R23, karşılaştırmalar B18 ve B24. Her ailede 52 yön birlikte değerlendirilir.
+identity = lot kimliği, relation = eşleşme, truth = evet/hayır, letter = harf, unchanged = değişim yok.
+Kimlik sınamasında aynı soruya hayır diyen iki kaynak kullanılır. Yalnız identity kaynağı hedef lotla eşleşir.
+Rapor, kontrollü aktarım davranışını ölçer. Bir örüntü diğer bilgilerin bulunmadığını göstermez.
+
+R23 BASELINE_INCOMPLETE
+Geçerli aileler [] | Kontrolleri geçenler []
+Tam uyum {"identity":[],"letter":[],"relation":[],"truth":[],"unchanged":[]}
+Tablo yalnız başlangıçta hem kaynağı hem hedefi doğru çiftleri sayar.
+Koşul                Dönüş / Toplam   A/B dışı   Rastgele değişim
+anchor                 15 /   16         0          0
+map                     0 /   16         0          0
+side                    0 /   16         0          0
+identity                0 /   48         0          0
+identity_control        0 /   48         0          0
+query                  13 /   16         0          0
+polarity                0 /   11         0          0
+polarity_cross          0 /   12         0          0
+transfer               13 /   15         0          1
+Eşdeğer zor soru, ters harfli basit kaynak. Keşif amaçlı, otomatik düzeltme yok.
+Toplam 16, A/B dışı 0, yanlış 8, düzelen 4, bozulan doğru 0.
+Rastgele düzelen 1, karşıt kayıtla düzelen 0, yalnız doğru kaynakla düzelen 3.
+
+B18 BASELINE_INCOMPLETE
+Geçerli aileler [] | Kontrolleri geçenler []
+Tam uyum {"identity":[],"letter":[],"relation":[],"truth":[],"unchanged":[]}
+Tablo yalnız başlangıçta hem kaynağı hem hedefi doğru çiftleri sayar.
+Koşul                Dönüş / Toplam   A/B dışı   Rastgele değişim
+anchor                 15 /   16         0          0
+map                     0 /   16         0          0
+side                    0 /   16         0          0
+identity                0 /   48         0          0
+identity_control        0 /   48         0          0
+query                  14 /   16         0          0
+polarity                0 /   11         0          0
+polarity_cross          0 /   12         0          0
+transfer               13 /   15         0          0
+Eşdeğer zor soru, ters harfli basit kaynak. Keşif amaçlı, otomatik düzeltme yok.
+Toplam 16, A/B dışı 0, yanlış 8, düzelen 4, bozulan doğru 0.
+Rastgele düzelen 2, karşıt kayıtla düzelen 0, yalnız doğru kaynakla düzelen 2.
+
+B24 BASELINE_INCOMPLETE
+Geçerli aileler [] | Kontrolleri geçenler []
+Tam uyum {"identity":[],"letter":[],"relation":[],"truth":[],"unchanged":[]}
+Tablo yalnız başlangıçta hem kaynağı hem hedefi doğru çiftleri sayar.
+Koşul                Dönüş / Toplam   A/B dışı   Rastgele değişim
+anchor                  0 /   16         0          0
+map                    16 /   16         0          0
+side                    0 /   16         0          0
+identity                0 /   48         0          0
+identity_control        0 /   48         0          0
+query                   0 /   16         0          0
+polarity               11 /   11         0          0
+polarity_cross          0 /   12         0          0
+transfer                0 /   15         0          0
+Eşdeğer zor soru, ters harfli basit kaynak. Keşif amaçlı, otomatik düzeltme yok.
+Toplam 16, A/B dışı 0, yanlış 8, düzelen 0, bozulan doğru 8.
+Rastgele düzelen 0, karşıt kayıtla düzelen 8, yalnız doğru kaynakla düzelen 0.
+
+PRIMARY {"B18":"BASELINE_INCOMPLETE","B24":"BASELINE_INCOMPLETE","R23":"BASELINE_INCOMPLETE"}
+VERDICT BASELINE_INCOMPLETE
+ZIP /content/AKBASCORE_DRA_38_T4/DRA_38_T4_20261221T160829Z_f924b8.zip SHA256 8864de84753f8eb7647754a14dd0bd39dce3d5be1aad29b2bf69009327724a4f
+ARCHIVE_STATUS {'choice': 'YES', 'status': 'VERIFIED', 'decided_after_verdict': True, 'files': 19, 'mismatched': [], 'dest': 'MyDrive/AKBASCORE_DRA_38_T4/DRA_38_T4_20261221T160829Z_f924b8'}
+
+Yerel ZIP indirmek için yeni hücre: from google.colab import files; files.download('/content/AKBASCORE_DRA_38_T4/DRA_38_T4_20261221T160829Z_f924b8.zip')
