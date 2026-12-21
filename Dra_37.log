@@ -1,0 +1,171 @@
+CPU SELFTEST PASS | joint / letter / null / clamp / relay / dose / harm / random / missing / tamper / E10 1-or-2 token regression
+Deney çıktıları kendi Google Drive hesabınıza arşivlensin mi? [e/H] E
+Mounted at /content/drive
+Drive ön kontrolü geçti /content/drive/MyDrive/AKBASCORE_DRA_37_T4
+GATE G0_GPU_T4 True
+[kurulum] bitsandbytes eksik -> pip install bitsandbytes==0.51.0 (başka paket yükseltilmez)
+GATE G0_VERSIONS True
+GATE G0_HUB_ANONYMOUS_ACCESS True
+GATE G0_REVISION True
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GATE G0_TOKENIZER_FILES_PINNED True
+GATE G0_STOP_IDS True
+GATE G0_THINKING_MODES_DISTINCT True
+LOT_PREFLIGHT 8 length 414 changed [2, 2, 2, 2]
+LOT_PREFLIGHT 9 length 414 changed [2, 2, 2, 2]
+LOT_PREFLIGHT 10 length 414 changed [2, 2, 2, 2]
+LOT_PREFLIGHT 11 length 414 changed [2, 2, 2, 2]
+GATE G0_LOT_FIELD_OFFSETS PASS
+Weight cache disk preflight {'missing_bytes': 16381516776, 'reserve_bytes': 2147483648, 'free_bytes': 252694319104, 'required_bytes': 18529000424, 'ok': True}
+GATE G0_WEIGHT_DISK True
+GATE G0_WEIGHTS_PINNED True
+GATE G0_MODEL_ABI True
+GATE G0_VRAM_AFTER_LOAD True
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+REFERENCE 8 True
+CELL 1 PRIMARY 8 B18 100
+CELL 2 EXPLORATORY 8 B18 50
+CELL 3 EXPLORATORY 8 B18 75
+CELL 4 EXPLORATORY 8 B18 25
+CELL 5 PRIMARY 8 B24 100
+CELL 6 PRIMARY 8 B12 100
+CELL 7 EXPLORATORY 8 drop23 100
+CELL 8 EXPLORATORY 8 A23 100
+CELL 9 EXPLORATORY 8 A24 100
+CELL 10 EXPLORATORY 8 M23 100
+CELL 11 EXPLORATORY 8 M24 100
+CELL 12 EXPLORATORY 8 R23 100
+CELL 13 EXPLORATORY 8 R24 100
+CELL 14 EXPLORATORY 8 hold_M23 100
+CELL 15 EXPLORATORY 8 hold_A24 100
+CELL 16 EXPLORATORY 8 hold_M24 100
+CELL 17 EXPLORATORY 8 hold_A24_29 100
+CELL 18 EXPLORATORY 8 hold_M24_29 100
+CELL 19 EXPLORATORY 8 hold_AM24_29 100
+CELL 20 EXPLORATORY 8 hold_AM30_35 100
+CELL 21 EXPLORATORY 8 hold_R23 100
+CELL 22 EXPLORATORY 8 relay_A 100
+CELL 23 EXPLORATORY 8 relay_M 100
+CELL 24 EXPLORATORY 8 relay_AM 100
+REFERENCE 9 True
+CELL 25 PRIMARY 9 B18 100
+CELL 26 EXPLORATORY 9 B18 50
+CELL 27 EXPLORATORY 9 B18 75
+CELL 28 EXPLORATORY 9 B18 25
+CELL 29 PRIMARY 9 B24 100
+CELL 30 PRIMARY 9 B12 100
+CELL 31 EXPLORATORY 9 drop23 100
+CELL 32 EXPLORATORY 9 A23 100
+CELL 33 EXPLORATORY 9 A24 100
+CELL 34 EXPLORATORY 9 M23 100
+CELL 35 EXPLORATORY 9 M24 100
+CELL 36 EXPLORATORY 9 R23 100
+CELL 37 EXPLORATORY 9 R24 100
+CELL 38 EXPLORATORY 9 hold_M23 100
+CELL 39 EXPLORATORY 9 hold_A24 100
+CELL 40 EXPLORATORY 9 hold_M24 100
+CELL 41 EXPLORATORY 9 hold_A24_29 100
+CELL 42 EXPLORATORY 9 hold_M24_29 100
+CELL 43 EXPLORATORY 9 hold_AM24_29 100
+CELL 44 EXPLORATORY 9 hold_AM30_35 100
+CELL 45 EXPLORATORY 9 hold_R23 100
+CELL 46 EXPLORATORY 9 relay_A 100
+CELL 47 EXPLORATORY 9 relay_M 100
+CELL 48 EXPLORATORY 9 relay_AM 100
+REFERENCE 10 True
+CELL 49 PRIMARY 10 B18 100
+CELL 50 EXPLORATORY 10 B18 50
+CELL 51 EXPLORATORY 10 B18 75
+CELL 52 EXPLORATORY 10 B18 25
+CELL 53 PRIMARY 10 B24 100
+CELL 54 PRIMARY 10 B12 100
+CELL 55 EXPLORATORY 10 drop23 100
+CELL 56 EXPLORATORY 10 A23 100
+CELL 57 EXPLORATORY 10 A24 100
+CELL 58 EXPLORATORY 10 M23 100
+CELL 59 EXPLORATORY 10 M24 100
+CELL 60 EXPLORATORY 10 R23 100
+CELL 61 EXPLORATORY 10 R24 100
+CELL 62 EXPLORATORY 10 hold_M23 100
+CELL 63 EXPLORATORY 10 hold_A24 100
+CELL 64 EXPLORATORY 10 hold_M24 100
+CELL 65 EXPLORATORY 10 hold_A24_29 100
+CELL 66 EXPLORATORY 10 hold_M24_29 100
+CELL 67 EXPLORATORY 10 hold_AM24_29 100
+CELL 68 EXPLORATORY 10 hold_AM30_35 100
+CELL 69 EXPLORATORY 10 hold_R23 100
+CELL 70 EXPLORATORY 10 relay_A 100
+CELL 71 EXPLORATORY 10 relay_M 100
+CELL 72 EXPLORATORY 10 relay_AM 100
+REFERENCE 11 True
+CELL 73 PRIMARY 11 B18 100
+CELL 74 EXPLORATORY 11 B18 50
+CELL 75 EXPLORATORY 11 B18 75
+CELL 76 EXPLORATORY 11 B18 25
+CELL 77 PRIMARY 11 B24 100
+CELL 78 PRIMARY 11 B12 100
+CELL 79 EXPLORATORY 11 drop23 100
+CELL 80 EXPLORATORY 11 A23 100
+CELL 81 EXPLORATORY 11 A24 100
+CELL 82 EXPLORATORY 11 M23 100
+CELL 83 EXPLORATORY 11 M24 100
+CELL 84 EXPLORATORY 11 R23 100
+CELL 85 EXPLORATORY 11 R24 100
+CELL 86 EXPLORATORY 11 hold_M23 100
+CELL 87 EXPLORATORY 11 hold_A24 100
+CELL 88 EXPLORATORY 11 hold_M24 100
+CELL 89 EXPLORATORY 11 hold_A24_29 100
+CELL 90 EXPLORATORY 11 hold_M24_29 100
+CELL 91 EXPLORATORY 11 hold_AM24_29 100
+CELL 92 EXPLORATORY 11 hold_AM30_35 100
+CELL 93 EXPLORATORY 11 hold_R23 100
+CELL 94 EXPLORATORY 11 relay_A 100
+CELL 95 EXPLORATORY 11 relay_M 100
+CELL 96 EXPLORATORY 11 relay_AM 100
+FIXED {"families":[8,9,10,11],"fixed":["B18","B24","B12"],"selection":false}
+WORKER_VERDICT EARLY_MEMBERSHIP_LATE_LETTER_PILOT
+DRA37 GPU | EARLY_MEMBERSHIP_LATE_LETTER_PILOT
+Ortak örüntü gösteren aileler: [8, 9, 10, 11]
+Her sayı, geçerli ailelerde cevabın diğer harfe döndüğü yön sayısıdır.
+SAME: üyelik değişir. CROSS: üyelik ve kod değişir. MAP: yalnız kod değişir.
+Üyelik örüntüsü SAME ve CROSS, harf örüntüsü SAME ve MAP dönüşü gerektirir.
+Son iki sütun CROSS için B18 ile eşleştirilmiştir. ? çıktılar dönüş sayılmaz.
+Kol                 Toplam SAME CROSS MAP YanEtki(aile) GeriDönen EkDönüş
+B18                     16   16    16   0             0         -       -
+B18_50                  16    4     3   0             0        13       0
+B18_75                  16   10    10   0             0         6       0
+B18_25                  16    0     0   0             0        16       0
+B24                     16   16     0  16             0        16       0
+B12                     16   16     0  16             0        16       0
+drop23                  16    8     8   0             0         8       0
+A23                     16    3     0   0             0        16       0
+A24                     16    8     0   4             0        16       0
+M23                     16    0     3   0             0        13       0
+M24                     16    0     0   0             0        16       0
+R23                     16   16    16   0             0         0       0
+R24                     16   16    12   4             0         4       0
+hold_M23                16   11     9   0             0         7       0
+hold_A24                16    7     7   0             0         9       0
+hold_M24                16   14    13   0             0         3       0
+hold_A24_29             16    0     0   0             0        16       0
+hold_M24_29             16   11    10   0             0         6       0
+hold_AM24_29            16    0     0   0             0        16       0
+hold_AM30_35            16    0     0   0             0        16       0
+hold_R23                16    0     0   0             0        16       0
+relay_A                 16   16    16   0             0         0       0
+relay_M                 16    4     4   0             0        12       0
+relay_AM                16   16    16   0             0         0       0
+B18, B24 ve B12 tam doz ana testtir. Diğer kollar keşif amaçlıdır.
+hold = B18 uygulanırken belirtilen çıkışı alıcının ilk değerine sabitle.
+relay = B18 altındaki ara çıktıları temiz alıcıda tek başına oynat.
+A dikkat, M MLP, R katman sonu. Katmanlar sıfırdan başlar.
+Bu ölçüm kendiliğinden hata düzeltmeyi veya genel anlam aktarımını göstermez.
+
+PRIMARY {"blocks":{"B12":{"eligible":[8,9,10,11],"letter":[8,9,10,11],"membership":[],"side_damage":[]},"B18":{"eligible":[8,9,10,11],"letter":[],"membership":[8,9,10,11],"side_damage":[]},"B24":{"eligible":[8,9,10,11],"letter":[8,9,10,11],"membership":[],"side_damage":[]}},"joint":[8,9,10,11],"label":"EARLY_MEMBERSHIP_LATE_LETTER_PILOT"}
+VERDICT EARLY_MEMBERSHIP_LATE_LETTER_PILOT
+ZIP /content/AKBASCORE_DRA_37_T4/DRA_37_T4_20261221T153444Z_e1103f.zip SHA256 d39a3bdfdff87c5646970a4c4762c070f98ac9cc247f488e81c2b522a46954ae
+ARCHIVE_STATUS {'choice': 'YES', 'status': 'VERIFIED', 'decided_after_verdict': True, 'files': 19, 'mismatched': [], 'dest': 'MyDrive/AKBASCORE_DRA_37_T4/DRA_37_T4_20261221T153444Z_e1103f'}
+
+Yerel ZIP indirmek için yeni hücre: from google.colab import files; files.download('/content/AKBASCORE_DRA_37_T4/DRA_37_T4_20261221T153444Z_e1103f.zip')
