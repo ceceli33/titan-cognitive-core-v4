@@ -1,0 +1,183 @@
+CPU SELFTEST PASS | membership / letter / null / head / dose / harm / random / missing / tamper / E10 1-or-2 token regression
+Deney çıktıları kendi Google Drive hesabınıza arşivlensin mi? [e/H] E
+Mounted at /content/drive
+Drive ön kontrolü geçti /content/drive/MyDrive/AKBASCORE_DRA_36_T4
+GATE G0_GPU_T4 True
+[kurulum] bitsandbytes eksik -> pip install bitsandbytes==0.51.0 (başka paket yükseltilmez)
+GATE G0_VERSIONS True
+GATE G0_HUB_ANONYMOUS_ACCESS True
+GATE G0_REVISION True
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GATE G0_TOKENIZER_FILES_PINNED True
+GATE G0_STOP_IDS True
+GATE G0_THINKING_MODES_DISTINCT True
+LOT_PREFLIGHT 0 length 414 changed [2, 2, 2, 2]
+LOT_PREFLIGHT 1 length 414 changed [2, 2, 2, 2]
+LOT_PREFLIGHT 4 length 414 changed [2, 2, 2, 2]
+LOT_PREFLIGHT 5 length 414 changed [2, 2, 2, 2]
+LOT_PREFLIGHT 6 length 414 changed [2, 2, 2, 2]
+LOT_PREFLIGHT 7 length 414 changed [2, 2, 2, 2]
+GATE G0_LOT_FIELD_OFFSETS PASS
+Weight cache disk preflight {'missing_bytes': 16381516776, 'reserve_bytes': 2147483648, 'free_bytes': 252694585344, 'required_bytes': 18529000424, 'ok': True}
+GATE G0_WEIGHT_DISK True
+GATE G0_WEIGHTS_PINNED True
+GATE G0_MODEL_ABI True
+GATE G0_VRAM_AFTER_LOAD True
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+REFERENCE 0 True
+CELL D1 0
+REFERENCE 1 True
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+CELL D1 0
+CELL D1 1
+D1 {"head_order":[29,31,30,13,28,5,23,15,0,8,22,11,1,3,4,6,10,16,18,19,20,25,26,2,17,7,14,27,9,24,21,12],"head_scan_layer":24,"heads":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],"layers":[18,19,20,21,22,23,24,25,26,27,28,29],"primary_dose":100,"reference":"B12","selected":"B12","selected_score":{"cross":-0.029693,"eligible":[0,1],"flips":{"cross":[],"map":[0,1],"random":[],"random_same":[],"same":[0,1]},"map":1.042182,"same":1.013534,"side_damage":[]},"status":"GO"}
+REFERENCE 4 True
+CELL D2 4
+CELL D2 4
+CELL D2 4
+CELL D2 4
+REFERENCE 5 True
+CELL D2 5
+CELL D2 5
+CELL D2 5
+CELL D2 5
+REFERENCE 6 True
+CELL D2 6
+CELL D2 6
+CELL D2 6
+CELL D2 6
+REFERENCE 7 True
+CELL D2 7
+CELL D2 7
+CELL D2 7
+CELL D2 7
+WORKER_VERDICT LETTER_PATTERN_PILOT
+VERDICT LETTER_PATTERN_PILOT
+ZIP /content/AKBASCORE_DRA_36_T4/DRA_36_T4_20261221T140912Z_5429c8.zip SHA256 fe3147d5242b3020aabea29384a48923e202918f41635f8265c144f8b5b47268
+ARCHIVE_STATUS {'choice': 'YES', 'status': 'VERIFIED', 'decided_after_verdict': True, 'files': 19, 'mismatched': [], 'dest': 'MyDrive/AKBASCORE_DRA_36_T4/DRA_36_T4_20261221T140912Z_5429c8'}
+
+Yerel ZIP indirmek için yeni hücre: from google.colab import files; files.download('/content/AKBASCORE_DRA_36_T4/DRA_36_T4_20261221T140912Z_5429c8.zip')
