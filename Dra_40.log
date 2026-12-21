@@ -1,0 +1,111 @@
+CPU SELFTEST PASS | paired AB-XY / decomposition / abstention / replay / tamper / E10 1-or-2 token regression
+Deney çıktıları kendi Google Drive hesabınıza arşivlensin mi? [e/H] E
+Mounted at /content/drive
+Drive ön kontrolü geçti /content/drive/MyDrive/AKBASCORE_DRA_40_T4
+GATE G0_GPU_T4 True
+[kurulum] bitsandbytes eksik -> pip install bitsandbytes==0.51.0 (başka paket yükseltilmez)
+GATE G0_VERSIONS True
+GATE G0_HUB_ANONYMOUS_ACCESS True
+GATE G0_REVISION True
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GATE G0_TOKENIZER_FILES_PINNED True
+GATE G0_STOP_IDS True
+GATE G0_THINKING_MODES_DISTINCT True
+LOT_PREFLIGHT 24 {'PAB': [414], 'PXY': [414], 'HAB': [399], 'HXY': [399]} 8
+LOT_PREFLIGHT 25 {'PAB': [414], 'PXY': [414], 'HAB': [399], 'HXY': [399]} 8
+LOT_PREFLIGHT 26 {'PAB': [414], 'PXY': [414], 'HAB': [403], 'HXY': [403]} 8
+LOT_PREFLIGHT 27 {'PAB': [414], 'PXY': [414], 'HAB': [403], 'HXY': [403]} 8
+LOT_PREFLIGHT 28 {'PAB': [414], 'PXY': [414], 'HAB': [399], 'HXY': [399]} 8
+LOT_PREFLIGHT 29 {'PAB': [414], 'PXY': [414], 'HAB': [399], 'HXY': [399]} 8
+LOT_PREFLIGHT 30 {'PAB': [414], 'PXY': [414], 'HAB': [403], 'HXY': [403]} 8
+LOT_PREFLIGHT 31 {'PAB': [414], 'PXY': [414], 'HAB': [403], 'HXY': [403]} 8
+GATE G0_LOT_FIELD_OFFSETS PASS
+Weight cache disk preflight {'missing_bytes': 16381516776, 'reserve_bytes': 2147483648, 'free_bytes': 252693745664, 'required_bytes': 18529000424, 'ok': True}
+GATE G0_WEIGHT_DISK True
+GATE G0_WEIGHTS_PINNED True
+GATE G0_MODEL_ABI True
+GATE G0_VRAM_AFTER_LOAD True
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+CELL 1 BLIND 24 H000 confirm
+CELL 2 BLIND 24 H010 change
+CELL 3 BLIND 24 H100 change
+CELL 4 BLIND 24 H110 confirm
+CELL 5 BLIND 25 H000 change
+CELL 6 BLIND 25 H010 change
+CELL 7 BLIND 25 H100 change
+CELL 8 BLIND 25 H110 change
+CELL 9 BLIND 26 H000 confirm
+CELL 10 BLIND 26 H010 confirm
+CELL 11 BLIND 26 H100 confirm
+CELL 12 BLIND 26 H110 confirm
+CELL 13 BLIND 27 H000 change
+CELL 14 BLIND 27 H010 confirm
+CELL 15 BLIND 27 H100 confirm
+CELL 16 BLIND 27 H110 confirm
+CELL 17 BLIND 28 H000 confirm
+CELL 18 BLIND 28 H010 change
+CELL 19 BLIND 28 H100 change
+CELL 20 BLIND 28 H110 confirm
+CELL 21 BLIND 29 H000 change
+CELL 22 BLIND 29 H010 change
+CELL 23 BLIND 29 H100 confirm
+CELL 24 BLIND 29 H110 confirm
+CELL 25 BLIND 30 H000 confirm
+CELL 26 BLIND 30 H010 abstain
+CELL 27 BLIND 30 H100 confirm
+CELL 28 BLIND 30 H110 confirm
+CELL 29 BLIND 31 H000 change
+CELL 30 BLIND 31 H010 confirm
+CELL 31 BLIND 31 H100 confirm
+CELL 32 BLIND 31 H110 confirm
+WORKER_VERDICT TOO_FEW_SIMPLE_ERRORS
+DRA40 GPU | TOO_FEW_SIMPLE_ERRORS
+8 aile × 2 kayıt × 2 harf takımı. 32 eşleştirilmiş karar bağımsız değildir.
+Tek = ilk harf düzeni. Çift = normal ve ters düzenin logit farkları karşılaştırılır.
+Düzelen ve bozulan sayıları ilk zor cevaba göredir. ? eşitlik veya geçersiz çıktı.
+Yöntem                   Doğru  Düzelen Bozulan   ?   AB  XY  Son Orta
+İlk zor cevap              16       0       0   0    9   7    7    9
+Sade tek                   32      16       0   0   16  16   16   16
+Zor çift                   14       3       5   0    7   7    7    7
+Sade çift                  32      16       0   0   16  16   16   16
+Çoğunluk                   21       5       0   0   13   8   11   10
+Birleşik puan              31      15       0   0   16  15   16   15
+R23 aktarım tek            24       8       0   0   12  12   12   12
+R23 aktarım çift           27      11       0   0   15  12   14   13
+18–23 aktarım çift         26      11       1   0   14  12   13   13
+R23 ortalama tek           23       9       2   0   12  11   12   11
+R23 ortalama çift          28      12       0   0   16  12   14   14
+R23 fark çift              16       4       4   0    8   8    8    8
+24–29 tek                  14       1       3   0    8   6    7    7
+24–29 çift                 10       1       7   0    4   6    6    4
+Birlikte tek               25      11       2   0   13  12   14   11
+Birlikte çift              29      13       0   0   16  13   14   15
+Birlikte rastgele          11       1       6   0    4   7    6    5
+Birlikte karşıt kayıt       1       0      15   0    0   1    0    1
+R23 rastgele               11       3       8   0    5   6    6    5
+R23 karşıt kayıt            5       0      11   0    1   4    2    3
+DRA-40 kararı              28      12       0   0   16  12   14   14
+Ortalama mutlak ortak puan B ve değişen puan S. Çelişki = ters kodda aynı harf.
+Yöntem                     |B|      |S|    Çelişki
+Zor çift                   1.94     3.90      11
+Sade çift                  3.36    13.79       0
+R23 aktarım çift           3.59     5.78       8
+R23 ortalama çift          4.90     5.77      12
+R23 fark çift              1.88     3.87       7
+24–29 çift                 2.10     3.26      12
+Birlikte çift              5.12     5.62      15
+Sade çiftte yanlış sayısı 0 | Aileler []
+Sade çiftin yanlışlarından düzeltilen 0 | Sade çiftin doğrularından kaybedilen 4
+Kararlar {"abstain":1,"change":12,"confirm":19}
+DRA-40 doğru sayısı farkları {"foil":27,"hard":14,"original":12,"pooled":-3,"random":17,"simple":-4,"simple_single":-4,"vote":7}
+R23 ortalama ve birleşik çift aynı kararı verirse uygula. Aksi halde ilk zor cevabı koru.
+Ortak bileşenin harf yanlılığı olup olmadığı araştırma sorusudur. Şablonlar sabittir.
+
+PRIMARY {"foil":27,"hard":14,"original":12,"pooled":-3,"random":17,"simple":-4,"simple_single":-4,"vote":7}
+VERDICT TOO_FEW_SIMPLE_ERRORS
+ZIP /content/AKBASCORE_DRA_40_T4/DRA_40_T4_20261221T180708Z_1b4ac0.zip SHA256 7ff6788a24b9a25a9f9d39b885419932d5147837a8bac94979f34425043640da
+ARCHIVE_STATUS {'choice': 'YES', 'status': 'VERIFIED', 'decided_after_verdict': True, 'files': 19, 'mismatched': [], 'dest': 'MyDrive/AKBASCORE_DRA_40_T4/DRA_40_T4_20261221T180708Z_1b4ac0'}
+
+Yerel ZIP indirmek için yeni hücre: from google.colab import files; files.download('/content/AKBASCORE_DRA_40_T4/DRA_40_T4_20261221T180708Z_1b4ac0.zip')
