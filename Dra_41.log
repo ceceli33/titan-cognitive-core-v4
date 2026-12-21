@@ -1,0 +1,104 @@
+C++17 NATIVE SELFTEST PASS 75583329e0534bf307550eba6118870763ff9e14310becd2decaf8cc06c69c49
+CPU SELFTEST PASS | paired AB-XY / decomposition / abstention / replay / tamper / E10 1-or-2 token regression
+Deney çıktıları kendi Google Drive hesabınıza arşivlensin mi? [e/H] E
+Mounted at /content/drive
+Drive ön kontrolü geçti /content/drive/MyDrive/AKBASCORE_DRA_41_T4
+GATE NATIVE_CPP17 PASS 9b81413c9e5238aeac2ff9c23b9aa1dc34ff27ca05c20197fab8970067b2db8e
+GATE G0_GPU_T4 True
+[kurulum] bitsandbytes eksik -> pip install bitsandbytes==0.51.0 (başka paket yükseltilmez)
+GATE G0_VERSIONS True
+GATE G0_HUB_ANONYMOUS_ACCESS True
+GATE G0_REVISION True
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GATE G0_TOKENIZER_FILES_PINNED True
+GATE G0_STOP_IDS True
+GATE G0_THINKING_MODES_DISTINCT True
+LOT_PREFLIGHT 32 {'PAB': [414], 'PXY': [414], 'HAB': [399], 'HXY': [399]} 8
+LOT_PREFLIGHT 33 {'PAB': [414], 'PXY': [414], 'HAB': [399], 'HXY': [399]} 8
+LOT_PREFLIGHT 34 {'PAB': [414], 'PXY': [414], 'HAB': [403], 'HXY': [403]} 8
+LOT_PREFLIGHT 35 {'PAB': [414], 'PXY': [414], 'HAB': [403], 'HXY': [403]} 8
+LOT_PREFLIGHT 36 {'PAB': [414], 'PXY': [414], 'HAB': [399], 'HXY': [399]} 8
+LOT_PREFLIGHT 37 {'PAB': [414], 'PXY': [414], 'HAB': [399], 'HXY': [399]} 8
+LOT_PREFLIGHT 38 {'PAB': [414], 'PXY': [414], 'HAB': [403], 'HXY': [403]} 8
+LOT_PREFLIGHT 39 {'PAB': [414], 'PXY': [414], 'HAB': [403], 'HXY': [403]} 8
+GATE G0_LOT_FIELD_OFFSETS PASS
+Weight cache disk preflight {'missing_bytes': 16381516776, 'reserve_bytes': 2147483648, 'free_bytes': 252693106688, 'required_bytes': 18529000424, 'ok': True}
+GATE G0_WEIGHT_DISK True
+GATE G0_WEIGHTS_PINNED True
+GATE G0_MODEL_ABI True
+GATE G0_VRAM_AFTER_LOAD True
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+CELL 1 GPU 32 H000 half
+CELL 2 GPU 32 H010 manifold
+CELL 3 GPU 32 H100 half
+CELL 4 GPU 32 H110 half
+CELL 5 GPU 33 H000 manifold
+CELL 6 GPU 33 H010 manifold
+CELL 7 GPU 33 H100 half
+CELL 8 GPU 33 H110 half
+CELL 9 GPU 34 H000 half
+CELL 10 GPU 34 H010 half
+CELL 11 GPU 34 H100 half
+CELL 12 GPU 34 H110 half
+CELL 13 GPU 35 H000 half
+CELL 14 GPU 35 H010 half
+CELL 15 GPU 35 H100 half
+CELL 16 GPU 35 H110 half
+CELL 17 GPU 36 H000 half
+CELL 18 GPU 36 H010 manifold
+CELL 19 GPU 36 H100 half
+CELL 20 GPU 36 H110 half
+CELL 21 GPU 37 H000 half
+CELL 22 GPU 37 H010 half
+CELL 23 GPU 37 H100 half
+CELL 24 GPU 37 H110 half
+CELL 25 GPU 38 H000 manifold
+CELL 26 GPU 38 H010 half
+CELL 27 GPU 38 H100 half
+CELL 28 GPU 38 H110 half
+CELL 29 GPU 39 H000 half
+CELL 30 GPU 39 H010 half
+CELL 31 GPU 39 H100 half
+CELL 32 GPU 39 H110 half
+CPP_CALLS 4672
+WORKER_VERDICT GEOMETRY_SIGNAL_PILOT / TOO_FEW_SIMPLE_ERRORS
+DRA41 GPU | GEOMETRY_SIGNAL_PILOT / TOO_FEW_SIMPLE_ERRORS
+C++17 | Son soru tokenı, katman 18–23. 8 aile, 32 eşli karar.
+Düzelen ve bozulan ilk zor cevaba göre. Yön, zor çiftin puanından doğru tarafa hareket sayısı.
+L2, katmanlara uygulanan adımların kareleri toplamının karekökünün ortalamasıdır.
+Yöntem                   Doğru Düz. Boz.   ?  Yön  AB  XY       L2
+İlk zor                   17    0    0   0    -   9   8        -
+Zor çift                  13    1    5   0    -   6   7        -
+Sade çift                 32   15    0   0    -  16  16        -
+Sade tek                  32   15    0   0    -  16  16        -
+Birleşik puan             32   15    0   0    -  16  16        -
+Çoğunluk                  19    2    0   0    -  11   8        -
+1.3 gömme ham             13    1    5   0    9   6   7 0.000389
+1.3 dinamik ham           13    1    5   0    6   6   7 0.005961
+MANIFOLD ham              13    1    5   0   15   6   7 0.125565
+Gömme eşit bütçe          14    2    5   0   17   8   6 51.260239
+DRA40 R23 aktarım         26    9    0   0   32  14  12 51.260157
+İç durum                  26   12    3   0   23  14  12 51.26007
+Katman hareketi           26   10    1   0   30  15  11 51.260169
+MANIFOLD tam              27   10    0   0   31  15  12 51.260228
+MANIFOLD yarım            23    6    0   0   31  12  11 25.629974
+MANIFOLD çeyrek           18    3    2   0   31  10   8 12.815218
+Ters yön                   5    0   12   0   11   1   4 51.260239
+Rastgele                  15    2    4   0   22   8   7 51.260173
+Karşıt kayıt               8    0    9   0    8   4   4 51.260227
+Uyarlamalı                23    6    0   0    -  12  11        -
+Ana deney tam doz MANIFOLD. Uyarlamalı karar keşif amaçlıdır.
+Geometri sonucu GEOMETRY_SIGNAL_PILOT
+Ek fayda TOO_FEW_SIMPLE_ERRORS
+Sade çift hata sayısı 0
+Ham kollar özgün katsayı sınırlarını kullanır. Eşit bütçe kollarında yön korunur, adım büyüklüğü yeniden ölçeklenir.
+Doğru yöne hareket, doğru cevap veya otomatik hata tespiti anlamına gelmez.
+
+PRIMARY {"direct":1,"embed":13,"foil":19,"hard":14,"original":10,"pooled":-5,"random":12,"reverse":22,"simple":-5,"simple_single":-5,"vote":8}
+VERDICT GEOMETRY_SIGNAL_PILOT / TOO_FEW_SIMPLE_ERRORS
+ZIP /content/AKBASCORE_DRA_41_T4/DRA_41_T4_20261221T184620Z_f19928.zip SHA256 a35953e3f6dd256fb8bc99b16a1bded7edb9716a8067b359dd789f05d1730f88
+ARCHIVE_STATUS {'choice': 'YES', 'status': 'VERIFIED', 'decided_after_verdict': True, 'files': 19, 'mismatched': [], 'dest': 'MyDrive/AKBASCORE_DRA_41_T4/DRA_41_T4_20261221T184620Z_f19928'}
+
+Yerel ZIP indirmek için yeni hücre: from google.colab import files; files.download('/content/AKBASCORE_DRA_41_T4/DRA_41_T4_20261221T184620Z_f19928.zip')
