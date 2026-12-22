@@ -1,0 +1,128 @@
+CPU SELFTEST PASS | DRA1.3 raw + signed replay / C++17 / 4 worlds / donor isolation / paired delta / replay / missing / tamper
+Deney çıktıları kendi Google Drive hesabınıza arşivlensin mi? [e/H] E
+Mounted at /content/drive
+Drive ön kontrolü geçti /content/drive/MyDrive/AKBASCORE_DRA_42_T4
+GATE NATIVE_CPP17 PASS 0a73c115e02778b7e9f0c2dbba73648eb31b459fbd895c8da89a0fca8b7848ff
+GATE G0_GPU_T4 True
+[kurulum] bitsandbytes eksik -> pip install bitsandbytes==0.51.0 (başka paket yükseltilmez)
+GATE G0_VERSIONS True
+GATE G0_HUB_ANONYMOUS_ACCESS True
+GATE G0_REVISION True
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GATE G0_TOKENIZER_FILES_PINNED True
+GATE G0_STOP_IDS True
+GATE G0_THINKING_MODES_DISTINCT True
+GATE G0_CROSSED_INPUTS PASS
+Weight cache disk preflight {'missing_bytes': 16381516776, 'reserve_bytes': 2147483648, 'free_bytes': 252693979136, 'required_bytes': 18529000424, 'ok': True}
+GATE G0_WEIGHT_DISK True
+GATE G0_WEIGHTS_PINNED True
+GATE G0_MODEL_ABI True
+GATE G0_VRAM_AFTER_LOAD True
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+CELL 1 GPU 0 H000 move
+CELL 2 GPU 0 H010 move
+CELL 3 GPU 0 H100 move
+CELL 4 GPU 0 H110 move
+CELL 5 GPU 1 H000 move
+CELL 6 GPU 1 H010 move
+CELL 7 GPU 1 H100 move
+CELL 8 GPU 1 H110 move
+CELL 9 GPU 2 H000 move
+CELL 10 GPU 2 H010 move
+CELL 11 GPU 2 H100 move
+CELL 12 GPU 2 H110 move
+CELL 13 GPU 3 H000 move
+CELL 14 GPU 3 H010 move
+CELL 15 GPU 3 H100 move
+CELL 16 GPU 3 H110 move
+CELL 17 GPU 4 H000 move
+CELL 18 GPU 4 H010 move
+CELL 19 GPU 4 H100 move
+CELL 20 GPU 4 H110 move
+CELL 21 GPU 5 H000 move
+CELL 22 GPU 5 H010 move
+CELL 23 GPU 5 H100 move
+CELL 24 GPU 5 H110 move
+CELL 25 GPU 6 H000 move
+CELL 26 GPU 6 H010 move
+CELL 27 GPU 6 H100 move
+CELL 28 GPU 6 H110 move
+CELL 29 GPU 7 H000 move
+CELL 30 GPU 7 H010 move
+CELL 31 GPU 7 H100 move
+CELL 32 GPU 7 H110 move
+CELL 33 GPU 8 H000 move
+CELL 34 GPU 8 H010 move
+CELL 35 GPU 8 H100 hold
+CELL 36 GPU 8 H110 move
+CELL 37 GPU 9 H000 move
+CELL 38 GPU 9 H010 move
+CELL 39 GPU 9 H100 move
+CELL 40 GPU 9 H110 move
+CELL 41 GPU 10 H000 move
+CELL 42 GPU 10 H010 move
+CELL 43 GPU 10 H100 move
+CELL 44 GPU 10 H110 move
+CELL 45 GPU 11 H000 move
+CELL 46 GPU 11 H010 move
+CELL 47 GPU 11 H100 move
+CELL 48 GPU 11 H110 move
+CELL 49 GPU 12 H000 move
+CELL 50 GPU 12 H010 move
+CELL 51 GPU 12 H100 move
+CELL 52 GPU 12 H110 move
+CELL 53 GPU 13 H000 move
+CELL 54 GPU 13 H010 move
+CELL 55 GPU 13 H100 move
+CELL 56 GPU 13 H110 move
+CELL 57 GPU 14 H000 move
+CELL 58 GPU 14 H010 move
+CELL 59 GPU 14 H100 move
+CELL 60 GPU 14 H110 move
+CELL 61 GPU 15 H000 move
+CELL 62 GPU 15 H010 move
+CELL 63 GPU 15 H100 move
+CELL 64 GPU 15 H110 move
+CPP_CALLS 6528
+WORKER_VERDICT HARM_OBSERVED
+DRA-42 REV2 | GPU | HARM_OBSERVED
+64 eşli karar, 8 aile. Tam grup = aynı aile ve alfabede 4/4.
+Yöntem                  Doğru   H düzelt/boz    S düzelt/boz   Tam grup  Geçersiz
+hard                   34/64      0/ 0           17/18           0/16       0
+simple                 35/64     18/17            0/ 0           0/16       0
+compose                64/64     30/ 0           29/ 0          16/16       0
+sign_simple            33/64     21/22            3/ 5           0/16       1
+delta_simple           34/64     21/21            3/ 4           0/16       0
+sign_first             32/64     14/16           13/16           0/16       0
+direct                 31/64     13/16           13/17           0/16       0
+sign_direct            33/64     15/16           14/16           0/16       0
+delta_direct           33/64     15/16           14/16           0/16       0
+delta_r_random         30/64     15/19           13/18           0/16       0
+delta_r_reverse        36/64     22/20           19/18           0/16       0
+dra13_raw              34/64      0/ 0           17/18           0/16       0
+dra13_match            32/64     16/18           16/19           0/16       0
+delta_dra13_raw        34/64      0/ 0           17/18           0/16       0
+delta_dra13_match      33/64     20/21           17/19           0/16       0
+manifold               30/64     12/16           13/18           0/16       0
+fixed45                32/64     14/16           13/16           0/16       0
+motion                 31/64     13/16           13/17           0/16       0
+random                 33/64      2/ 3           16/18           0/16       0
+reverse                32/64     16/18           16/19           0/16       2
+foil                   32/64      2/ 4           15/18           0/16       0
+delta_manifold         32/64     14/16           13/16           0/16       0
+delta_fixed45          32/64     14/16           13/16           0/16       0
+delta_motion           32/64     14/16           13/16           0/16       0
+delta_random           35/64     14/13           18/18           0/16       0
+delta_reverse          34/64     26/26           15/16           0/16       0
+delta_foil             31/64     13/16           12/16           0/16       0
+Uygulanan ortalama L2 | dra13_raw 0.005094 | dra13_match 55.424929 | manifold 55.424960
+Ana yöntem delta_direct. Korunan karar sayısı (eşik/geçersiz) 1. Sade soru hatası 29 (8 aile).
+
+PRIMARY {"enough_errors":true,"gains":{"compose":-31,"delta_r_random":3,"delta_r_reverse":-3,"delta_simple":-1,"direct":2,"hard":-1,"r_random":3,"r_reverse":2,"sign_simple":0,"simple":-2},"holds":1,"primary":{"by_family":[-2,0,0,0,1,0,0,0],"correct":33,"hard":{"fixed":15,"harmed":16},"invalid":0,"no":16,"quartets":0,"simple":{"fixed":14,"harmed":16},"yes":17},"simple_error_families":8,"simple_errors":29}
+VERDICT HARM_OBSERVED
+ZIP /content/AKBASCORE_DRA_42_T4/DRA_42_T4_REV2_20261222T023147Z_16bf5d.zip SHA256 0984eda3c50c80a9b34e2c90b4f3a03227a900774cbc1e1e508b5c444b24e5e3
+ARCHIVE_STATUS {'choice': 'YES', 'status': 'VERIFIED', 'decided_after_verdict': True, 'files': 19, 'mismatched': [], 'dest': 'MyDrive/AKBASCORE_DRA_42_T4/DRA_42_T4_REV2_20261222T023147Z_16bf5d'}
+
+Yerel ZIP indirmek için yeni hücre: from google.colab import files; files.download('/content/AKBASCORE_DRA_42_T4/DRA_42_T4_REV2_20261222T023147Z_16bf5d.zip')
