@@ -1,0 +1,227 @@
+CPU SELFTEST PASS | 15 tasks / 2 arms / logic enumeration / score / resume / replay / tamper
+Mounted at /content/drive
+Drive ön kontrolü geçti /content/drive/MyDrive/AKBASCORE_DRA_47_T4
+CHECKPOINT /content/drive/MyDrive/AKBASCORE_DRA_47_T4/resume_5ce300f45001545a saved 0
+GATE G0_GPU_T4 True
+[kurulum] bitsandbytes eksik -> pip install bitsandbytes==0.51.0 (başka paket yükseltilmez)
+GATE G0_VERSIONS True
+GATE G0_HUB_ANONYMOUS_ACCESS True
+GATE G0_REVISION True
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GATE G0_TOKENIZER_FILES_PINNED True
+GATE G0_STOP_IDS True
+GATE G0_THINKING_MODES_DISTINCT True
+Weight cache disk preflight {'missing_bytes': 16381516776, 'reserve_bytes': 2147483648, 'free_bytes': 252693450752, 'required_bytes': 18529000424, 'ok': True}
+GATE G0_WEIGHT_DISK True
+GATE G0_WEIGHTS_PINNED True
+GATE G0_MODEL_ABI True
+GATE G0_VRAM_AFTER_LOAD True
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+CASE 1 / 15 math_8
+START 1 math_8 plan cap 1024
+DONE math_8 plan 478 end
+START 1 math_8 look1 cap 2048
+DONE math_8 look1 302 end
+START 1 math_8 look2 cap 2048
+DONE math_8 look2 1144 end
+START 1 math_8 lookup_only cap 5120
+DONE math_8 lookup_only 780 end
+START 1 math_8 base cap 10240
+DONE math_8 base 1642 end
+CELL 1 GPU 0 math_8 TWO_LOOKUPS
+CASE 2 / 15 math_9
+START 2 math_9 plan cap 1024
+DONE math_9 plan 566 end
+START 2 math_9 look1 cap 2048
+DONE math_9 look1 310 end
+START 2 math_9 look2 cap 2048
+DONE math_9 look2 613 end
+START 2 math_9 lookup_only cap 5120
+DONE math_9 lookup_only 354 end
+START 2 math_9 base cap 10240
+DONE math_9 base 463 end
+CELL 2 GPU 1 math_9 TWO_LOOKUPS
+CASE 3 / 15 math_12
+START 3 math_12 plan cap 1024
+DONE math_12 plan 305 end
+START 3 math_12 look1 cap 2048
+DONE math_12 look1 327 end
+START 3 math_12 look2 cap 2048
+DONE math_12 look2 436 end
+START 3 math_12 lookup_only cap 5120
+DONE math_12 lookup_only 1891 end
+START 3 math_12 base cap 10240
+DONE math_12 base 1219 end
+CELL 3 GPU 2 math_12 TWO_LOOKUPS
+CASE 4 / 15 math_17
+START 4 math_17 plan cap 1024
+DONE math_17 plan 462 end
+START 4 math_17 look1 cap 2048
+DONE math_17 look1 418 end
+START 4 math_17 look2 cap 2048
+DONE math_17 look2 457 end
+START 4 math_17 lookup_only cap 5120
+DONE math_17 lookup_only 373 end
+START 4 math_17 base cap 10240
+DONE math_17 base 441 end
+CELL 4 GPU 3 math_17 TWO_LOOKUPS
+CASE 5 / 15 math_21
+START 5 math_21 plan cap 1024
+DONE math_21 plan 1024 CAP
+START 5 math_21 base cap 10240
+DONE math_21 base 298 end
+CELL 5 GPU 4 math_21 INCOMPLETE_LOOKUPS
+CASE 6 / 15 logic_1
+START 6 logic_1 plan cap 1024
+DONE logic_1 plan 295 end
+START 6 logic_1 look1 cap 2048
+DONE logic_1 look1 485 end
+START 6 logic_1 look2 cap 2048
+DONE logic_1 look2 2012 end
+START 6 logic_1 lookup_only cap 5120
+DONE logic_1 lookup_only 1905 end
+START 6 logic_1 base cap 10240
+DONE logic_1 base 2255 end
+CELL 6 GPU 5 logic_1 TWO_LOOKUPS
+CASE 7 / 15 logic_2
+START 7 logic_2 plan cap 1024
+DONE logic_2 plan 313 end
+START 7 logic_2 look1 cap 2048
+DONE logic_2 look1 769 end
+START 7 logic_2 look2 cap 2048
+DONE logic_2 look2 1291 end
+START 7 logic_2 lookup_only cap 5120
+DONE logic_2 lookup_only 913 end
+START 7 logic_2 base cap 10240
+DONE logic_2 base 1505 end
+CELL 7 GPU 6 logic_2 TWO_LOOKUPS
+CASE 8 / 15 logic_3
+START 8 logic_3 plan cap 1024
+DONE logic_3 plan 244 end
+START 8 logic_3 look1 cap 2048
+DONE logic_3 look1 792 end
+START 8 logic_3 look2 cap 2048
+DONE logic_3 look2 2048 CAP
+START 8 logic_3 base cap 10240
+DONE logic_3 base 2113 end
+CELL 8 GPU 7 logic_3 INCOMPLETE_LOOKUPS
+CASE 9 / 15 logic_5
+START 9 logic_5 plan cap 1024
+DONE logic_5 plan 295 end
+START 9 logic_5 look1 cap 2048
+DONE logic_5 look1 861 end
+START 9 logic_5 look2 cap 2048
+DONE logic_5 look2 1480 end
+START 9 logic_5 lookup_only cap 5120
+DONE logic_5 lookup_only 2107 end
+START 9 logic_5 base cap 10240
+DONE logic_5 base 2721 end
+CELL 9 GPU 8 logic_5 TWO_LOOKUPS
+CASE 10 / 15 logic_8
+START 10 logic_8 plan cap 1024
+DONE logic_8 plan 288 end
+START 10 logic_8 look1 cap 2048
+DONE logic_8 look1 1532 end
+START 10 logic_8 look2 cap 2048
+DONE logic_8 look2 1718 end
+START 10 logic_8 lookup_only cap 5120
+DONE logic_8 lookup_only 2189 end
+START 10 logic_8 base cap 10240
+DONE logic_8 base 2011 end
+CELL 10 GPU 9 logic_8 TWO_LOOKUPS
+CASE 11 / 15 multi_5a8c7595554299585d9e36b6
+START 11 multi_5a8c7595554299585d9e36b6 plan cap 1024
+DONE multi_5a8c7595554299585d9e36b6 plan 403 end
+START 11 multi_5a8c7595554299585d9e36b6 look1 cap 2048
+DONE multi_5a8c7595554299585d9e36b6 look1 355 end
+START 11 multi_5a8c7595554299585d9e36b6 look2 cap 2048
+DONE multi_5a8c7595554299585d9e36b6 look2 514 end
+START 11 multi_5a8c7595554299585d9e36b6 lookup_only cap 5120
+DONE multi_5a8c7595554299585d9e36b6 lookup_only 945 end
+START 11 multi_5a8c7595554299585d9e36b6 base cap 10240
+DONE multi_5a8c7595554299585d9e36b6 base 246 end
+CELL 11 GPU 10 multi_5a8c7595554299585d9e36b6 TWO_LOOKUPS
+CASE 12 / 15 multi_5abd94525542992ac4f382d2
+START 12 multi_5abd94525542992ac4f382d2 plan cap 1024
+DONE multi_5abd94525542992ac4f382d2 plan 873 end
+START 12 multi_5abd94525542992ac4f382d2 look1 cap 2048
+DONE multi_5abd94525542992ac4f382d2 look1 338 end
+START 12 multi_5abd94525542992ac4f382d2 look2 cap 2048
+DONE multi_5abd94525542992ac4f382d2 look2 403 end
+START 12 multi_5abd94525542992ac4f382d2 lookup_only cap 5120
+DONE multi_5abd94525542992ac4f382d2 lookup_only 286 end
+START 12 multi_5abd94525542992ac4f382d2 base cap 10240
+DONE multi_5abd94525542992ac4f382d2 base 243 end
+CELL 12 GPU 11 multi_5abd94525542992ac4f382d2 TWO_LOOKUPS
+CASE 13 / 15 multi_5a87ab905542996e4f3088c1
+START 13 multi_5a87ab905542996e4f3088c1 plan cap 1024
+DONE multi_5a87ab905542996e4f3088c1 plan 538 end
+START 13 multi_5a87ab905542996e4f3088c1 look1 cap 2048
+DONE multi_5a87ab905542996e4f3088c1 look1 283 end
+START 13 multi_5a87ab905542996e4f3088c1 look2 cap 2048
+DONE multi_5a87ab905542996e4f3088c1 look2 455 end
+START 13 multi_5a87ab905542996e4f3088c1 lookup_only cap 5120
+DONE multi_5a87ab905542996e4f3088c1 lookup_only 324 end
+START 13 multi_5a87ab905542996e4f3088c1 base cap 10240
+DONE multi_5a87ab905542996e4f3088c1 base 250 end
+CELL 13 GPU 12 multi_5a87ab905542996e4f3088c1 TWO_LOOKUPS
+CASE 14 / 15 multi_5a7166395542994082a3e814
+START 14 multi_5a7166395542994082a3e814 plan cap 1024
+DONE multi_5a7166395542994082a3e814 plan 864 end
+START 14 multi_5a7166395542994082a3e814 look1 cap 2048
+DONE multi_5a7166395542994082a3e814 look1 282 end
+START 14 multi_5a7166395542994082a3e814 look2 cap 2048
+DONE multi_5a7166395542994082a3e814 look2 737 end
+START 14 multi_5a7166395542994082a3e814 lookup_only cap 5120
+DONE multi_5a7166395542994082a3e814 lookup_only 253 end
+START 14 multi_5a7166395542994082a3e814 base cap 10240
+DONE multi_5a7166395542994082a3e814 base 223 end
+CELL 14 GPU 13 multi_5a7166395542994082a3e814 TWO_LOOKUPS
+CASE 15 / 15 multi_5a877e5d5542993e715abf7d
+START 15 multi_5a877e5d5542993e715abf7d plan cap 1024
+DONE multi_5a877e5d5542993e715abf7d plan 540 end
+START 15 multi_5a877e5d5542993e715abf7d look1 cap 2048
+DONE multi_5a877e5d5542993e715abf7d look1 442 end
+START 15 multi_5a877e5d5542993e715abf7d look2 cap 2048
+DONE multi_5a877e5d5542993e715abf7d look2 390 end
+START 15 multi_5a877e5d5542993e715abf7d lookup_only cap 5120
+DONE multi_5a877e5d5542993e715abf7d lookup_only 457 end
+START 15 multi_5a877e5d5542993e715abf7d base cap 10240
+DONE multi_5a877e5d5542993e715abf7d base 273 end
+CELL 15 GPU 14 multi_5a877e5d5542993e715abf7d TWO_LOOKUPS
+WORKER_VERDICT INCOMPLETE
+DRA-47 | GPU | INCOMPLETE
+Alan       Vanilla   DRA   Kazanç  Kayıp  Eksik
+math        0/5      0/5     0       0      5
+logic       0/5      0/5     0       0      5
+multi       0/5      0/5     0       0      4
+Toplam      0/15     0/15    0       0     14
+Eşleşmiş net fark 0
+Eksik çiftler kazanç veya kayıp sayılmaz. Her kolda doğru sayısı tüm panel üzerindendir.
+multi bölümünde DRA sayısal füzyon da kullanır. Uyarlanmış sorular resmi benchmark puanı vermez.
+Süreler üretim ve sorgu ön işlemini kapsar. Bellek kurulumu hariçtir. Devam edilen çağrılarda ilk ölçüm korunur.
+{"base":{"decode_and_prefill_s":1250.31,"generated":15903,"prompt":2103},"lookup_only":{"decode_and_prefill_s":3278.929,"generated":41459,"prompt":10151}}
+math_8 | vanilla=None | DRA=None | hedef=45 | kesinti=[] | TWO_LOOKUPS
+math_9 | vanilla=None | DRA=None | hedef=460 | kesinti=[] | TWO_LOOKUPS
+math_12 | vanilla=None | DRA=None | hedef=13 | kesinti=[] | TWO_LOOKUPS
+math_17 | vanilla=None | DRA=None | hedef=57500 | kesinti=[] | TWO_LOOKUPS
+math_21 | vanilla=None | DRA=None | hedef=14 | kesinti=['plan'] | INCOMPLETE_LOOKUPS
+logic_1 | vanilla=None | DRA=None | hedef=B | kesinti=[] | TWO_LOOKUPS
+logic_2 | vanilla=None | DRA=None | hedef=A | kesinti=[] | TWO_LOOKUPS
+logic_3 | vanilla=None | DRA=None | hedef=A | kesinti=['look2'] | INCOMPLETE_LOOKUPS
+logic_5 | vanilla=None | DRA=None | hedef=B | kesinti=[] | TWO_LOOKUPS
+logic_8 | vanilla=None | DRA=None | hedef=C | kesinti=[] | TWO_LOOKUPS
+multi_5a8c7595554299585d9e36b6 | vanilla=<answer>Chief of Protocol</answer> | DRA=<answer>Chief of Protocol</answer> | hedef=Chief of Protocol | kesinti=[] | TWO_LOOKUPS
+multi_5abd94525542992ac4f382d2 | vanilla=None | DRA=None | hedef=YG Entertainment | kesinti=[] | TWO_LOOKUPS
+multi_5a87ab905542996e4f3088c1 | vanilla=None | DRA=None | hedef=3677 | kesinti=[] | TWO_LOOKUPS
+multi_5a7166395542994082a3e814 | vanilla=None | DRA=None | hedef=Kansas Song | kesinti=[] | TWO_LOOKUPS
+multi_5a877e5d5542993e715abf7d | vanilla=<answer>David Weissman</answer> | DRA=None | hedef=David Weissman | kesinti=[] | TWO_LOOKUPS
+
+PRIMARY {"both":[],"correct":{"base":0,"lookup_only":0},"costs":{"base":{"decode_and_prefill_s":1250.31,"generated":15903,"prompt":2103},"lookup_only":{"decode_and_prefill_s":3278.929,"generated":41459,"prompt":10151}},"gains":[],"harm":[],"incomplete":["math_8","math_9","math_12","math_17","math_21","logic_1","logic_2","logic_3","logic_5","logic_8","multi_5abd94525542992ac4f382d2","multi_5a87ab905542996e4f3088c1","multi_5a7166395542994082a3e814","multi_5a877e5d5542993e715abf7d"],"invalid":{"base":13,"lookup_only":14},"n":15,"neither":["multi_5a8c7595554299585d9e36b6"],"paired_net":0}
+VERDICT INCOMPLETE
+ZIP /content/AKBASCORE_DRA_47_T4/DRA_47_T4_20261222T141726Z_f77024.zip SHA256 298f618b6c55abec94bf45d36699118a6d982b1ad814862a2455b7718bc79691
+ARCHIVE_STATUS {'choice': 'YES', 'status': 'VERIFIED', 'decided_after_verdict': True, 'files': 19, 'mismatched': [], 'dest': 'MyDrive/AKBASCORE_DRA_47_T4/DRA_47_T4_20261222T141726Z_f77024'}
+
+Yerel ZIP indirmek için yeni hücre: from google.colab import files; files.download('/content/AKBASCORE_DRA_47_T4/DRA_47_T4_20261222T141726Z_f77024.zip')
