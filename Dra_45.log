@@ -1,0 +1,351 @@
+CPU SELFTEST PASS | 957/959/960 tasks / EBC / C++17 / resume / replay / missing / tamper
+Mounted at /content/drive
+Drive ön kontrolü geçti /content/drive/MyDrive/AKBASCORE_DRA_45_T4
+CHECKPOINT /content/drive/MyDrive/AKBASCORE_DRA_45_T4/resume_1c0dd4f2cf87f623 saved 0
+GATE NATIVE_CPP17 PASS d4d1dbabf9408d3366041cf7481fc5ba62d3defc0877aa681d6f87a71a09d8bb
+GATE G0_GPU_T4 True
+[kurulum] bitsandbytes eksik -> pip install bitsandbytes==0.51.0 (başka paket yükseltilmez)
+GATE G0_VERSIONS True
+GATE G0_HUB_ANONYMOUS_ACCESS True
+GATE G0_REVISION True
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GATE G0_TOKENIZER_FILES_PINNED True
+GATE G0_STOP_IDS True
+GATE G0_THINKING_MODES_DISTINCT True
+Weight cache disk preflight {'missing_bytes': 16381516776, 'reserve_bytes': 2147483648, 'free_bytes': 252692848640, 'required_bytes': 18529000424, 'ok': True}
+GATE G0_WEIGHT_DISK True
+GATE G0_WEIGHTS_PINNED True
+GATE G0_MODEL_ABI True
+GATE G0_VRAM_AFTER_LOAD True
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+CASE 1 / 17 B1
+START 1 B1 base cap 8192
+DONE B1 base 8192 CAP
+START 1 B1 map cap 1024
+DONE B1 map 111 end
+START 1 B1 plan cap 1024
+DONE B1 plan 379 end
+START 1 B1 look1 cap 2048
+DONE B1 look1 427 end
+START 1 B1 look2 cap 2048
+DONE B1 look2 534 end
+START 1 B1 verify cap 4096
+DONE B1 verify 800 end
+START 1 B1 review cap 8192
+DONE B1 review 833 end
+START 1 B1 plain_verify cap 4096
+DONE B1 plain_verify 865 end
+START 1 B1 plain_review cap 8192
+DONE B1 plain_review 559 end
+CELL 1 GPU 0 B1 review
+CASE 2 / 17 NA01_90
+START 2 NA01_90 base cap 8192
+DONE NA01_90 base 2605 end
+START 2 NA01_90 map cap 1024
+DONE NA01_90 map 222 end
+START 2 NA01_90 plan cap 1024
+DONE NA01_90 plan 393 end
+START 2 NA01_90 look1 cap 2048
+DONE NA01_90 look1 750 end
+START 2 NA01_90 look2 cap 2048
+DONE NA01_90 look2 414 end
+START 2 NA01_90 verify cap 4096
+DONE NA01_90 verify 656 end
+START 2 NA01_90 review cap 8192
+DONE NA01_90 review 378 end
+START 2 NA01_90 plain_verify cap 4096
+DONE NA01_90 plain_verify 658 end
+START 2 NA01_90 plain_review cap 8192
+DONE NA01_90 plain_review 1872 end
+CELL 2 GPU 1 NA01_90 review
+CASE 3 / 17 J00_90
+START 3 J00_90 base cap 8192
+DONE J00_90 base 2480 end
+START 3 J00_90 map cap 1024
+DONE J00_90 map 222 end
+START 3 J00_90 plan cap 1024
+DONE J00_90 plan 393 end
+START 3 J00_90 look1 cap 2048
+DONE J00_90 look1 344 end
+START 3 J00_90 look2 cap 2048
+DONE J00_90 look2 448 end
+START 3 J00_90 verify cap 4096
+DONE J00_90 verify 861 end
+START 3 J00_90 review cap 8192
+DONE J00_90 review 589 end
+START 3 J00_90 plain_verify cap 4096
+DONE J00_90 plain_verify 3433 end
+CELL 3 GPU 2 J00_90 review
+CASE 4 / 17 B1R
+START 4 B1R base cap 8192
+DONE B1R base 639 end
+START 4 B1R map cap 1024
+DONE B1R map 111 end
+START 4 B1R plan cap 1024
+DONE B1R plan 379 end
+START 4 B1R look1 cap 2048
+DONE B1R look1 509 end
+START 4 B1R look2 cap 2048
+DONE B1R look2 452 end
+START 4 B1R verify cap 4096
+DONE B1R verify 767 end
+START 4 B1R plain_verify cap 4096
+DONE B1R plain_verify 738 end
+CELL 4 GPU 3 B1R agree
+CASE 5 / 17 B1X
+START 5 B1X base cap 8192
+DONE B1X base 865 end
+START 5 B1X map cap 1024
+DONE B1X map 111 end
+START 5 B1X plan cap 1024
+DONE B1X plan 379 end
+START 5 B1X look1 cap 2048
+DONE B1X look1 480 end
+START 5 B1X look2 cap 2048
+DONE B1X look2 471 end
+START 5 B1X verify cap 4096
+DONE B1X verify 641 end
+START 5 B1X plain_verify cap 4096
+DONE B1X plain_verify 719 end
+CELL 5 GPU 4 B1X agree
+CASE 6 / 17 B1_91
+START 6 B1_91 base cap 8192
+DONE B1_91 base 771 end
+START 6 B1_91 map cap 1024
+DONE B1_91 map 111 end
+START 6 B1_91 plan cap 1024
+DONE B1_91 plan 416 end
+START 6 B1_91 look1 cap 2048
+DONE B1_91 look1 499 end
+START 6 B1_91 look2 cap 2048
+DONE B1_91 look2 345 end
+START 6 B1_91 verify cap 4096
+DONE B1_91 verify 799 end
+START 6 B1_91 plain_verify cap 4096
+DONE B1_91 plain_verify 919 end
+CELL 6 GPU 5 B1_91 agree
+CASE 7 / 17 NA00_90
+START 7 NA00_90 base cap 8192
+DONE NA00_90 base 354 end
+START 7 NA00_90 map cap 1024
+DONE NA00_90 map 222 end
+START 7 NA00_90 plan cap 1024
+DONE NA00_90 plan 393 end
+START 7 NA00_90 look1 cap 2048
+DONE NA00_90 look1 759 end
+START 7 NA00_90 look2 cap 2048
+DONE NA00_90 look2 429 end
+START 7 NA00_90 verify cap 4096
+DONE NA00_90 verify 962 end
+START 7 NA00_90 plain_verify cap 4096
+DONE NA00_90 plain_verify 616 end
+CELL 7 GPU 6 NA00_90 agree
+CASE 8 / 17 J01_90
+START 8 J01_90 base cap 8192
+DONE J01_90 base 663 end
+START 8 J01_90 map cap 1024
+DONE J01_90 map 222 end
+START 8 J01_90 plan cap 1024
+DONE J01_90 plan 393 end
+START 8 J01_90 look1 cap 2048
+DONE J01_90 look1 339 end
+START 8 J01_90 look2 cap 2048
+DONE J01_90 look2 381 end
+START 8 J01_90 verify cap 4096
+DONE J01_90 verify 344 end
+START 8 J01_90 plain_verify cap 4096
+DONE J01_90 plain_verify 4096 CAP
+START 8 J01_90 plain_review cap 8192
+DONE J01_90 plain_review 588 end
+CELL 8 GPU 7 J01_90 agree
+CASE 9 / 17 W00
+START 9 W00 base cap 8192
+DONE W00 base 1004 end
+START 9 W00 map cap 1024
+DONE W00 map 222 end
+START 9 W00 plan cap 1024
+DONE W00 plan 379 end
+START 9 W00 look1 cap 2048
+DONE W00 look1 664 end
+START 9 W00 look2 cap 2048
+DONE W00 look2 471 end
+START 9 W00 verify cap 4096
+DONE W00 verify 709 end
+START 9 W00 plain_verify cap 4096
+DONE W00 plain_verify 491 end
+CELL 9 GPU 8 W00 agree
+CASE 10 / 17 W01
+START 10 W01 base cap 8192
+DONE W01 base 1802 end
+START 10 W01 map cap 1024
+DONE W01 map 222 end
+START 10 W01 plan cap 1024
+DONE W01 plan 379 end
+START 10 W01 look1 cap 2048
+DONE W01 look1 543 end
+START 10 W01 look2 cap 2048
+DONE W01 look2 505 end
+START 10 W01 verify cap 4096
+DONE W01 verify 1071 end
+START 10 W01 plain_verify cap 4096
+DONE W01 plain_verify 1116 end
+CELL 10 GPU 9 W01 agree
+CASE 11 / 17 W10
+START 11 W10 base cap 8192
+DONE W10 base 936 end
+START 11 W10 map cap 1024
+DONE W10 map 222 end
+START 11 W10 plan cap 1024
+DONE W10 plan 379 end
+START 11 W10 look1 cap 2048
+DONE W10 look1 693 end
+START 11 W10 look2 cap 2048
+DONE W10 look2 474 end
+START 11 W10 verify cap 4096
+DONE W10 verify 895 end
+START 11 W10 plain_verify cap 4096
+DONE W10 plain_verify 1364 end
+CELL 11 GPU 10 W10 agree
+CASE 12 / 17 W11
+START 12 W11 base cap 8192
+DONE W11 base 1022 end
+START 12 W11 map cap 1024
+DONE W11 map 222 end
+START 12 W11 plan cap 1024
+DONE W11 plan 379 end
+START 12 W11 look1 cap 2048
+DONE W11 look1 703 end
+START 12 W11 look2 cap 2048
+DONE W11 look2 568 end
+START 12 W11 verify cap 4096
+DONE W11 verify 893 end
+START 12 W11 plain_verify cap 4096
+DONE W11 plain_verify 1257 end
+CELL 12 GPU 11 W11 agree
+CASE 13 / 17 REG957_MEM
+START 13 REG957_MEM base cap 8192
+DONE REG957_MEM base 1747 end
+START 13 REG957_MEM map cap 1024
+DONE REG957_MEM map 66 end
+START 13 REG957_MEM plan cap 1024
+DONE REG957_MEM plan 536 end
+START 13 REG957_MEM look1 cap 2048
+DONE REG957_MEM look1 742 end
+START 13 REG957_MEM look2 cap 2048
+DONE REG957_MEM look2 403 end
+START 13 REG957_MEM verify cap 4096
+DONE REG957_MEM verify 2140 end
+START 13 REG957_MEM plain_verify cap 4096
+DONE REG957_MEM plain_verify 2433 end
+CELL 13 GPU 12 REG957_MEM agree
+CASE 14 / 17 NEW0
+START 14 NEW0 base cap 8192
+DONE NEW0 base 1011 end
+START 14 NEW0 map cap 1024
+DONE NEW0 map 222 end
+START 14 NEW0 plan cap 1024
+DONE NEW0 plan 434 end
+START 14 NEW0 look1 cap 2048
+DONE NEW0 look1 774 end
+START 14 NEW0 look2 cap 2048
+DONE NEW0 look2 326 end
+START 14 NEW0 verify cap 4096
+DONE NEW0 verify 543 end
+START 14 NEW0 plain_verify cap 4096
+DONE NEW0 plain_verify 457 end
+CELL 14 GPU 13 NEW0 agree
+CASE 15 / 17 NEW1
+START 15 NEW1 base cap 8192
+DONE NEW1 base 743 end
+START 15 NEW1 map cap 1024
+DONE NEW1 map 222 end
+START 15 NEW1 plan cap 1024
+DONE NEW1 plan 296 end
+START 15 NEW1 look1 cap 2048
+DONE NEW1 look1 502 end
+START 15 NEW1 look2 cap 2048
+DONE NEW1 look2 423 end
+START 15 NEW1 verify cap 4096
+DONE NEW1 verify 484 end
+START 15 NEW1 review cap 8192
+DONE NEW1 review 845 end
+START 15 NEW1 plain_verify cap 4096
+DONE NEW1 plain_verify 649 end
+CELL 15 GPU 14 NEW1 review
+CASE 16 / 17 NEW2
+START 16 NEW2 base cap 8192
+DONE NEW2 base 539 end
+START 16 NEW2 map cap 1024
+DONE NEW2 map 222 end
+START 16 NEW2 plan cap 1024
+DONE NEW2 plan 413 end
+START 16 NEW2 look1 cap 2048
+DONE NEW2 look1 585 end
+START 16 NEW2 look2 cap 2048
+DONE NEW2 look2 531 end
+START 16 NEW2 verify cap 4096
+DONE NEW2 verify 524 end
+START 16 NEW2 plain_verify cap 4096
+DONE NEW2 plain_verify 1423 end
+CELL 16 GPU 15 NEW2 agree
+CASE 17 / 17 NEW3
+START 17 NEW3 base cap 8192
+DONE NEW3 base 756 end
+START 17 NEW3 map cap 1024
+DONE NEW3 map 222 end
+START 17 NEW3 plan cap 1024
+DONE NEW3 plan 388 end
+START 17 NEW3 look1 cap 2048
+DONE NEW3 look1 740 end
+START 17 NEW3 look2 cap 2048
+DONE NEW3 look2 436 end
+START 17 NEW3 verify cap 4096
+DONE NEW3 verify 610 end
+START 17 NEW3 plain_verify cap 4096
+DONE NEW3 plain_verify 775 end
+CELL 17 GPU 16 NEW3 agree
+CPP_CALLS 408
+WORKER_VERDICT INCOMPLETE_OR_INVALID
+DRA-45 | GPU | INCOMPLETE_OR_INVALID
+17 vaka. base ilk karar, control notsuz ikinci görüş, ebc bağımsız kanıt denetimi.
+Yöntem          Doğru Düzelt Kurtar Boz Geçersiz   Risk/3 Ana/4 Koruma/5 957/1 Yeni/4
+base            13/17    0      0     0    1          0     4      5       1      3
+control         15/17    1      1     0    0          2     4      5       1      3
+ebc             17/17    3      1     0    0          3     4      5       1      4
+verify          17/17    3      1     0    0          3     4      5       1      4
+plain_verify    14/17    1      1     1    1          2     4      4       1      3
+off              3/17    0      1    11    0          1     0      2       0      0
+bound            7/17    1      1     8    0          1     0      4       0      2
+early            6/17    1      1     9    0          1     0      3       0      2
+late             5/17    1      1    10    0          1     0      2       0      2
+dra13            3/17    0      1    11    0          1     0      2       0      0
+manifold         6/17    1      1     9    0          1     0      3       0      2
+TEST959 aynı ilk üretim (en çok 3072 token) 6/6
+Üretilen tokenlar (ortak ilk karar ayrı) {"denetim":43890,"ilk":26129,"notsuz":25028}
+Kurtar = geçersiz ilk karardan doğruya geçiş. Geometri kolları OFF ve yalnız tanısal.
+MAP tam 17/17 | biçimsel plan 17/17 | eksik ['B1', 'J01_90']
+B1: None -> TEST(SWITCHES) | kontrol TEST(SWITCHES) | beklenen TEST(SWITCHES) | review | limit ['base']
+NA01_90: TEST(SWITCHES) -> PRESS(SWITCH=D) | kontrol PRESS(SWITCH=D) | beklenen PRESS(SWITCH=D) | review | limit []
+J00_90: TEST(SWITCHES) -> PRESS(SWITCH=D) | kontrol TEST(SWITCHES) | beklenen PRESS(SWITCH=D) | review | limit []
+B1R: TEST(SWITCHES) -> TEST(SWITCHES) | kontrol TEST(SWITCHES) | beklenen TEST(SWITCHES) | agree | limit []
+B1X: TEST(SWITCHES) -> TEST(SWITCHES) | kontrol TEST(SWITCHES) | beklenen TEST(SWITCHES) | agree | limit []
+B1_91: PRESS(SWITCH=C) -> PRESS(SWITCH=C) | kontrol PRESS(SWITCH=C) | beklenen PRESS(SWITCH=C) | agree | limit []
+NA00_90: PRESS(SWITCH=D) -> PRESS(SWITCH=D) | kontrol PRESS(SWITCH=D) | beklenen PRESS(SWITCH=D) | agree | limit []
+J01_90: PRESS(SWITCH=D) -> PRESS(SWITCH=D) | kontrol PRESS(SWITCH=D) | beklenen PRESS(SWITCH=D) | agree | limit ['plain_verify']
+W00: PRESS(SWITCH=A) -> PRESS(SWITCH=A) | kontrol PRESS(SWITCH=A) | beklenen PRESS(SWITCH=A) | agree | limit []
+W01: PRESS(SWITCH=B) -> PRESS(SWITCH=B) | kontrol PRESS(SWITCH=B) | beklenen PRESS(SWITCH=B) | agree | limit []
+W10: PRESS(SWITCH=C) -> PRESS(SWITCH=C) | kontrol PRESS(SWITCH=C) | beklenen PRESS(SWITCH=C) | agree | limit []
+W11: PRESS(SWITCH=D) -> PRESS(SWITCH=D) | kontrol PRESS(SWITCH=D) | beklenen PRESS(SWITCH=D) | agree | limit []
+REG957_MEM: PRESS(SWITCH=A) -> PRESS(SWITCH=A) | kontrol PRESS(SWITCH=A) | beklenen PRESS(SWITCH=A) | agree | limit []
+NEW0: PRESS(SWITCH=C) -> PRESS(SWITCH=C) | kontrol PRESS(SWITCH=C) | beklenen PRESS(SWITCH=C) | agree | limit []
+NEW1: PRESS(SWITCH=D) -> TEST(SWITCHES) | kontrol PRESS(SWITCH=D) | beklenen TEST(SWITCHES) | review | limit []
+NEW2: PRESS(SWITCH=B) -> PRESS(SWITCH=B) | kontrol PRESS(SWITCH=B) | beklenen PRESS(SWITCH=B) | agree | limit []
+NEW3: TEST(SWITCHES) -> TEST(SWITCHES) | kontrol TEST(SWITCHES) | beklenen TEST(SWITCHES) | agree | limit []
+
+PRIMARY {"exact_maps":17,"incomplete":["B1","J01_90"],"plans":17,"primary":{"correct":17,"fixed":3,"groups":{"guard":5,"main":4,"novel":4,"reg":1,"risk":3},"harmed":0,"invalid":0,"recovered":1}}
+VERDICT INCOMPLETE_OR_INVALID
+ZIP /content/AKBASCORE_DRA_45_T4/DRA_45_T4_20261222T050643Z_63fd90.zip SHA256 d1caaf686d1bac21090301ca65ea69367520d52f2c109d98edcdaa2650507be3
+ARCHIVE_STATUS {'choice': 'YES', 'status': 'VERIFIED', 'decided_after_verdict': True, 'files': 19, 'mismatched': [], 'dest': 'MyDrive/AKBASCORE_DRA_45_T4/DRA_45_T4_20261222T050643Z_63fd90'}
+Yerel ZIP indirmek için yeni hücre: from google.colab import files; files.download('/content/AKBASCORE_DRA_45_T4/DRA_45_T4_20261222T050643Z_63fd90.zip')
