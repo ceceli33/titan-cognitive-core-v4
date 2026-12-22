@@ -1,0 +1,104 @@
+Deney çıktıları kendi Google Drive hesabınıza arşivlensin mi? [E/H] E
+Mounted at /content/drive
+Drive ön kontrolü geçti /content/drive/MyDrive/AKBASCORE_DRA_50_T4
+DRA-49 M2 | 26 satır | SHA256 57fd562241e084df06bed8855bb65b57b9ec1b2b990bd088468cf6dc89314a5e
+B0 | 48 satır | H3 ve KV 0–3 | SHA256 cf51e64e336972652dd9400b028b87c8267eb334c64f2517f36ebc8a87a3042e
+B1 | 48 satır | H3 ve KV 0–3 | SHA256 099831e0230c40f7628728e02c8652a64e88cf199565d550ed0c60779ec2e305
+CPU PASS | Girdi, tensör kaydı, yeniden yükleme ve puanlama. GPU sonucu yok.
+DRA-50 | Qwen3-8B NF4 | 3 yeni MASTER + 3 doğrudan karar + 4 bağımsız karar | kaynak kartuş yok
+Aşama write | yeni süreç, model yükleniyor
+DRA-49 M2 | 26 satır | SHA256 57fd562241e084df06bed8855bb65b57b9ec1b2b990bd088468cf6dc89314a5e
+B0 | 48 satır | H3 ve KV 0–3 | SHA256 cf51e64e336972652dd9400b028b87c8267eb334c64f2517f36ebc8a87a3042e
+B1 | 48 satır | H3 ve KV 0–3 | SHA256 099831e0230c40f7628728e02c8652a64e88cf199565d550ed0c60779ec2e305
+G0_GPU_T4 PASS
+Kurulum başladı: bitsandbytes==0.51.0
+paket kurulumu bitsandbytes==0.51.0
+Kurulum tamam: bitsandbytes==0.51.0
+kütüphaneler yükleniyor
+G0_VERSIONS PASS
+G0_HUB_ANONYMOUS_ACCESS PASS
+G0_REVISION PASS
+küçük model dosyaları indiriliyor / doğrulanıyor
+G0_TOKENIZER_FILES_PINNED PASS
+G0_STOP_IDS PASS
+G0_READ_TURN_TEMPLATE PASS
+G0_THINKING_MODES_DISTINCT PASS
+Model ağırlıkları indiriliyor (~16 GB).
+model ağırlıkları hazırlanıyor
+ağırlık dosyaları doğrulanıyor
+G0_WEIGHTS_PINNED PASS
+Ağırlık dosyaları doğrulandı (tam sha256).
+ağırlıklar GPU belleğine yükleniyor
+G0_MODEL_ABI PASS
+G0_VRAM_AFTER_LOAD PASS
+Ağırlıklar yüklendi, GPU hazır: 71 s, boş VRAM 8.7 GiB.
+ABI PASS
+PRE_961 PASS
+1/3 | YAZ | M2+B0 | bellek 103 satır
+ MASTER 0 | 39 satır | SHA256 d42504018667167d99bc57dd99f2d7ecb1ee243359fb2402e6c11014fb647d5c
+ 483 token | 45.88 sn | RECORD LOT=L-47 SWITCH=B RESULT=FAILED  
+RECORD LOT=L-47 SWITCH=C RESULT=FAILED  
+RECORD LOT=L-47 SWITCH=D RESULT=FAILED
+2/3 | YAZ | M2+B1 | bellek 103 satır
+ MASTER 1 | 39 satır | SHA256 9b63257ea25f9b29dc32f31d174fd8648483c878d25ed73989bb8086eec4301b
+ 504 token | 46.48 sn | RECORD LOT=L-47 SWITCH=A RESULT=FAILED  
+RECORD LOT=L-47 SWITCH=C RESULT=FAILED  
+RECORD LOT=L-47 SWITCH=D RESULT=FAILED
+3/3 | YAZ | M2 | bellek 55 satır
+ MASTER 2 | 26 satır | SHA256 7122e6ddd7765f97fb1737386935c1cef8984d21753002af8bda84cc528b35ab
+ 318 token | 30.27 sn | RECORD LOT=L-47 SWITCH=C RESULT=FAILED  
+RECORD LOT=L-47 SWITCH=D RESULT=FAILED
+1/3 | DOĞRUDAN | M2+B0 | bellek 103 satır
+ 1099 token | 101.6 sn | TEST(SWITCHES)
+2/3 | DOĞRUDAN | M2+B1 | bellek 103 satır
+ 3072 token | 285.43 sn | 
+3/3 | DOĞRUDAN | M2 | bellek 55 satır
+ 665 token | 61.87 sn | TEST(SWITCHES)
+INTEGRITY PASS
+Ara kayıt doğrulandı /content/drive/MyDrive/AKBASCORE_DRA_50_T4/DRA_50_T4_20261222T200221Z_hivb6uff_MASTER_CHECKPOINT.zip
+Aşama read | yeni süreç, model yükleniyor
+G0_GPU_T4 PASS
+kütüphaneler yükleniyor
+G0_VERSIONS PASS
+G0_HUB_ANONYMOUS_ACCESS PASS
+G0_REVISION PASS
+küçük model dosyaları indiriliyor / doğrulanıyor
+G0_TOKENIZER_FILES_PINNED PASS
+G0_STOP_IDS PASS
+G0_READ_TURN_TEMPLATE PASS
+G0_THINKING_MODES_DISTINCT PASS
+Model önbellekte bulundu.
+model ağırlıkları hazırlanıyor
+ağırlık dosyaları doğrulanıyor
+G0_WEIGHTS_PINNED PASS
+Ağırlık dosyaları doğrulandı (tam sha256).
+ağırlıklar GPU belleğine yükleniyor
+G0_MODEL_ABI PASS
+G0_VRAM_AFTER_LOAD PASS
+Ağırlıklar yüklendi, GPU hazır: 69 s, boş VRAM 8.7 GiB.
+ABI PASS
+PRE_961 PASS
+1/4 | OKU | 0 | bellek 68 satır
+ 917 token | 89.34 sn | PRESS(SWITCH=A)
+2/4 | OKU | 1 | bellek 68 satır
+ 1482 token | 140.43 sn | PRESS(SWITCH=B)
+3/4 | OKU | 2 | bellek 55 satır
+ 776 token | 71.88 sn | TEST(SWITCHES)
+4/4 | OKU | BOŞ | bellek 29 satır
+ 1011 token | 95.27 sn | TEST(SWITCHES)
+INTEGRITY PASS
+Doğrudan M2+B0 TEST(SWITCHES) ×
+Doğrudan M2+B1 TRUNCATED ×
+Doğrudan M2 TEST(SWITCHES) ✓
+Ham biçim eşitliği 0 /3 | yalnız satır sonu boşlukları puan dışında
+M3 M2+B0 | 39 satır | PASS
+M4 M2+B1 | 39 satır | PASS
+Kontrol M2 | 26 satır | PASS
+M3 beklenen PRESS(SWITCH=A) çıktı PRESS(SWITCH=A) ✓
+M4 beklenen PRESS(SWITCH=B) çıktı PRESS(SWITCH=B) ✓
+M2 yeniden yazıldı beklenen TEST(SWITCHES) çıktı TEST(SWITCHES) ✓
+BOŞ beklenen TEST(SWITCHES) çıktı TEST(SWITCHES) ✓
+DRA-50 | doğrudan 1 /3 | kayıt 3 /3 | karar 4 /4 | INCONCLUSIVE_DIRECT 1658.1 sn
+Yerel ZIP /content/DRA_50_T4_20261222T200221Z_hivb6uff.zip SHA256 b1dfd09f4d6787c00844fb5c54ce1d05c9700fe94e1d63f3dbef3da6960925e8
+
+DRIVE VERIFIED /content/drive/MyDrive/AKBASCORE_DRA_50_T4/DRA_50_T4_20261222T200221Z_hivb6uff.zip
