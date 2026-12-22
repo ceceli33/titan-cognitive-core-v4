@@ -1,0 +1,142 @@
+CPU SELFTEST PASS | DRA1.3 + old settings / joint symmetry / 4 operators / C++17 / 4 worlds / donor isolation / paired delta / replay / missing / tamper
+Deney çıktıları kendi Google Drive hesabınıza arşivlensin mi? [e/H] E
+Mounted at /content/drive
+Drive ön kontrolü geçti /content/drive/MyDrive/AKBASCORE_DRA_43_T4
+GATE NATIVE_CPP17 PASS eeace0eadad9e9721fd32bad87c5b12bda24d5805cd137234fd6dd5f59b23a19
+GATE G0_GPU_T4 True
+[kurulum] bitsandbytes eksik -> pip install bitsandbytes==0.51.0 (başka paket yükseltilmez)
+GATE G0_VERSIONS True
+GATE G0_HUB_ANONYMOUS_ACCESS True
+GATE G0_REVISION True
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GATE G0_TOKENIZER_FILES_PINNED True
+GATE G0_STOP_IDS True
+GATE G0_THINKING_MODES_DISTINCT True
+GATE G0_CROSSED_INPUTS PASS
+Weight cache disk preflight {'missing_bytes': 16381516776, 'reserve_bytes': 2147483648, 'free_bytes': 252694552576, 'required_bytes': 18529000424, 'ok': True}
+GATE G0_WEIGHT_DISK True
+GATE G0_WEIGHTS_PINNED True
+GATE G0_MODEL_ABI True
+GATE G0_VRAM_AFTER_LOAD True
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+CELL 1 GPU 0 H000 paired_joint
+CELL 2 GPU 0 H010 paired_joint
+CELL 3 GPU 0 H100 paired_joint
+CELL 4 GPU 0 H110 paired_joint
+CELL 5 GPU 1 H000 paired_joint
+CELL 6 GPU 1 H010 paired_joint
+CELL 7 GPU 1 H100 paired_joint
+CELL 8 GPU 1 H110 paired_joint
+CELL 9 GPU 2 H000 paired_joint
+CELL 10 GPU 2 H010 paired_joint
+CELL 11 GPU 2 H100 paired_joint
+CELL 12 GPU 2 H110 paired_joint
+CELL 13 GPU 3 H000 paired_joint
+CELL 14 GPU 3 H010 paired_joint
+CELL 15 GPU 3 H100 paired_joint
+CELL 16 GPU 3 H110 paired_joint
+CELL 17 GPU 4 H000 paired_joint
+CELL 18 GPU 4 H010 paired_joint
+CELL 19 GPU 4 H100 paired_joint
+CELL 20 GPU 4 H110 paired_joint
+CELL 21 GPU 5 H000 paired_joint
+CELL 22 GPU 5 H010 paired_joint
+CELL 23 GPU 5 H100 paired_joint
+CELL 24 GPU 5 H110 paired_joint
+CELL 25 GPU 6 H000 paired_joint
+CELL 26 GPU 6 H010 paired_joint
+CELL 27 GPU 6 H100 paired_joint
+CELL 28 GPU 6 H110 paired_joint
+CELL 29 GPU 7 H000 paired_joint
+CELL 30 GPU 7 H010 paired_joint
+CELL 31 GPU 7 H100 paired_joint
+CELL 32 GPU 7 H110 paired_joint
+CELL 33 GPU 8 H000 paired_joint
+CELL 34 GPU 8 H010 paired_joint
+CELL 35 GPU 8 H100 paired_joint
+CELL 36 GPU 8 H110 paired_joint
+CELL 37 GPU 9 H000 paired_joint
+CELL 38 GPU 9 H010 paired_joint
+CELL 39 GPU 9 H100 paired_joint
+CELL 40 GPU 9 H110 paired_joint
+CELL 41 GPU 10 H000 paired_joint
+CELL 42 GPU 10 H010 paired_joint
+CELL 43 GPU 10 H100 paired_joint
+CELL 44 GPU 10 H110 paired_joint
+CELL 45 GPU 11 H000 paired_joint
+CELL 46 GPU 11 H010 paired_joint
+CELL 47 GPU 11 H100 paired_joint
+CELL 48 GPU 11 H110 paired_joint
+CELL 49 GPU 12 H000 paired_joint
+CELL 50 GPU 12 H010 paired_joint
+CELL 51 GPU 12 H100 paired_joint
+CELL 52 GPU 12 H110 paired_joint
+CELL 53 GPU 13 H000 paired_joint
+CELL 54 GPU 13 H010 paired_joint
+CELL 55 GPU 13 H100 paired_joint
+CELL 56 GPU 13 H110 paired_joint
+CELL 57 GPU 14 H000 paired_joint
+CELL 58 GPU 14 H010 paired_joint
+CELL 59 GPU 14 H100 paired_joint
+CELL 60 GPU 14 H110 paired_joint
+CELL 61 GPU 15 H000 paired_joint
+CELL 62 GPU 15 H010 paired_joint
+CELL 63 GPU 15 H100 paired_joint
+CELL 64 GPU 15 H110 paired_joint
+CPP_CALLS 18560
+WORKER_VERDICT HARM_OBSERVED
+DRA-43 | GPU | HARM_OBSERVED
+Ana deney joint. 2 kayıt ailesi, 64 eşli karar. compose harici mantık kontrolüdür.
+Sütunlar: doğru, düzeltme, bozma, geçersiz, EQ XOR AND OR (/16), tam dörtlü, beklenen etkileşim/geçerli, EQ-XOR dönüşü (/4), L2
+hard            40   0   0   0     9  8 15  8    3    9/16   1   -
+simple          43  10   7   0     9  8 12 14    2   10/16   2   -
+first           40  12  12   0     8  8 12 12    0    0/16   0   -
+second          40  12  12   0     8  8 12 12    0    0/16   0   -
+compose         64  24   0   0    16 16 16 16   16      -     -   -
+dra13_raw       40   0   0   0     9  8 15  8    3    9/16   1   0.00555
+dra13_match     25  11  26   0     8  8  4  5    0   11/16   2   55.00010
+dra13_early     41   8   7   0    11  7 12 11    0    8/16   0   54.99978
+dra13_mid       32  11  19   0    10  8  8  6    0    8/16   0   55.00015
+dra13_late      24  11  27   0     8  7  4  5    0   12/16   3   55.00009
+new_020         40   0   0   0     9  8 15  8    3    9/16   1   0.00049
+new_065         40   0   0   0     9  8 15  8    3    9/16   1   0.00292
+new_120         40   0   0   0     9  8 15  8    3    9/16   1   0.00725
+new_180         40   0   0   0     9  8 15  8    3    9/16   1   0.01299
+old_020         40   0   0   0     9  8 15  8    3    9/16   1   0.00430
+old_065         40   0   0   0     9  8 15  8    3    9/16   1   0.02330
+old_100         40   0   0   0     9  8 15  8    3    9/16   1   0.04088
+old_120         40   0   0   0     9  8 15  8    3    9/16   1   0.05118
+old_180         40   0   0   0     9  8 15  8    3    9/16   1   0.08156
+P               40  12  12   0     8  8 12 12    0    7/16   0   54.99995
+Q               41   8   7   0    12  5 12 12    0    9/16   0   54.99999
+joint           44  13   9   0     9  7 13 15    4    8/16   0   54.99984
+P_then_Q        41  11  10   0     9  7 12 13    1    9/16   1   55.00009
+Q_then_P        40  12  12   0     8  8 12 12    0    8/16   0   55.00008
+joint_half      41   2   1   1     9  8 16  8    4    8/15   1   27.49998
+joint_quarter   41   1   0   0     9  8 16  8    4    8/16   0   13.75006
+random          40   4   4   0    10  8 13  9    2    9/16   1   55.00009
+reverse         24   7  23   0     9  4  7  4    0    8/16   0   54.99986
+motion          40  12  12   0     8  8 12 12    0    7/16   0   54.99998
+fixed45         40  12  12   0     8  8 12 12    0    7/16   0   54.99980
+direct          40  12  12   0     8  8 12 12    0    8/16   0   55.86021
+P_variable      40  12  12   0     8  8 12 12    0    8/16   0   55.86020
+P ve Q tek kaynak. joint eşzamanlı. dra13_raw güncel ayar, ivme 1.00. old_065 eski ayar, ivme 0.65.
+dra13_raw L18–23 negatif katsayı (/128) [0, 36, 128, 128, 128, 128]
+new_020 L18–23 negatif katsayı (/128) [0, 36, 128, 128, 128, 128]
+new_065 L18–23 negatif katsayı (/128) [0, 36, 128, 128, 128, 128]
+new_120 L18–23 negatif katsayı (/128) [0, 36, 128, 128, 128, 128]
+new_180 L18–23 negatif katsayı (/128) [0, 36, 128, 128, 128, 128]
+old_020 L18–23 negatif katsayı (/128) [0, 36, 128, 128, 128, 128]
+old_065 L18–23 negatif katsayı (/128) [0, 36, 128, 128, 128, 128]
+old_100 L18–23 negatif katsayı (/128) [0, 36, 128, 128, 128, 128]
+old_120 L18–23 negatif katsayı (/128) [0, 36, 128, 128, 128, 128]
+old_180 L18–23 negatif katsayı (/128) [0, 36, 128, 128, 128, 128]
+
+PRIMARY {"gains":{"P":4,"Q":3,"hard":4,"random":4,"reverse":20,"simple":1},"primary":{"I_expected":8,"I_valid":16,"amplitude_Q_false_larger":22,"by_op":{"AND":13,"EQ":9,"OR":15,"XOR":7},"by_set":[22,22],"correct":44,"eq_xor":0,"fixed":13,"harmed":9,"invalid":0,"mean_L2":54.99983851442951,"quartets":4}}
+VERDICT HARM_OBSERVED
+ZIP /content/AKBASCORE_DRA_43_T4/DRA_43_T4_20261222T032121Z_39392f.zip SHA256 4e797200de6aa123cd0dc59f71d6b8d5c88bbb1fdfec919f9f772771c363b53d
+ARCHIVE_STATUS {'choice': 'YES', 'status': 'VERIFIED', 'decided_after_verdict': True, 'files': 19, 'mismatched': [], 'dest': 'MyDrive/AKBASCORE_DRA_43_T4/DRA_43_T4_20261222T032121Z_39392f'}
+
+Yerel ZIP indirmek için yeni hücre: from google.colab import files; files.download('/content/AKBASCORE_DRA_43_T4/DRA_43_T4_20261222T032121Z_39392f.zip')
