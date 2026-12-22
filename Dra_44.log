@@ -1,0 +1,90 @@
+CPU SELFTEST PASS | records / truth / plan parsing / C++17 B18 / replay / missing / tamper
+Deney çıktıları kendi Google Drive hesabınıza arşivlensin mi? [e/H] E
+Mounted at /content/drive
+Drive ön kontrolü geçti /content/drive/MyDrive/AKBASCORE_DRA_44_T4
+GATE NATIVE_CPP17 PASS d4d1dbabf9408d3366041cf7481fc5ba62d3defc0877aa681d6f87a71a09d8bb
+GATE G0_GPU_T4 True
+[kurulum] bitsandbytes eksik -> pip install bitsandbytes==0.51.0 (başka paket yükseltilmez)
+GATE G0_VERSIONS True
+GATE G0_HUB_ANONYMOUS_ACCESS True
+GATE G0_REVISION True
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GATE G0_TOKENIZER_FILES_PINNED True
+GATE G0_STOP_IDS True
+GATE G0_THINKING_MODES_DISTINCT True
+Weight cache disk preflight {'missing_bytes': 16381516776, 'reserve_bytes': 2147483648, 'free_bytes': 252694286336, 'required_bytes': 18529000424, 'ok': True}
+GATE G0_WEIGHT_DISK True
+GATE G0_WEIGHTS_PINNED True
+GATE G0_MODEL_ABI True
+GATE G0_VRAM_AFTER_LOAD True
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+PLAN 1 /16 2
+PLAN 2 /16 2
+PLAN 3 /16 2
+PLAN 4 /16 2
+PLAN 5 /16 2
+PLAN 6 /16 2
+PLAN 7 /16 2
+PLAN 8 /16 2
+PLAN 9 /16 2
+PLAN 10 /16 2
+PLAN 11 /16 2
+PLAN 12 /16 2
+PLAN 13 /16 2
+PLAN 14 /16 2
+PLAN 15 /16 2
+PLAN 16 /16 2
+CELL 1 GPU 0 task parsed
+CELL 2 GPU 1 task parsed
+CELL 3 GPU 2 task parsed
+CELL 4 GPU 3 task parsed
+CELL 5 GPU 4 task parsed
+CELL 6 GPU 5 task parsed
+CELL 7 GPU 6 task parsed
+CELL 8 GPU 7 task parsed
+CELL 9 GPU 8 task parsed
+CELL 10 GPU 9 task parsed
+CELL 11 GPU 10 task parsed
+CELL 12 GPU 11 task parsed
+CELL 13 GPU 12 task parsed
+CELL 14 GPU 13 task parsed
+CELL 15 GPU 14 task parsed
+CELL 16 GPU 15 task parsed
+CPP_CALLS 1344
+WORKER_VERDICT HARM_OBSERVED
+DRA-44 | GPU | HARM_OBSERVED
+İki alt soru ve boş olmayan iki yanıt 16/16. Değişen karşıt notlar 16/16.
+Ana kol kv_b18. Düzeltme ve bozma ilk cevaba göre. Her işlemde dört durum var.
+Yöntem          Doğru  Düzelt  Boz  Geçersiz  EQ XOR AND OR
+base            11/16     0     0      0      2   2   4   3
+rethink         12/16     2     1      0      3   2   3   4
+text             8/16     0     3      0      2   2   1   3
+prefix_kv        8/16     0     3      0      2   2   1   3
+kv              11/16     0     0      0      2   2   4   3
+blank           11/16     0     0      0      2   2   4   3
+wrong_kv        11/16     0     0      0      2   2   4   3
+wrong_text       8/16     0     3      0      2   2   1   3
+shuffle_kv      11/16     0     0      0      2   2   4   3
+shuffle_text    10/16     0     1      0      2   2   3   3
+b18              9/16     0     2      0      2   2   2   3
+kv_b18           9/16     0     2      0      2   2   2   3
+wrong_b18       11/16     3     3      1      3   2   3   3
+shuffle_b18     11/16     2     2      0      2   3   3   3
+blank_b18       11/16     0     0      0      2   2   4   3
+dra13           11/16     0     0      0      2   2   4   3
+manifold         8/16     0     3      0      2   2   1   3
+prefix_kv metinle birebir eşdeğerlik kontrolüdür. kv yalnız sabit son işaretin KV satırlarını saklar.
+b18 metinli okumadan son token dikkat çıkışı öncesi aktarım yapar. kv_b18 iki yolu birlikte kullanır.
+Karşıt kayıtlar her zaman farklı yanıt üretmeyebilir. Ayrıştırma sayısı içerik doğrulaması değildir.
+split | çağrı 48 | giriş 7724 | üretilen 674 | sınıra ulaşan 0
+rethink | çağrı 16 | giriş 3500 | üretilen 1280 | sınıra ulaşan 16
+counterfactual | çağrı 32 | giriş 5744 | üretilen 312 | sınıra ulaşan 0
+
+PRIMARY {"cost":{"counterfactual":{"calls":32,"cap_hits":0,"generated":312,"prefill":5744},"rethink":{"calls":16,"cap_hits":16,"generated":1280,"prefill":3500},"split":{"calls":48,"cap_hits":0,"generated":674,"prefill":7724}},"gains":{"b18":0,"base":-2,"blank_b18":-2,"kv":-2,"rethink":-3,"shuffle_b18":-2,"text":1,"wrong_b18":-2},"plans":16,"primary":{"base":{"fixed":0,"harmed":2},"by_op":{"AND":2,"EQ":2,"OR":3,"XOR":2},"conflicts":6,"correct":9,"invalid":0,"text":{"fixed":1,"harmed":0}},"winning_groups":0,"wrong_notes_changed":16}
+VERDICT HARM_OBSERVED
+ZIP /content/AKBASCORE_DRA_44_T4/DRA_44_T4_20261222T040643Z_fd0ed5.zip SHA256 ef3aa552c5a3aae311e7c9ae9a8a8680b9fa6c20e9a3d73f27bc96356e32a0e1
+ARCHIVE_STATUS {'choice': 'YES', 'status': 'VERIFIED', 'decided_after_verdict': True, 'files': 36, 'mismatched': [], 'dest': 'MyDrive/AKBASCORE_DRA_44_T4/DRA_44_T4_20261222T040643Z_fd0ed5'}
+
+Yerel ZIP indirmek için yeni hücre: from google.colab import files; files.download('/content/AKBASCORE_DRA_44_T4/DRA_44_T4_20261222T040643Z_fd0ed5.zip')
