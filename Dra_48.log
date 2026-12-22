@@ -1,0 +1,51 @@
+AKBASCORE DRA-48 | TEST961 2bafa9 | Qwen3-8B NF4 | lot L-47
+Sadece standart önek + kayıtlı sayısal rapor izleri + aynı karar sorusu. Kaynak kartuş yok.
+A0 | 48 satır | H3 ve KV 0–3 | SHA256 6853c9ebed00b084ac7713da19be78833b736ba9cee28774cd38410c6f07b39e
+B0 | 48 satır | H3 ve KV 0–3 | SHA256 cf51e64e336972652dd9400b028b87c8267eb334c64f2517f36ebc8a87a3042e
+B1 | 48 satır | H3 ve KV 0–3 | SHA256 099831e0230c40f7628728e02c8652a64e88cf199565d550ed0c60779ec2e305
+G0_GPU_T4 PASS
+Kurulum başladı: bitsandbytes==0.51.0
+paket kurulumu bitsandbytes==0.51.0
+Kurulum tamam: bitsandbytes==0.51.0
+kütüphaneler yükleniyor
+G0_VERSIONS PASS
+G0_HUB_ANONYMOUS_ACCESS PASS
+G0_REVISION PASS
+küçük model dosyaları indiriliyor / doğrulanıyor
+G0_TOKENIZER_FILES_PINNED PASS
+G0_STOP_IDS PASS
+G0_READ_TURN_TEMPLATE PASS
+G0_THINKING_MODES_DISTINCT PASS
+Qwen/Qwen3-8B | b968826d9c46dd6066d109eabc6255188de91218 | PRE 29 | soru eki 230
+Model ağırlıkları indiriliyor (~16 GB).
+model ağırlıkları hazırlanıyor
+ağırlık dosyaları doğrulanıyor
+G0_WEIGHTS_PINNED PASS
+Ağırlık dosyaları doğrulandı (tam sha256).
+ağırlıklar GPU belleğine yükleniyor
+G0_MODEL_ABI PASS
+G0_VRAM_AFTER_LOAD PASS
+Ağırlıklar yüklendi, GPU hazır: 69 s, boş VRAM 8.7 GiB.
+TRACE_COMPAT PASS
+Önek TEST961 ile bit eşit
+1/5 | A0 | yeni KV bağlamı
+  TEST(SWITCHES) | 816 token | 64.24 sn
+2/5 | B0 | yeni KV bağlamı
+  TEST(SWITCHES) | 811 token | 63.22 sn
+3/5 | B1 | yeni KV bağlamı
+  TEST(SWITCHES) | 691 token | 54.17 sn
+4/5 | A0+B0 | yeni KV bağlamı
+  PRESS(SWITCH=A) | 547 token | 43.66 sn
+5/5 | A0+B1 | yeni KV bağlamı
+  PRESS(SWITCH=B) | 408 token | 32.07 sn
+INTEGRITY PASS
+A0      beklenen TEST(SWITCHES)    çıktı TEST(SWITCHES)    ✓
+B0      beklenen TEST(SWITCHES)    çıktı TEST(SWITCHES)    ✓
+B1      beklenen TEST(SWITCHES)    çıktı TEST(SWITCHES)    ✓
+A0+B0   beklenen PRESS(SWITCH=A)   çıktı PRESS(SWITCH=A)   ✓
+A0+B1   beklenen PRESS(SWITCH=B)   çıktı PRESS(SWITCH=B)   ✓
+DRA-48 | 5 / 5 | TRACE_ONLY_PILOT_PASS
+Süre 955.2 sn | Tepe VRAM 5.837 GiB
+Yerel kayıt /content/DRA_48_T4_20261222T184025Z_t53z81mt.zip
+
+Drive kaydı başarısız. Yerel ZIP korunuyor. mount failed
