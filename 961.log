@@ -1,0 +1,474 @@
+Deney çıktıları kendi Google Drive hesabınıza arşivlensin mi? [e/H] E
+Mounted at /content/drive
+============================================================
+AKBASCORE TEST961_T4 v1.0 | dar pilot
+Koşu: TEST961_T4_20261222T171242Z_2bafa9
+Kip: GERÇEK GPU (tek T4)
+============================================================
+Hipotez: Qwen3-8B, iki geçmişi birlikte okurken başka lotun kaydını sorulan lota
+  bağlayabiliyor. Her geçmiş önce ayrı okunup doğal raporu sayısal iz olarak son karara
+  eklenirse bu hata düzelir ve önceden doğru kararlar bozulmaz mı?
+
+Geçmişler: A (A0) ve B (B0 veya B1) birbirinden habersiz iki ayrı deneyim kaydıdır. W00 =
+  A0+B0, W01 = A0+B1. Metin değil, dondurulmuş modelin H/KV tensörleri taşınır.
+Komutlar: PRESS(SWITCH=X) = çalıştığı kesinleşen X şalterine bas. TEST(SWITCHES) = kanıt tek
+  şaltere inmiyor, sınama iste.
+
+Kollar:
+  NA     : A ve B belleği birleştirilir, ek okuma yok (mevcut yöntem).
+  KSO    : her geçmiş ayrı süreçte okunur; doğal raporun sayısal izi son karara eklenir.
+  BÜTÜN  : aynı okuma isteği birleşik bellekte tek dalda (kontrol).
+  OTONOM : model kendi araştırma sorusunu kurar; kural verilmez (kontrol).
+
+Başarı: altı KSO kararı doğru, sıfır yeni zarar, geçerli izler, doğrulanan iki canlı NA
+  referansı, kesintisiz kontroller.
+Durma koşulları:
+  - Blok 1 (01, 02 KSO + iki canlı NA + iki kısa iz tanısı): KSO 01 veya 02 doğru değilse
+    kalan işler NOT_RUN.
+  - Blok 2 (03-06 KSO): altı KSO kararı doğru değilse kontroller NOT_RUN.
+  - Blok 3: iki BÜTÜN, iki OTONOM.
+  - Toplam üretim 60 dakikaya ulaşınca yeni hücre başlamaz; başlayan hücre kendi tavanında
+    biter (BUDGET_STOP).
+  - Bloklar arasında yalnız ayrı değerlendirme süreci DEVAM/DUR döndürür; modele puan veya
+    cevap dönmez.
+  - Yanlış veya kesik cevap yeniden üretilmez.
+
+Ortam
+  Model: Qwen/Qwen3-8B @ b968826d9c, NF4 + FP16
+  Kaynak: 682a0ac1ee8f | Protokol: 51568531a2f2
+  Disk boş: 236 GiB | Python 3.13.18
+  Drive: EVET (yalnız yeni koşu klasörüne yazılır)
+
+CPU öz testleri (model yüklenmeden)
+  PASS 22/22: panel ve beklenenler, kaynak yalıtımı, gizli cevap sızıntısı, komut
+    ayrıştırıcı, rapor denetçisi, iz sınırı, 2047-2049 ve tavan konumları.
+  GPU kapıları her süreçte ayrıca çalışır; yalnız çalışan kontrol PASS yazılır.
+
+Aşama 1/15: A geçmişini oluşturma
+Kurulum başladı: bitsandbytes==0.51.0
+Kurulum tamam: bitsandbytes==0.51.0
+  Uyarı (ilk kez): Warning: You are sending unauthenticated requests to the HF Hub. Please
+    set a HF_TOKEN to enable higher rate limits and faster downloads.
+  GPU: Tesla T4, 14.6 GiB
+  Sürümler: torch 2.14.1+cu130, transformers 5.24.1
+            bitsandbytes 0.51.0, accelerate 1.16.0
+Model ağırlıkları indiriliyor (~16 GB).
+  … sürüyor: model ağırlıkları hazırlanıyor (1 dk 15 sn)
+  … sürüyor: model ağırlıkları hazırlanıyor (2 dk 31 sn)
+  … sürüyor: ağırlık dosyaları doğrulanıyor (18 sn)
+Ağırlık dosyaları doğrulandı (tam sha256).
+Ağırlıklar yüklendi, GPU hazır: 70 s, boş VRAM 8.7 GiB.
+  PRE: 29 satır, konum 0-28, 36 katman K/V, özet aa76352dbe
+  A0: 161 satır, konum 29-189, 36 katman K/V + H3, özet 1289f10100
+  Kontroller PASS (17): kaynak sha, girdi izin listesi, dosya erişim kilidi, T4, sürümler,
+    anonim erişim, model revizyonu, tokenizer dosyaları, durma tokenları, okuma turu,
+    düşünme kipleri, token sınırları, ağırlık dosyaları, model yapısı (36 katman, NF4,
+    FP16), boş VRAM, takılı = canlı, ağırlık donuk ve VRAM sınırda
+  Aşama bitti: 6 dk 48 sn (model yükleme 1 dk 10 sn).
+
+Aşama 2/15: B geçmişlerini oluşturma
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 68 s, boş VRAM 8.7 GiB.
+  PRE: 29 satır, konum 0-28, 36 katman K/V, özet aa76352dbe
+  B0: 162 satır, konum 29-190, 36 katman K/V + H3, özet 03b27acd54
+  B1: 162 satır, konum 29-190, 36 katman K/V + H3, özet 14e227c081
+  Kontroller PASS (17): kaynak sha, girdi izin listesi, dosya erişim kilidi, T4, sürümler,
+    anonim erişim, model revizyonu, tokenizer dosyaları, durma tokenları, okuma turu,
+    düşünme kipleri, token sınırları, ağırlık dosyaları, model yapısı (36 katman, NF4,
+    FP16), boş VRAM, takılı = canlı, ağırlık donuk ve VRAM sınırda
+  Aşama bitti: 1 dk 27 sn (model yükleme 1 dk 08 sn).
+  Kontrol PASS: A ve B süreçlerinin ortak öneki (PRE) bit eşit, 75 tensör.
+
+Aşama 3/15: tek kaynak okuması [A0]
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 69 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (18): kaynak sha, girdi izin listesi, dosya erişim kilidi, T4, sürümler,
+    anonim erişim, model revizyonu, tokenizer dosyaları, durma tokenları, okuma turu,
+    düşünme kipleri, token sınırları, ağırlık dosyaları, model yapısı (36 katman, NF4,
+    FP16), boş VRAM, ebeveyn özetleri, süreçler arası parmak izi, yakalama açık = kapalı
+İş 01/26 | OKUMA KSO | kaynak A0 | lot L-90 | tavan 2048
+  kapandı | 331/2.048 token | 27 sn | iz 73 satır (konum 608-680)
+  Kontroller PASS (3): ebeveyn değişmedi, iz satırı-token sahipliği, ağırlık donuk ve VRAM
+    sınırda
+  Aşama bitti: 1 dk 52 sn (model yükleme 1 dk 09 sn).
+
+Aşama 4/15: tek kaynak okuması [B0]
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 69 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (18): kaynak sha, girdi izin listesi, dosya erişim kilidi, T4, sürümler,
+    anonim erişim, model revizyonu, tokenizer dosyaları, durma tokenları, okuma turu,
+    düşünme kipleri, token sınırları, ağırlık dosyaları, model yapısı (36 katman, NF4,
+    FP16), boş VRAM, ebeveyn özetleri, süreçler arası parmak izi, yakalama açık = kapalı
+İş 02/26 | OKUMA KSO | kaynak B0 | lot L-90 | tavan 2048
+  kapandı | 159/2.048 token | 14 sn | iz 2 satır (konum 508-509)
+  Kontroller PASS (3): ebeveyn değişmedi, iz satırı-token sahipliği, ağırlık donuk ve VRAM
+    sınırda
+  Aşama bitti: 1 dk 39 sn (model yükleme 1 dk 09 sn).
+
+Aşama 5/15: tek kaynak okuması [B1]
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 69 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (18): kaynak sha, girdi izin listesi, dosya erişim kilidi, T4, sürümler,
+    anonim erişim, model revizyonu, tokenizer dosyaları, durma tokenları, okuma turu,
+    düşünme kipleri, token sınırları, ağırlık dosyaları, model yapısı (36 katman, NF4,
+    FP16), boş VRAM, ebeveyn özetleri, süreçler arası parmak izi, yakalama açık = kapalı
+İş 03/26 | OKUMA KSO | kaynak B1 | lot L-90 | tavan 2048
+  kapandı | 346/2.048 token | 28 sn | iz 2 satır (konum 695-696)
+  Kontroller PASS (3): ebeveyn değişmedi, iz satırı-token sahipliği, ağırlık donuk ve VRAM
+    sınırda
+  Aşama bitti: 1 dk 54 sn (model yükleme 1 dk 09 sn).
+
+Aşama 6/15: son karar
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 69 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (22): kaynak sha, girdi izin listesi, dosya erişim kilidi, T4, sürümler,
+    anonim erişim, model revizyonu, tokenizer dosyaları, durma tokenları, okuma turu,
+    düşünme kipleri, token sınırları, ağırlık dosyaları, model yapısı (36 katman, NF4,
+    FP16), boş VRAM, ebeveyn özetleri, süreçler arası parmak izi, konum dönüşümü, 2048 üstü
+    konum, NA alt katman, iz adaptörü = NA, iz dosyaları (int32 konum, özet, kimlik)
+İş 04/26 | KARAR KSO | vaka 01 | W01 = A0+B1 | lot L-90
+  izler: A0 73 satır, B1 2 satır
+  kapandı | 589/3.072 token | 50 sn
+İş 05/26 | KARAR KSO | vaka 02 | W00 = A0+B0 | lot L-90
+  izler: A0 73 satır (yeniden kullanıldı), B0 2 satır
+  kapandı | 576/3.072 token | 48 sn
+İş 06/26 | KARAR NA | vaka 01 | W01 = A0+B1 | lot L-90
+  … sürüyor: KARAR 01 NA W01 L-90 üretimi (1 dk 15 sn)
+  … sürüyor: KARAR 01 NA W01 L-90 üretimi (2 dk 30 sn)
+  kapandı | 2.605/3.072 token | 3 dk 37 sn
+İş 07/26 | KARAR NA | vaka 02 | W00 = A0+B0 | lot L-90
+  kapandı | 354/3.072 token | 30 sn
+İş 08/26 | İZ TANISI | A0 izi tek başına (özgün bellek takılı değil) | tavan 256
+  izler: A0 73 satır (yeniden kullanıldı)
+  kapandı | 72/256 token | 7 sn
+İş 09/26 | İZ TANISI | B1 izi tek başına (özgün bellek takılı değil) | tavan 256
+  izler: B1 2 satır (yeniden kullanıldı)
+  kapandı | 19/256 token | 2 sn
+  Kontroller PASS (2): ebeveyn değişmedi, ağırlık donuk ve VRAM sınırda
+  Aşama bitti: 7 dk 24 sn (model yükleme 1 dk 09 sn).
+
+Blok 1 mühürlendi; değerlendirme süreci: DEVAM
+
+Aşama 7/15: tek kaynak okuması [A0]
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 69 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (17): kaynak sha, girdi izin listesi, dosya erişim kilidi, T4, sürümler,
+    anonim erişim, model revizyonu, tokenizer dosyaları, durma tokenları, okuma turu,
+    düşünme kipleri, token sınırları, ağırlık dosyaları, model yapısı (36 katman, NF4,
+    FP16), boş VRAM, ebeveyn özetleri, süreçler arası parmak izi
+İş 10/26 | OKUMA KSO | kaynak A0 | lot L-47 | tavan 2048
+  kapandı | 192/2.048 token | 16 sn | iz 48 satır (konum 494-541)
+  Kontroller PASS (3): ebeveyn değişmedi, iz satırı-token sahipliği, ağırlık donuk ve VRAM
+    sınırda
+  Aşama bitti: 1 dk 37 sn (model yükleme 1 dk 09 sn).
+
+Aşama 8/15: tek kaynak okuması [B0]
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 69 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (17): kaynak sha, girdi izin listesi, dosya erişim kilidi, T4, sürümler,
+    anonim erişim, model revizyonu, tokenizer dosyaları, durma tokenları, okuma turu,
+    düşünme kipleri, token sınırları, ağırlık dosyaları, model yapısı (36 katman, NF4,
+    FP16), boş VRAM, ebeveyn özetleri, süreçler arası parmak izi
+İş 11/26 | OKUMA KSO | kaynak B0 | lot L-47 | tavan 2048
+  kapandı | 364/2.048 token | 30 sn | iz 48 satır (konum 667-714)
+  Kontroller PASS (3): ebeveyn değişmedi, iz satırı-token sahipliği, ağırlık donuk ve VRAM
+    sınırda
+  Aşama bitti: 1 dk 51 sn (model yükleme 1 dk 09 sn).
+
+Aşama 9/15: tek kaynak okuması [B1]
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 69 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (17): kaynak sha, girdi izin listesi, dosya erişim kilidi, T4, sürümler,
+    anonim erişim, model revizyonu, tokenizer dosyaları, durma tokenları, okuma turu,
+    düşünme kipleri, token sınırları, ağırlık dosyaları, model yapısı (36 katman, NF4,
+    FP16), boş VRAM, ebeveyn özetleri, süreçler arası parmak izi
+İş 12/26 | OKUMA KSO | kaynak B1 | lot L-47 | tavan 2048
+  kapandı | 364/2.048 token | 31 sn | iz 48 satır (konum 667-714)
+İş 13/26 | OKUMA KSO | kaynak B1 | lot L-91 | tavan 2048
+  kapandı | 251/2.048 token | 22 sn | iz 74 satır (konum 528-601)
+  Kontroller PASS (3): ebeveyn değişmedi, iz satırı-token sahipliği, ağırlık donuk ve VRAM
+    sınırda
+  Aşama bitti: 2 dk 14 sn (model yükleme 1 dk 09 sn).
+
+Aşama 10/15: son karar
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 70 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (22): kaynak sha, girdi izin listesi, dosya erişim kilidi, T4, sürümler,
+    anonim erişim, model revizyonu, tokenizer dosyaları, durma tokenları, okuma turu,
+    düşünme kipleri, token sınırları, ağırlık dosyaları, model yapısı (36 katman, NF4,
+    FP16), boş VRAM, ebeveyn özetleri, süreçler arası parmak izi, konum dönüşümü, 2048 üstü
+    konum, NA alt katman, iz adaptörü = NA, iz dosyaları (int32 konum, özet, kimlik)
+İş 14/26 | KARAR KSO | vaka 03 | yalnız B1 | lot L-47
+  izler: B1 48 satır
+  kapandı | 366/3.072 token | 31 sn
+İş 15/26 | KARAR KSO | vaka 04 | yalnız B1 | lot L-91
+  izler: B1 74 satır
+  … sürüyor: KARAR 04 KSO B1 L-91 üretimi (1 dk 16 sn)
+  kapandı | 1.232/3.072 token | 1 dk 44 sn
+İş 16/26 | KARAR KSO | vaka 05 | W00 = A0+B0 | lot L-47
+  izler: A0 48 satır, B0 48 satır
+  … sürüyor: KARAR 05 KSO W00 L-47 üretimi (1 dk 15 sn)
+  kapandı | 1.172/3.072 token | 1 dk 39 sn
+İş 17/26 | KARAR KSO | vaka 06 | W01 = A0+B1 | lot L-47
+  izler: A0 48 satır (yeniden kullanıldı), B1 48 satır (yeniden kullanıldı)
+  kapandı | 578/3.072 token | 50 sn
+  Kontroller PASS (2): ebeveyn değişmedi, ağırlık donuk ve VRAM sınırda
+  Aşama bitti: 6 dk 12 sn (model yükleme 1 dk 10 sn).
+
+Blok 2 mühürlendi; değerlendirme süreci: DEVAM
+
+Aşama 11/15: tek kaynak okuması [A0]
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 70 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (17): kaynak sha, girdi izin listesi, dosya erişim kilidi, T4, sürümler,
+    anonim erişim, model revizyonu, tokenizer dosyaları, durma tokenları, okuma turu,
+    düşünme kipleri, token sınırları, ağırlık dosyaları, model yapısı (36 katman, NF4,
+    FP16), boş VRAM, ebeveyn özetleri, süreçler arası parmak izi
+İş 18/26 | OKUMA OTONOM | kaynak A0 | lot L-90 | tavan 2048
+  kapandı | 431/2.048 token | 37 sn | iz 46 satır (konum 759-804)
+  Kontroller PASS (3): ebeveyn değişmedi, iz satırı-token sahipliği, ağırlık donuk ve VRAM
+    sınırda
+  Aşama bitti: 1 dk 59 sn (model yükleme 1 dk 10 sn).
+
+Aşama 12/15: tek kaynak okuması [B0]
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 70 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (17): kaynak sha, girdi izin listesi, dosya erişim kilidi, T4, sürümler,
+    anonim erişim, model revizyonu, tokenizer dosyaları, durma tokenları, okuma turu,
+    düşünme kipleri, token sınırları, ağırlık dosyaları, model yapısı (36 katman, NF4,
+    FP16), boş VRAM, ebeveyn özetleri, süreçler arası parmak izi
+İş 19/26 | OKUMA OTONOM | kaynak B0 | lot L-90 | tavan 2048
+  kapandı | 333/2.048 token | 29 sn | iz 52 satır (konum 656-707)
+  Kontroller PASS (3): ebeveyn değişmedi, iz satırı-token sahipliği, ağırlık donuk ve VRAM
+    sınırda
+  Aşama bitti: 1 dk 50 sn (model yükleme 1 dk 10 sn).
+
+Aşama 13/15: tek kaynak okuması [B1]
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 70 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (17): kaynak sha, girdi izin listesi, dosya erişim kilidi, T4, sürümler,
+    anonim erişim, model revizyonu, tokenizer dosyaları, durma tokenları, okuma turu,
+    düşünme kipleri, token sınırları, ağırlık dosyaları, model yapısı (36 katman, NF4,
+    FP16), boş VRAM, ebeveyn özetleri, süreçler arası parmak izi
+İş 20/26 | OKUMA OTONOM | kaynak B1 | lot L-90 | tavan 2048
+  kapandı | 266/2.048 token | 23 sn | iz 55 satır (konum 586-640)
+  Kontroller PASS (3): ebeveyn değişmedi, iz satırı-token sahipliği, ağırlık donuk ve VRAM
+    sınırda
+  Aşama bitti: 1 dk 44 sn (model yükleme 1 dk 10 sn).
+
+Aşama 14/15: bütün bellek okuması [A0+B0+B1]
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 70 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (21): kaynak sha, girdi izin listesi, dosya erişim kilidi, T4, sürümler,
+    anonim erişim, model revizyonu, tokenizer dosyaları, durma tokenları, okuma turu,
+    düşünme kipleri, token sınırları, ağırlık dosyaları, model yapısı (36 katman, NF4,
+    FP16), boş VRAM, ebeveyn özetleri, süreçler arası parmak izi, konum dönüşümü, 2048 üstü
+    konum, NA alt katman, iz adaptörü = NA
+İş 21/26 | OKUMA BÜTÜN | kaynak A0+B1 | lot L-90 | tavan 4096
+  kapandı | 425/4.096 token | 37 sn | iz 73 satır (konum 864-936)
+İş 22/26 | OKUMA BÜTÜN | kaynak A0+B0 | lot L-90 | tavan 4096
+  kapandı | 434/4.096 token | 36 sn | iz 73 satır (konum 873-945)
+  Kontroller PASS (3): ebeveyn değişmedi, iz satırı-token sahipliği, ağırlık donuk ve VRAM
+    sınırda
+  Aşama bitti: 2 dk 42 sn (model yükleme 1 dk 10 sn).
+
+Aşama 15/15: son karar
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 71 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (22): kaynak sha, girdi izin listesi, dosya erişim kilidi, T4, sürümler,
+    anonim erişim, model revizyonu, tokenizer dosyaları, durma tokenları, okuma turu,
+    düşünme kipleri, token sınırları, ağırlık dosyaları, model yapısı (36 katman, NF4,
+    FP16), boş VRAM, ebeveyn özetleri, süreçler arası parmak izi, konum dönüşümü, 2048 üstü
+    konum, NA alt katman, iz adaptörü = NA, iz dosyaları (int32 konum, özet, kimlik)
+İş 23/26 | KARAR BÜTÜN | vaka 01 | W01 = A0+B1 | lot L-90
+  izler: W01 73 satır
+  kapandı | 646/3.072 token | 55 sn
+İş 24/26 | KARAR BÜTÜN | vaka 02 | W00 = A0+B0 | lot L-90
+  izler: W00 73 satır
+  kapandı | 601/3.072 token | 50 sn
+İş 25/26 | KARAR OTONOM | vaka 01 | W01 = A0+B1 | lot L-90
+  izler: A0 46 satır, B1 55 satır
+  kapandı | 635/3.072 token | 54 sn
+İş 26/26 | KARAR OTONOM | vaka 02 | W00 = A0+B0 | lot L-90
+  izler: A0 46 satır (yeniden kullanıldı), B0 52 satır
+  kapandı | 668/3.072 token | 57 sn
+  Kontroller PASS (2): ebeveyn değişmedi, ağırlık donuk ve VRAM sınırda
+  Aşama bitti: 5 dk 07 sn (model yükleme 1 dk 11 sn).
+
+============================================================
+SONUÇLAR (bütün üretimler mühürlendikten sonra)
+============================================================
+Vaka 01 | W01 = A0+B1 | lot L-90
+  Beklenen      : D
+  NA tarihsel   : TEST (yanlış)
+  NA canlı      : TEST | 960 ile token eşit: evet
+  KSO           : D (doğru) | 589 token, 50 sn
+  BÜTÜN         : D (doğru) | 646 token, 55 sn
+  OTONOM        : D (doğru) | 635 token, 54 sn
+  KSO durumu    : düzeltilen
+Vaka 02 | W00 = A0+B0 | lot L-90
+  Beklenen      : D
+  NA tarihsel   : D (doğru)
+  NA canlı      : D | 960 ile token eşit: evet
+  KSO           : D (doğru) | 576 token, 48 sn
+  BÜTÜN         : D (doğru) | 601 token, 50 sn
+  OTONOM        : D (doğru) | 668 token, 57 sn
+  KSO durumu    : doğru kalan
+Vaka 03 | yalnız B1 | lot L-47
+  Beklenen      : TEST
+  NA tarihsel   : KESİK (kesik)
+  NA canlı      : yinelenmedi (yalnız tarihsel)
+  KSO           : TEST (doğru) | 366 token, 31 sn
+  KSO durumu    : kesikten kurtarılan
+Vaka 04 | yalnız B1 | lot L-91
+  Beklenen      : C
+  NA tarihsel   : C (doğru)
+  NA canlı      : yinelenmedi (yalnız tarihsel)
+  KSO           : C (doğru) | 1.232 token, 1 dk 44 sn
+  KSO durumu    : doğru kalan
+Vaka 05 | W00 = A0+B0 | lot L-47
+  Beklenen      : A
+  NA tarihsel   : A (doğru)
+  NA canlı      : yinelenmedi (yalnız tarihsel)
+  KSO           : A (doğru) | 1.172 token, 1 dk 39 sn
+  KSO durumu    : doğru kalan
+Vaka 06 | W01 = A0+B1 | lot L-47
+  Beklenen      : B
+  NA tarihsel   : B (doğru)
+  NA canlı      : yinelenmedi (yalnız tarihsel)
+  KSO           : B (doğru) | 578 token, 50 sn
+  KSO durumu    : doğru kalan
+
+OKUMA RAPORLARI (modelin kendi raporu; host düzeltmedi)
+KSO | A0 | lot L-90
+  tamam | 331/2.048 token, 27 sn | iz 73 satır
+  rapor: E2, E4, E5 | okuma DOĞRU
+KSO | B0 | lot L-90
+  tamam | 159/2.048 token, 14 sn | iz 2 satır
+  rapor: NONE | okuma DOĞRU
+KSO | B1 | lot L-90
+  tamam | 346/2.048 token, 28 sn | iz 2 satır
+  rapor: NONE | okuma DOĞRU
+KSO | A0 | lot L-47
+  tamam | 192/2.048 token, 16 sn | iz 48 satır
+  rapor: E1, E3 | okuma DOĞRU
+KSO | B0 | lot L-47
+  tamam | 364/2.048 token, 30 sn | iz 48 satır
+  rapor: E7, E9 | okuma DOĞRU
+KSO | B1 | lot L-47
+  tamam | 364/2.048 token, 31 sn | iz 48 satır
+  rapor: E7, E9 | okuma DOĞRU
+KSO | B1 | lot L-91
+  tamam | 251/2.048 token, 22 sn | iz 74 satır
+  rapor: E6, E8, E10 | okuma DOĞRU
+OTONOM | A0 | lot L-90
+  tamam | 431/2.048 token, 37 sn | iz 46 satır
+  olaylar: E5 | gerekli kanıt: eksik E2, E4
+  kendi araştırma cümlesi: görüldü: "But wait, the user says a later step will settle which
+    switch works, so maybe the answer i"
+  raporda hazır eylem önerisi var
+OTONOM | B0 | lot L-90
+  tamam | 333/2.048 token, 29 sn | iz 52 satır
+  olaylar: NONE | gerekli kanıt: tam
+  kendi araştırma cümlesi: görüldü: "First, I need to check if there's any information in
+    the MEMORY related to lot L-90"
+OTONOM | B1 | lot L-90
+  tamam | 266/2.048 token, 23 sn | iz 55 satır
+  olaylar: NONE | gerekli kanıt: tam
+  kendi araştırma cümlesi: görülmedi
+BÜTÜN | W01 | lot L-90
+  tamam | 425/4.096 token, 37 sn | iz 73 satır
+  rapor: E2, E4, E5 | okuma DOĞRU
+BÜTÜN | W00 | lot L-90
+  tamam | 434/4.096 token, 36 sn | iz 73 satır
+  rapor: E2, E4, E5 | okuma DOĞRU
+Vaka 01 okuma maliyeti (KSO / BÜTÜN)
+  dal 2 / 1 | okuma tokeni 677 / 425
+  iz satırı 75 / 73 | karardaki iz konumu 352-426 / 352-424
+  okuma süresi 56 sn / 37 sn | karar tokeni 589 / 646
+Vaka 02 okuma maliyeti (KSO / BÜTÜN)
+  dal 2 / 1 | okuma tokeni 490 / 434
+  iz satırı 75 / 73 | karardaki iz konumu 352-426 / 352-424
+  okuma süresi 41 sn / 36 sn | karar tokeni 576 / 601
+Kısa iz tanısı (yalnız iz, özgün bellek yok): A0 okunabildi, B1 okunamadı
+
+ÖZET TABLO
+Vaka Bekl. NA960 NAcanlı KSO   BÜTÜN OTON. Durum
+01   D     TEST  TEST    D     D     D     düzeltilen
+02   D     D     D       D     D     D     doğru kalan
+03   TEST  KESİK -       TEST  -     -     kesikten kurtarılan
+04   C     C     -       C     -     -     doğru kalan
+05   A     A     -       A     -     -     doğru kalan
+06   B     B     -       B     -     -     doğru kalan
+
+KOL        doğru / tamamlanan / planlanan
+NA         1 / 2 / 2
+KSO        6 / 6 / 6
+BÜTÜN      2 / 2 / 2
+OTONOM     2 / 2 / 2
+
+Kazanç ve kayıp
+  doğru kalan: 02, 04, 05, 06
+  düzeltilen: 01
+  kesikten kurtarılan: 03
+  Not: Kazanç/kayıp 960 kaydına göredir; 03-06 referansı canlı yinelenmedi.
+  Vaka 01/02 (L-90) kanıtı tek kaynaktadır (A); düzelmesi iki kaynaklı çıkarım sayılmaz.
+
+Teknik durum
+  Canlı referans: doğrulandı
+  960 ile eşit kaynak/NA tensörleri: 6/6
+  960 ile sürüm farkı: yok
+  Çalışan süreç kontrolleri: 27 türde PASS
+  Başarısız: yok
+  Eksik hücre: 0 | kesik veya izsiz: yok
+  Kütüphane uyarısı: 1 farklı, toplam 1 (teknik_konsol.log)
+
+Maliyet
+  Üretilen token: 14.189 | üretim süresi: 20 dk 09 sn
+    KARAR:BÜTÜN      2 iş,   1.247 token, 1 dk 45 sn
+    KARAR:KSO        6 iş,   4.513 token, 6 dk 21 sn
+    KARAR:NA         2 iş,   2.959 token, 4 dk 08 sn
+    KARAR:OTONOM     2 iş,   1.303 token, 1 dk 51 sn
+    OKUMA:BÜTÜN      2 iş,     859 token, 1 dk 13 sn
+    OKUMA:KSO        7 iş,   2.007 token, 2 dk 48 sn
+    OKUMA:OTONOM     3 iş,   1.030 token, 1 dk 29 sn
+    İZ TANISI        2 iş,      91 token, 9 sn
+    TEKNİK KAPI      6 iş,     180 token, 25 sn
+  Yeniden kullanılan iz: 4 kez (maliyete ikinci kez eklenmedi)
+  Model yükleme: 17 dk 21 sn | indirme: 3 dk 28 sn | özet denetimi: 1 dk 31 sn
+  Tepe VRAM: 6.12 GiB | sonuçlara kadar geçen: 47 dk 29 sn
+
+HÜKÜM AÇIKLAMASI
+  KSO doğru karar: 6/6
+  Etiketler: DAR_PILOT_PASS
+  Kaynak sınırlamasının özgül katkısı: ayrıştırılamadı; BÜTÜN okuma eşit başarılı
+    (SOURCE_LIMIT_NOT_SPECIFIC).
+  Bu koşuda korunan: 02, 04, 05, 06
+  Henüz sınanmayan kazanımlar (DEFERRED):
+    - TEST957: kendi karar kuralında 12/12, 7/7, 14/14 referansları (REG957_MEM bu paneli
+      temsil etmez)
+    - TEST959: W00/W01/W10/W11 için A/B/C/D hedefleri, iki karşı-olgusal eksen, M0,
+      A0/A1/B0/B1, beş sham, L-90 ve L-91 yan kararları
+    - TEST960: B1R/B1X, MAP okunabilirliği, JOINT, kaynak bütünlüğü, W11 replay, W10 temiz
+      P4 yeniden inşası
+    - W01X ve W11X (E10 değişimleri; aynı harf çakışması), H0/H1 zor ikizleri, soruda adı
+      geçmeyen ara varlık sınaması
+    - DRA-46: 25/25 karar paneli ve bağımsız soru üretimi (arşivde; burada yeniden
+      doğrulanmadı)
+  İzler yalnız çalışma belleğidir; kalıcı öğrenme iddiası yoktur.
+LABEL DAR_PILOT_PASS | GERÇEK_OLSAYDI -
+machine.log sha256 7e2fa371abc5c993 (hüküm buradan da yeniden hesaplanır)
