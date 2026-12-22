@@ -1,0 +1,638 @@
+CPU SELFTEST PASS | 957/959/960 tasks / EBC / C++17 / pairs / ablation / resume / replay / missing / tamper
+Mounted at /content/drive
+Drive ön kontrolü geçti /content/drive/MyDrive/AKBASCORE_DRA_46_T4
+CHECKPOINT /content/drive/MyDrive/AKBASCORE_DRA_46_T4/resume_df05011745629900 saved 0
+GATE NATIVE_CPP17 PASS d4d1dbabf9408d3366041cf7481fc5ba62d3defc0877aa681d6f87a71a09d8bb
+GATE G0_GPU_T4 True
+[kurulum] bitsandbytes eksik -> pip install bitsandbytes==0.51.0 (başka paket yükseltilmez)
+GATE G0_VERSIONS True
+GATE G0_HUB_ANONYMOUS_ACCESS True
+GATE G0_REVISION True
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GATE G0_TOKENIZER_FILES_PINNED True
+GATE G0_STOP_IDS True
+GATE G0_THINKING_MODES_DISTINCT True
+Weight cache disk preflight {'missing_bytes': 16381516776, 'reserve_bytes': 2147483648, 'free_bytes': 252694470656, 'required_bytes': 18529000424, 'ok': True}
+GATE G0_WEIGHT_DISK True
+GATE G0_WEIGHTS_PINNED True
+GATE G0_MODEL_ABI True
+GATE G0_VRAM_AFTER_LOAD True
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+CASE 1 / 25 B1
+START 1 B1 map cap 1024
+DONE B1 map 111 end
+START 1 B1 plan cap 1024
+DONE B1 plan 379 end
+START 1 B1 look1 cap 2048
+DONE B1 look1 427 end
+START 1 B1 look2 cap 2048
+DONE B1 look2 534 end
+START 1 B1 verify cap 4096
+DONE B1 verify 800 end
+START 1 B1 base cap 12288
+[W1222 08:16:50.702273549 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 27262976 bytes (free: 10289152, total: 15637086208).
+DONE B1 base 12288 CAP
+START 1 B1 review cap 8192
+DONE B1 review 833 end
+START 1 B1 plain_verify cap 10240
+DONE B1 plain_verify 865 end
+START 1 B1 plain_review cap 8192
+DONE B1 plain_review 559 end
+START 1 B1 map_only cap 4096
+DONE B1 map_only 762 end
+START 1 B1 lookup_only cap 4096
+DONE B1 lookup_only 735 end
+START 1 B1 swapped cap 4096
+DONE B1 swapped 844 end
+CELL 1 GPU 0 B1 review
+CASE 2 / 25 NA01_90
+START 2 NA01_90 map cap 1024
+DONE NA01_90 map 222 end
+START 2 NA01_90 plan cap 1024
+DONE NA01_90 plan 393 end
+START 2 NA01_90 look1 cap 2048
+DONE NA01_90 look1 750 end
+START 2 NA01_90 look2 cap 2048
+DONE NA01_90 look2 414 end
+START 2 NA01_90 verify cap 4096
+DONE NA01_90 verify 656 end
+START 2 NA01_90 base cap 12288
+DONE NA01_90 base 2605 end
+START 2 NA01_90 review cap 8192
+DONE NA01_90 review 378 end
+START 2 NA01_90 plain_verify cap 10240
+DONE NA01_90 plain_verify 658 end
+START 2 NA01_90 plain_review cap 8192
+DONE NA01_90 plain_review 1872 end
+START 2 NA01_90 map_only cap 4096
+DONE NA01_90 map_only 2102 end
+START 2 NA01_90 lookup_only cap 4096
+DONE NA01_90 lookup_only 389 end
+START 2 NA01_90 swapped cap 4096
+DONE NA01_90 swapped 3860 end
+CELL 2 GPU 1 NA01_90 review
+CASE 3 / 25 J00_90
+START 3 J00_90 map cap 1024
+DONE J00_90 map 222 end
+START 3 J00_90 plan cap 1024
+DONE J00_90 plan 393 end
+START 3 J00_90 look1 cap 2048
+DONE J00_90 look1 344 end
+START 3 J00_90 look2 cap 2048
+DONE J00_90 look2 448 end
+START 3 J00_90 verify cap 4096
+DONE J00_90 verify 861 end
+START 3 J00_90 base cap 12288
+DONE J00_90 base 2480 end
+START 3 J00_90 review cap 8192
+DONE J00_90 review 589 end
+START 3 J00_90 plain_verify cap 10240
+DONE J00_90 plain_verify 3433 end
+START 3 J00_90 map_only cap 4096
+DONE J00_90 map_only 1614 end
+START 3 J00_90 lookup_only cap 4096
+DONE J00_90 lookup_only 406 end
+START 3 J00_90 swapped cap 4096
+DONE J00_90 swapped 1246 end
+CELL 3 GPU 2 J00_90 review
+CASE 4 / 25 B1R
+START 4 B1R map cap 1024
+DONE B1R map 111 end
+START 4 B1R plan cap 1024
+DONE B1R plan 379 end
+START 4 B1R look1 cap 2048
+DONE B1R look1 509 end
+START 4 B1R look2 cap 2048
+DONE B1R look2 452 end
+START 4 B1R verify cap 4096
+DONE B1R verify 767 end
+START 4 B1R base cap 12288
+DONE B1R base 639 end
+START 4 B1R plain_verify cap 10240
+DONE B1R plain_verify 738 end
+START 4 B1R map_only cap 4096
+DONE B1R map_only 391 end
+START 4 B1R lookup_only cap 4096
+DONE B1R lookup_only 655 end
+START 4 B1R swapped cap 4096
+DONE B1R swapped 1181 end
+CELL 4 GPU 3 B1R agree
+CASE 5 / 25 B1X
+START 5 B1X map cap 1024
+DONE B1X map 111 end
+START 5 B1X plan cap 1024
+DONE B1X plan 379 end
+START 5 B1X look1 cap 2048
+DONE B1X look1 480 end
+START 5 B1X look2 cap 2048
+DONE B1X look2 471 end
+START 5 B1X verify cap 4096
+DONE B1X verify 641 end
+START 5 B1X base cap 12288
+DONE B1X base 865 end
+START 5 B1X plain_verify cap 10240
+DONE B1X plain_verify 719 end
+START 5 B1X map_only cap 4096
+DONE B1X map_only 904 end
+START 5 B1X lookup_only cap 4096
+DONE B1X lookup_only 596 end
+START 5 B1X swapped cap 4096
+DONE B1X swapped 681 end
+CELL 5 GPU 4 B1X agree
+CASE 6 / 25 B1_91
+START 6 B1_91 map cap 1024
+DONE B1_91 map 111 end
+START 6 B1_91 plan cap 1024
+DONE B1_91 plan 416 end
+START 6 B1_91 look1 cap 2048
+DONE B1_91 look1 499 end
+START 6 B1_91 look2 cap 2048
+DONE B1_91 look2 345 end
+START 6 B1_91 verify cap 4096
+DONE B1_91 verify 799 end
+START 6 B1_91 base cap 12288
+DONE B1_91 base 771 end
+START 6 B1_91 plain_verify cap 10240
+DONE B1_91 plain_verify 919 end
+START 6 B1_91 map_only cap 4096
+DONE B1_91 map_only 2120 end
+START 6 B1_91 lookup_only cap 4096
+DONE B1_91 lookup_only 1856 end
+START 6 B1_91 swapped cap 4096
+DONE B1_91 swapped 1002 end
+CELL 6 GPU 5 B1_91 agree
+CASE 7 / 25 NA00_90
+START 7 NA00_90 map cap 1024
+DONE NA00_90 map 222 end
+START 7 NA00_90 plan cap 1024
+DONE NA00_90 plan 393 end
+START 7 NA00_90 look1 cap 2048
+DONE NA00_90 look1 759 end
+START 7 NA00_90 look2 cap 2048
+DONE NA00_90 look2 429 end
+START 7 NA00_90 verify cap 4096
+DONE NA00_90 verify 962 end
+START 7 NA00_90 base cap 12288
+DONE NA00_90 base 354 end
+START 7 NA00_90 plain_verify cap 10240
+DONE NA00_90 plain_verify 616 end
+START 7 NA00_90 map_only cap 4096
+DONE NA00_90 map_only 2937 end
+START 7 NA00_90 lookup_only cap 4096
+DONE NA00_90 lookup_only 901 end
+START 7 NA00_90 swapped cap 4096
+DONE NA00_90 swapped 1038 end
+CELL 7 GPU 6 NA00_90 agree
+CASE 8 / 25 J01_90
+START 8 J01_90 map cap 1024
+DONE J01_90 map 222 end
+START 8 J01_90 plan cap 1024
+DONE J01_90 plan 393 end
+START 8 J01_90 look1 cap 2048
+DONE J01_90 look1 339 end
+START 8 J01_90 look2 cap 2048
+DONE J01_90 look2 381 end
+START 8 J01_90 verify cap 4096
+DONE J01_90 verify 344 end
+START 8 J01_90 base cap 12288
+DONE J01_90 base 663 end
+START 8 J01_90 plain_verify cap 10240
+DONE J01_90 plain_verify 7804 end
+START 8 J01_90 plain_review cap 8192
+DONE J01_90 plain_review 530 end
+START 8 J01_90 map_only cap 4096
+DONE J01_90 map_only 4096 CAP
+START 8 J01_90 lookup_only cap 4096
+DONE J01_90 lookup_only 558 end
+START 8 J01_90 swapped cap 4096
+DONE J01_90 swapped 872 end
+CELL 8 GPU 7 J01_90 agree
+CASE 9 / 25 W00
+START 9 W00 map cap 1024
+DONE W00 map 222 end
+START 9 W00 plan cap 1024
+DONE W00 plan 379 end
+START 9 W00 look1 cap 2048
+DONE W00 look1 664 end
+START 9 W00 look2 cap 2048
+DONE W00 look2 471 end
+START 9 W00 verify cap 4096
+DONE W00 verify 709 end
+START 9 W00 base cap 12288
+DONE W00 base 1004 end
+START 9 W00 plain_verify cap 10240
+DONE W00 plain_verify 491 end
+START 9 W00 map_only cap 4096
+DONE W00 map_only 772 end
+START 9 W00 lookup_only cap 4096
+DONE W00 lookup_only 775 end
+START 9 W00 swapped cap 4096
+DONE W00 swapped 2413 end
+CELL 9 GPU 8 W00 agree
+CASE 10 / 25 W01
+START 10 W01 map cap 1024
+DONE W01 map 222 end
+START 10 W01 plan cap 1024
+DONE W01 plan 379 end
+START 10 W01 look1 cap 2048
+DONE W01 look1 543 end
+START 10 W01 look2 cap 2048
+DONE W01 look2 505 end
+START 10 W01 verify cap 4096
+DONE W01 verify 1071 end
+START 10 W01 base cap 12288
+DONE W01 base 1802 end
+START 10 W01 plain_verify cap 10240
+DONE W01 plain_verify 1116 end
+START 10 W01 map_only cap 4096
+DONE W01 map_only 1641 end
+START 10 W01 lookup_only cap 4096
+DONE W01 lookup_only 1046 end
+START 10 W01 swapped cap 4096
+DONE W01 swapped 1770 end
+CELL 10 GPU 9 W01 agree
+CASE 11 / 25 W10
+START 11 W10 map cap 1024
+DONE W10 map 222 end
+START 11 W10 plan cap 1024
+DONE W10 plan 379 end
+START 11 W10 look1 cap 2048
+DONE W10 look1 693 end
+START 11 W10 look2 cap 2048
+DONE W10 look2 474 end
+START 11 W10 verify cap 4096
+DONE W10 verify 895 end
+START 11 W10 base cap 12288
+DONE W10 base 936 end
+START 11 W10 plain_verify cap 10240
+DONE W10 plain_verify 1364 end
+START 11 W10 map_only cap 4096
+DONE W10 map_only 1456 end
+START 11 W10 lookup_only cap 4096
+DONE W10 lookup_only 618 end
+START 11 W10 swapped cap 4096
+DONE W10 swapped 820 end
+CELL 11 GPU 10 W10 agree
+CASE 12 / 25 W11
+START 12 W11 map cap 1024
+DONE W11 map 222 end
+START 12 W11 plan cap 1024
+DONE W11 plan 379 end
+START 12 W11 look1 cap 2048
+DONE W11 look1 703 end
+START 12 W11 look2 cap 2048
+DONE W11 look2 568 end
+START 12 W11 verify cap 4096
+DONE W11 verify 893 end
+START 12 W11 base cap 12288
+DONE W11 base 1022 end
+START 12 W11 plain_verify cap 10240
+DONE W11 plain_verify 1257 end
+START 12 W11 map_only cap 4096
+DONE W11 map_only 950 end
+START 12 W11 lookup_only cap 4096
+DONE W11 lookup_only 937 end
+START 12 W11 swapped cap 4096
+DONE W11 swapped 783 end
+CELL 12 GPU 11 W11 agree
+CASE 13 / 25 REG957_MEM
+START 13 REG957_MEM map cap 1024
+DONE REG957_MEM map 66 end
+START 13 REG957_MEM plan cap 1024
+DONE REG957_MEM plan 536 end
+START 13 REG957_MEM look1 cap 2048
+DONE REG957_MEM look1 742 end
+START 13 REG957_MEM look2 cap 2048
+DONE REG957_MEM look2 403 end
+START 13 REG957_MEM verify cap 4096
+DONE REG957_MEM verify 2140 end
+START 13 REG957_MEM base cap 12288
+DONE REG957_MEM base 1747 end
+START 13 REG957_MEM plain_verify cap 10240
+DONE REG957_MEM plain_verify 2433 end
+START 13 REG957_MEM map_only cap 4096
+DONE REG957_MEM map_only 1943 end
+START 13 REG957_MEM lookup_only cap 4096
+DONE REG957_MEM lookup_only 1202 end
+START 13 REG957_MEM swapped cap 4096
+DONE REG957_MEM swapped 2266 end
+CELL 13 GPU 12 REG957_MEM agree
+CASE 14 / 25 NEW0
+START 14 NEW0 map cap 1024
+DONE NEW0 map 222 end
+START 14 NEW0 plan cap 1024
+DONE NEW0 plan 434 end
+START 14 NEW0 look1 cap 2048
+DONE NEW0 look1 774 end
+START 14 NEW0 look2 cap 2048
+DONE NEW0 look2 326 end
+START 14 NEW0 verify cap 4096
+DONE NEW0 verify 543 end
+START 14 NEW0 base cap 12288
+DONE NEW0 base 1011 end
+START 14 NEW0 plain_verify cap 10240
+DONE NEW0 plain_verify 457 end
+START 14 NEW0 map_only cap 4096
+DONE NEW0 map_only 574 end
+START 14 NEW0 lookup_only cap 4096
+DONE NEW0 lookup_only 854 end
+START 14 NEW0 swapped cap 4096
+DONE NEW0 swapped 1785 end
+CELL 14 GPU 13 NEW0 agree
+CASE 15 / 25 NEW1
+START 15 NEW1 map cap 1024
+DONE NEW1 map 222 end
+START 15 NEW1 plan cap 1024
+DONE NEW1 plan 296 end
+START 15 NEW1 look1 cap 2048
+DONE NEW1 look1 502 end
+START 15 NEW1 look2 cap 2048
+DONE NEW1 look2 423 end
+START 15 NEW1 verify cap 4096
+DONE NEW1 verify 484 end
+START 15 NEW1 base cap 12288
+DONE NEW1 base 743 end
+START 15 NEW1 review cap 8192
+DONE NEW1 review 845 end
+START 15 NEW1 plain_verify cap 10240
+DONE NEW1 plain_verify 649 end
+START 15 NEW1 map_only cap 4096
+DONE NEW1 map_only 630 end
+START 15 NEW1 lookup_only cap 4096
+DONE NEW1 lookup_only 588 end
+START 15 NEW1 swapped cap 4096
+DONE NEW1 swapped 949 end
+CELL 15 GPU 14 NEW1 review
+CASE 16 / 25 NEW2
+START 16 NEW2 map cap 1024
+DONE NEW2 map 222 end
+START 16 NEW2 plan cap 1024
+DONE NEW2 plan 413 end
+START 16 NEW2 look1 cap 2048
+DONE NEW2 look1 585 end
+START 16 NEW2 look2 cap 2048
+DONE NEW2 look2 531 end
+START 16 NEW2 verify cap 4096
+DONE NEW2 verify 524 end
+START 16 NEW2 base cap 12288
+DONE NEW2 base 539 end
+START 16 NEW2 plain_verify cap 10240
+DONE NEW2 plain_verify 1423 end
+START 16 NEW2 map_only cap 4096
+DONE NEW2 map_only 591 end
+START 16 NEW2 lookup_only cap 4096
+DONE NEW2 lookup_only 794 end
+START 16 NEW2 swapped cap 4096
+DONE NEW2 swapped 713 end
+CELL 16 GPU 15 NEW2 agree
+CASE 17 / 25 NEW3
+START 17 NEW3 map cap 1024
+DONE NEW3 map 222 end
+START 17 NEW3 plan cap 1024
+DONE NEW3 plan 388 end
+START 17 NEW3 look1 cap 2048
+DONE NEW3 look1 740 end
+START 17 NEW3 look2 cap 2048
+DONE NEW3 look2 436 end
+START 17 NEW3 verify cap 4096
+DONE NEW3 verify 610 end
+START 17 NEW3 base cap 12288
+DONE NEW3 base 756 end
+START 17 NEW3 plain_verify cap 10240
+DONE NEW3 plain_verify 775 end
+START 17 NEW3 map_only cap 4096
+DONE NEW3 map_only 786 end
+START 17 NEW3 lookup_only cap 4096
+DONE NEW3 lookup_only 593 end
+START 17 NEW3 swapped cap 4096
+DONE NEW3 swapped 928 end
+CELL 17 GPU 16 NEW3 agree
+CASE 18 / 25 PAIR0_0
+START 18 PAIR0_0 map cap 1024
+DONE PAIR0_0 map 222 end
+START 18 PAIR0_0 plan cap 1024
+DONE PAIR0_0 plan 425 end
+START 18 PAIR0_0 look1 cap 2048
+DONE PAIR0_0 look1 279 end
+START 18 PAIR0_0 look2 cap 2048
+DONE PAIR0_0 look2 597 end
+START 18 PAIR0_0 verify cap 4096
+DONE PAIR0_0 verify 304 end
+START 18 PAIR0_0 base cap 12288
+DONE PAIR0_0 base 410 end
+START 18 PAIR0_0 plain_verify cap 10240
+DONE PAIR0_0 plain_verify 401 end
+START 18 PAIR0_0 map_only cap 4096
+DONE PAIR0_0 map_only 353 end
+START 18 PAIR0_0 lookup_only cap 4096
+DONE PAIR0_0 lookup_only 293 end
+START 18 PAIR0_0 swapped cap 4096
+DONE PAIR0_0 swapped 1069 end
+CELL 18 GPU 17 PAIR0_0 agree
+CASE 19 / 25 PAIR0_1
+START 19 PAIR0_1 map cap 1024
+DONE PAIR0_1 map 222 end
+START 19 PAIR0_1 plan cap 1024
+DONE PAIR0_1 plan 425 end
+START 19 PAIR0_1 look1 cap 2048
+DONE PAIR0_1 look1 256 end
+START 19 PAIR0_1 look2 cap 2048
+DONE PAIR0_1 look2 752 end
+START 19 PAIR0_1 verify cap 4096
+DONE PAIR0_1 verify 1142 end
+START 19 PAIR0_1 base cap 12288
+[W1222 12:16:21.073039214 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 27262976 bytes (free: 18677760, total: 15637086208).
+DONE PAIR0_1 base 12288 CAP
+START 19 PAIR0_1 review cap 8192
+DONE PAIR0_1 review 658 end
+START 19 PAIR0_1 plain_verify cap 10240
+DONE PAIR0_1 plain_verify 633 end
+START 19 PAIR0_1 plain_review cap 8192
+DONE PAIR0_1 plain_review 850 end
+START 19 PAIR0_1 map_only cap 4096
+DONE PAIR0_1 map_only 590 end
+START 19 PAIR0_1 lookup_only cap 4096
+DONE PAIR0_1 lookup_only 1174 end
+START 19 PAIR0_1 swapped cap 4096
+DONE PAIR0_1 swapped 1759 end
+CELL 19 GPU 18 PAIR0_1 review
+CASE 20 / 25 PAIR1_0
+START 20 PAIR1_0 map cap 1024
+DONE PAIR1_0 map 222 end
+START 20 PAIR1_0 plan cap 1024
+DONE PAIR1_0 plan 415 end
+START 20 PAIR1_0 look1 cap 2048
+DONE PAIR1_0 look1 751 end
+START 20 PAIR1_0 look2 cap 2048
+DONE PAIR1_0 look2 484 end
+START 20 PAIR1_0 verify cap 4096
+DONE PAIR1_0 verify 750 end
+START 20 PAIR1_0 base cap 12288
+DONE PAIR1_0 base 641 end
+START 20 PAIR1_0 plain_verify cap 10240
+DONE PAIR1_0 plain_verify 1561 end
+START 20 PAIR1_0 plain_review cap 8192
+DONE PAIR1_0 plain_review 1588 end
+START 20 PAIR1_0 map_only cap 4096
+DONE PAIR1_0 map_only 1014 end
+START 20 PAIR1_0 lookup_only cap 4096
+DONE PAIR1_0 lookup_only 491 end
+START 20 PAIR1_0 swapped cap 4096
+DONE PAIR1_0 swapped 860 end
+CELL 20 GPU 19 PAIR1_0 agree
+CASE 21 / 25 PAIR1_1
+START 21 PAIR1_1 map cap 1024
+DONE PAIR1_1 map 222 end
+START 21 PAIR1_1 plan cap 1024
+DONE PAIR1_1 plan 415 end
+START 21 PAIR1_1 look1 cap 2048
+DONE PAIR1_1 look1 701 end
+START 21 PAIR1_1 look2 cap 2048
+DONE PAIR1_1 look2 545 end
+START 21 PAIR1_1 verify cap 4096
+DONE PAIR1_1 verify 1133 end
+START 21 PAIR1_1 base cap 12288
+DONE PAIR1_1 base 1385 end
+START 21 PAIR1_1 plain_verify cap 10240
+DONE PAIR1_1 plain_verify 10240 CAP
+START 21 PAIR1_1 plain_review cap 8192
+DONE PAIR1_1 plain_review 534 end
+START 21 PAIR1_1 map_only cap 4096
+DONE PAIR1_1 map_only 777 end
+START 21 PAIR1_1 lookup_only cap 4096
+DONE PAIR1_1 lookup_only 724 end
+START 21 PAIR1_1 swapped cap 4096
+DONE PAIR1_1 swapped 664 end
+CELL 21 GPU 20 PAIR1_1 agree
+CASE 22 / 25 PAIR2_0
+START 22 PAIR2_0 map cap 1024
+DONE PAIR2_0 map 222 end
+START 22 PAIR2_0 plan cap 1024
+DONE PAIR2_0 plan 486 end
+START 22 PAIR2_0 look1 cap 2048
+DONE PAIR2_0 look1 603 end
+START 22 PAIR2_0 look2 cap 2048
+DONE PAIR2_0 look2 1753 end
+START 22 PAIR2_0 verify cap 4096
+DONE PAIR2_0 verify 1198 end
+START 22 PAIR2_0 base cap 12288
+DONE PAIR2_0 base 1141 end
+START 22 PAIR2_0 plain_verify cap 10240
+DONE PAIR2_0 plain_verify 1410 end
+START 22 PAIR2_0 map_only cap 4096
+DONE PAIR2_0 map_only 978 end
+START 22 PAIR2_0 lookup_only cap 4096
+DONE PAIR2_0 lookup_only 822 end
+START 22 PAIR2_0 swapped cap 4096
+DONE PAIR2_0 swapped 1447 end
+CELL 22 GPU 21 PAIR2_0 agree
+CASE 23 / 25 PAIR2_1
+START 23 PAIR2_1 map cap 1024
+DONE PAIR2_1 map 222 end
+START 23 PAIR2_1 plan cap 1024
+DONE PAIR2_1 plan 486 end
+START 23 PAIR2_1 look1 cap 2048
+DONE PAIR2_1 look1 597 end
+START 23 PAIR2_1 look2 cap 2048
+DONE PAIR2_1 look2 1476 end
+START 23 PAIR2_1 verify cap 4096
+DONE PAIR2_1 verify 637 end
+START 23 PAIR2_1 base cap 12288
+DONE PAIR2_1 base 967 end
+START 23 PAIR2_1 plain_verify cap 10240
+DONE PAIR2_1 plain_verify 857 end
+START 23 PAIR2_1 map_only cap 4096
+DONE PAIR2_1 map_only 794 end
+START 23 PAIR2_1 lookup_only cap 4096
+DONE PAIR2_1 lookup_only 728 end
+START 23 PAIR2_1 swapped cap 4096
+DONE PAIR2_1 swapped 1719 end
+CELL 23 GPU 22 PAIR2_1 agree
+CASE 24 / 25 PAIR3_0
+START 24 PAIR3_0 map cap 1024
+DONE PAIR3_0 map 222 end
+START 24 PAIR3_0 plan cap 1024
+DONE PAIR3_0 plan 409 end
+START 24 PAIR3_0 look1 cap 2048
+DONE PAIR3_0 look1 1198 end
+START 24 PAIR3_0 look2 cap 2048
+DONE PAIR3_0 look2 449 end
+START 24 PAIR3_0 verify cap 4096
+DONE PAIR3_0 verify 943 end
+START 24 PAIR3_0 base cap 12288
+DONE PAIR3_0 base 857 end
+START 24 PAIR3_0 plain_verify cap 10240
+DONE PAIR3_0 plain_verify 950 end
+START 24 PAIR3_0 map_only cap 4096
+DONE PAIR3_0 map_only 1428 end
+START 24 PAIR3_0 lookup_only cap 4096
+DONE PAIR3_0 lookup_only 882 end
+START 24 PAIR3_0 swapped cap 4096
+DONE PAIR3_0 swapped 602 end
+CELL 24 GPU 23 PAIR3_0 agree
+CASE 25 / 25 PAIR3_1
+START 25 PAIR3_1 map cap 1024
+DONE PAIR3_1 map 222 end
+START 25 PAIR3_1 plan cap 1024
+DONE PAIR3_1 plan 409 end
+START 25 PAIR3_1 look1 cap 2048
+DONE PAIR3_1 look1 690 end
+START 25 PAIR3_1 look2 cap 2048
+DONE PAIR3_1 look2 449 end
+START 25 PAIR3_1 verify cap 4096
+DONE PAIR3_1 verify 1528 end
+START 25 PAIR3_1 base cap 12288
+DONE PAIR3_1 base 382 end
+START 25 PAIR3_1 plain_verify cap 10240
+DONE PAIR3_1 plain_verify 1457 end
+START 25 PAIR3_1 map_only cap 4096
+DONE PAIR3_1 map_only 1157 end
+START 25 PAIR3_1 lookup_only cap 4096
+DONE PAIR3_1 lookup_only 951 end
+START 25 PAIR3_1 swapped cap 4096
+DONE PAIR3_1 swapped 763 end
+CELL 25 GPU 24 PAIR3_1 agree
+CPP_CALLS 600
+WORKER_VERDICT DIRECT_PILOT
+DRA-46 | GPU | DIRECT_PILOT | Karşılaştırma INCOMPLETE
+Kol             Eski   Yeni   Çift   Toplam  Bozulan  Geçersiz
+base            13/17  7/8    3/4    20/25     0        2
+ebc             17/17  8/8    4/4    25/25     0        0
+verify          17/17  8/8    4/4    25/25     0        0
+map_only        13/17  8/8    4/4    21/25     2        1
+lookup_only     17/17  8/8    4/4    25/25     0        0
+plain_short     14/17  6/8    3/4    20/25     3        2
+plain_verify    14/17  6/8    3/4    20/25     3        1
+control         15/17  8/8    4/4    23/25     0        0
+swapped          4/17  1/8    0/4     5/25    15        0
+off              3/17  2/8    0/4     5/25    17        0
+bound            7/17  4/8    0/4    11/25    12        0
+early            6/17  4/8    0/4    10/25    13        0
+late             5/17  4/8    0/4     9/25    14        0
+dra13            3/17  2/8    0/4     5/25    17        0
+manifold         6/17  3/8    0/4     9/25    14        0
+Bileşen karşılaştırması UNRESOLVED | Stres eksiksiz True
+verify doğrudan birleşik karar, ebc ilk karar ve gerekirse inceleme dahil.
+plain_short ilk 4096 sınırı, plain_verify 10240 sınırı. Eşit üst sınır eşit işlem süresi anlamına gelmez.
+Kısa kol kesintileri ayrı tutulur. swapped yalnız stres testi. OFF ve geometri tanısaldır.
+TEST959 6/6 | MAP 25/25 | Plan 25/25
+Eski kayıplar {"ebc":[],"verify":[]}
+Eksik doğrudan []
+Eksik kontrol ['B1', 'J01_90', 'PAIR0_1', 'PAIR1_1']
+Değiştirilemeyen [] | Eksik stres []
+Tokenlar (mantıksal yol toplamı, ortak bellek dahil) {"direct":{"generated":65706,"prompt_lengths":60649},"full":{"generated":117305,"prompt_lengths":79404},"lookup_only":{"generated":58990,"prompt_lengths":45991},"map_only":{"generated":36310,"prompt_lengths":29476},"plain":{"generated":43226,"prompt_lengths":14268}}
+verify / plain_short {"losses":[],"missing":["J01_90","PAIR1_1"],"wins":["J00_90","NEW1","PAIR1_0"]}
+verify / plain_verify {"losses":[],"missing":["PAIR1_1"],"wins":["J00_90","J01_90","NEW1","PAIR1_0"]}
+verify / map_only {"losses":[],"missing":["J01_90"],"wins":["NA01_90","J00_90","NA00_90"]}
+verify / lookup_only {"losses":[],"missing":[],"wins":[]}
+verify / swapped {"losses":[],"missing":[],"wins":["B1","NA01_90","J00_90","B1X","B1_91","NA00_90","J01_90","W00","W01","W10","NEW1","NEW2","NEW3","PAIR0_0","PAIR0_1","PAIR1_0","PAIR1_1","PAIR2_0","PAIR3_0","PAIR3_1"]}
+verify / ebc {"losses":[],"missing":[],"wins":[]}
+verify / control {"losses":[],"missing":[],"wins":["J00_90","NEW1"]}
+
+PRIMARY {"comparison":"INCOMPLETE","component_gain":"UNRESOLVED","control_missing":["B1","J01_90","PAIR0_1","PAIR1_1"],"cost":{"direct":{"generated":65706,"prompt_lengths":60649},"full":{"generated":117305,"prompt_lengths":79404},"lookup_only":{"generated":58990,"prompt_lengths":45991},"map_only":{"generated":36310,"prompt_lengths":29476},"plain":{"generated":43226,"prompt_lengths":14268}},"direct_missing":[],"direct_status":"DIRECT_PILOT","exact_maps":25,"legacy_losses":{"ebc":[],"verify":[]},"paired":{"control":{"losses":[],"missing":[],"wins":["J00_90","NEW1"]},"ebc":{"losses":[],"missing":[],"wins":[]},"lookup_only":{"losses":[],"missing":[],"wins":[]},"map_only":{"losses":[],"missing":["J01_90"],"wins":["NA01_90","J00_90","NA00_90"]},"plain_short":{"losses":[],"missing":["J01_90","PAIR1_1"],"wins":["J00_90","NEW1","PAIR1_0"]},"plain_verify":{"losses":[],"missing":["PAIR1_1"],"wins":["J00_90","J01_90","NEW1","PAIR1_0"]},"swapped":{"losses":[],"missing":[],"wins":["B1","NA01_90","J00_90","B1X","B1_91","NA00_90","J01_90","W00","W01","W10","NEW1","NEW2","NEW3","PAIR0_0","PAIR0_1","PAIR1_0","PAIR1_1","PAIR2_0","PAIR3_0","PAIR3_1"]}},"pairs":{"base":3,"bound":0,"control":4,"dra13":0,"early":0,"ebc":4,"late":0,"lookup_only":4,"manifold":0,"map_only":4,"off":0,"plain_short":3,"plain_verify":3,"swapped":0,"verify":4},"plans":25,"primary":{"correct":25,"fixed":3,"groups":{"fresh":8,"guard":5,"main":4,"novel":4,"reg":1,"risk":3},"harmed":0,"invalid":0,"recovered":2},"replay959":6,"stress_complete":true,"stress_missing":[],"unswapped":[]}
+VERDICT DIRECT_PILOT
+ZIP /content/AKBASCORE_DRA_46_T4/DRA_46_T4_20261222T075011Z_08b805.zip SHA256 2d01a4d97065b9d5860755d077f3eebebe259e70eea9d071db94f710de5003c8
+ARCHIVE_STATUS {'choice': 'YES', 'status': 'VERIFIED', 'decided_after_verdict': True, 'files': 19, 'mismatched': [], 'dest': 'MyDrive/AKBASCORE_DRA_46_T4/DRA_46_T4_20261222T075011Z_08b805'}
+Yerel ZIP indirmek için yeni hücre: from google.colab import files; files.download('/content/AKBASCORE_DRA_46_T4/DRA_46_T4_20261222T075011Z_08b805.zip')
