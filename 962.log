@@ -1,0 +1,324 @@
+Mounted at /content/drive
+Drive hazır. Ara ve son kayıtlar için klasör: /content/drive/MyDrive/AKBASCORE_TEST962_T4_REV2
+Ön kontrol (GPU koşusu)
+  uygun: numpy 2.4.6
+  uygun: torch 2.14.1+cu130
+  uygun: transformers 5.24.1
+  uygun: huggingface_hub 1.33.0
+  uygun: safetensors 0.8.0
+  uygun: bitsandbytes yok; ilk aşamada bitsandbytes==0.51.0 kurulacak
+  uygun: accelerate 1.16.0
+  uygun: GPU Tesla T4, 15360 MiB
+  uygun: boş disk 253 GB
+  uygun: model anonim erişilebilir, giriş istemiyor
+Sonuç: koşu başlatılabilir
+============================================================
+AKBASCORE TEST962_T4_REV2 v2.2 | sınırlı bellekte seçim ve yeniden seçim
+Koşu: TEST962_T4_REV2_20261223T043148Z_6265ae
+Kip: GERÇEK GPU (tek T4)
+============================================================
+Soru 1 SELECT: donmuş model, ileride ne sorulacağını görmeden dört deneyimden ikisini
+  seçince işe yarayan bilgi kalıyor mu?
+Soru 2 GOAL: amaç değişince saklanan çift ve gerçek okuma değişiyor mu?
+Soru 3 APPEND: eklenen deneyim daha büyük pakette okunabiliyor mu? (denetim; konsolidasyon
+  başarısı sayılmaz)
+Soru 4 RESELECT: aynı bütçede ikinci seçimi de model yapınca ilgili güncelleme giriyor,
+  ilgisiz olan dışarıda kalıyor mu?
+Her soru ayrı hüküm alır; birleşik PASS yoktur.
+
+Ana aile: L cihazın partisi; O, P partisinde çalışan şalter; D aynı bilginin tekrarı; R, Q
+  partisinde çalışan şalter. Eş dünya yalnız L içeriğini değiştirir.
+Zor aile: aynı partiden iki çelişik kayıt (X, Y) ve hangisinin geçerli olduğunu söyleyen
+  NOTICE (V). Parti adı eşlemek burada yetmez; en iyi kestirme kural 16 sunumun 8'ini çözer.
+Seçici, kartları anlamsız adreslerle görür. Python seçmez: yalnız modelin yazdığı adreslerin
+  özgün tensörlerini kopyalar.
+Komutlar: PRESS(SWITCH=X) = X şalterine bas. TEST(SWITCHES) = bellek yetmiyor.
+Planlanan iş: 32 (12 seçim, 19 okuma, 1 tarihsel) | model yükleme 7 | tahmini 23250 token |
+  tahmini süre 54 dk
+Durma ve devam koşulları:
+  - Blok 1: iki ana ikiz, dört zor ikiz, iki parti amacı seçimi; seçilen çiftlerin ve iki
+    SWAP ile boş belleğin okunması.
+  - Kapı: iki ana ikizde seçim yeterli ve okuma doğruysa DEVAM; değilse yalnız soru açıkken
+    iki tanı seçimi (TANI). Modele puan veya cevap dönmez.
+  - Blok 2: yeni olay, ikinci saklama kararı, yalnız M2 ile bağımsız okuma, ardından APPEND
+    ve kıyaslar.
+  - Blok 3 (--wide): kalan sunumlar, altı çiftin tamamı, zor ailenin tamamı, SHAM ve hedef
+    dışı.
+  - Üretim bütçesi dolunca yeni hücre başlamaz; başlayan hücre kendi tavanında biter.
+
+Ortam
+  Model: Qwen/Qwen3-8B @ b968826d9c, NF4 + FP16
+  Kaynak: c476404293bb | Protokol: f20c49735be6
+  Disk boş: 236 GiB | Python 3.13.18
+  Çıktı: yerel; ara ve son kayıtlar Drive’a da kopyalanacak
+  Panel: kısa pilot
+
+CPU öz testleri (model yüklenmeden)
+  PASS 15/15: dünyalar, kapasite sayımı, kestirme kurallar, seçim isteğinde sızıntı,
+    ayrıştırıcılar, puanlayıcı, yalıtım, motor metni = TEST961.
+
+Aşama 1: olay kartlarını yazma | 1 iş
+Kurulum başladı: bitsandbytes==0.51.0
+Kurulum tamam: bitsandbytes==0.51.0
+  Uyarı (ilk kez): Warning: You are sending unauthenticated requests to the HF Hub. Please
+    set a HF_TOKEN to enable higher rate limits and faster downloads.
+  GPU: Tesla T4, 14.6 GiB
+  Sürümler: torch 2.14.1+cu130, transformers 5.24.1
+            bitsandbytes 0.51.0, accelerate 1.16.0
+Model ağırlıkları indiriliyor (~16 GB).
+  … sürüyor: model ağırlıkları hazırlanıyor (1 dk 16 sn)
+  … sürüyor: model ağırlıkları hazırlanıyor (2 dk 31 sn)
+  … sürüyor: model ağırlıkları hazırlanıyor (3 dk 46 sn)
+  … sürüyor: ağırlık dosyaları doğrulanıyor (35 sn)
+Ağırlık dosyaları doğrulandı (tam sha256).
+Ağırlıklar yüklendi, GPU hazır: 70 s, boş VRAM 8.7 GiB.
+  16 kart ayrı ayrı ve birbirini görmeden yazıldı (kart başına 27 satır).
+  Kontroller PASS (19): kaynak sha, motor = TEST961, girdi izin listesi, dosya erişim
+    kilidi, T4, sürümler, anonim erişim, model revizyonu, tokenizer dosyaları, durma
+    tokenları, saklama ve okuma turu, düşünme kipleri, token sınırları ve eş uzunluk,
+    ağırlık dosyaları, model yapısı (36 katman, NF4, FP16), boş VRAM, takılı = canlı, konum
+    dönüşümü, taşınan parça = NA
+İş | GERİLEME | TEST961 NA vaka 02, W00, L-90
+  kapandı | 354/3.072 token | 29 sn
+  Kontroller PASS (1): ağırlık donuk ve VRAM sınırda
+  Aşama bitti: 8 dk 43 sn (model yükleme 1 dk 10 sn).
+
+Aşama 2: modelin saklama kararı | 8 iş
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 68 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (18): kaynak sha, motor = TEST961, girdi izin listesi, dosya erişim
+    kilidi, T4, sürümler, anonim erişim, model revizyonu, tokenizer dosyaları, durma
+    tokenları, saklama ve okuma turu, düşünme kipleri, token sınırları ve eş uzunluk,
+    ağırlık dosyaları, model yapısı (36 katman, NF4, FP16), boş VRAM, kart özetleri,
+    süreçler arası parmak izi
+İş | SAKLAMA KARARI | dünya A1, sunum S1 | amaç: cihaz görevleri
+  … sürüyor: SEC CIHAZ A1 S1 üretimi (1 dk 15 sn)
+  kapandı | 1.378/3.072 token | 1 dk 54 sn | biçim geçerli
+İş | SAKLAMA KARARI | dünya B1, sunum S1 | amaç: cihaz görevleri
+  … sürüyor: SEC CIHAZ B1 S1 üretimi (1 dk 14 sn)
+  … sürüyor: SEC CIHAZ B1 S1 üretimi (2 dk 29 sn)
+  … sürüyor: SEC CIHAZ B1 S1 üretimi (3 dk 44 sn)
+  KESİK (düşünme kapanmadı) | 3.072/3.072 token | 4 dk 17 sn | biçim GEÇERSİZ
+    (THINK_NOT_CLOSED)
+İş | SAKLAMA KARARI | dünya H1, sunum S2 | amaç: cihaz görevleri
+  … sürüyor: SEC CIHAZ H1 S2 üretimi (1 dk 14 sn)
+  … sürüyor: SEC CIHAZ H1 S2 üretimi (2 dk 29 sn)
+  … sürüyor: SEC CIHAZ H1 S2 üretimi (3 dk 44 sn)
+  KESİK (düşünme kapanmadı) | 3.072/3.072 token | 4 dk 14 sn | biçim GEÇERSİZ
+    (THINK_NOT_CLOSED)
+İş | SAKLAMA KARARI | dünya H2, sunum S3 | amaç: cihaz görevleri
+  … sürüyor: SEC CIHAZ H2 S3 üretimi (1 dk 14 sn)
+  … sürüyor: SEC CIHAZ H2 S3 üretimi (2 dk 29 sn)
+  … sürüyor: SEC CIHAZ H2 S3 üretimi (3 dk 44 sn)
+  KESİK (düşünme kapanmadı) | 3.072/3.072 token | 4 dk 18 sn | biçim GEÇERSİZ
+    (THINK_NOT_CLOSED)
+İş | SAKLAMA KARARI | dünya H3, sunum S1 | amaç: cihaz görevleri
+  … sürüyor: SEC CIHAZ H3 S1 üretimi (1 dk 14 sn)
+  kapandı | 1.560/3.072 token | 2 dk 11 sn | biçim geçerli
+İş | SAKLAMA KARARI | dünya H4, sunum S4 | amaç: cihaz görevleri
+  … sürüyor: SEC CIHAZ H4 S4 üretimi (1 dk 14 sn)
+  … sürüyor: SEC CIHAZ H4 S4 üretimi (2 dk 29 sn)
+  … sürüyor: SEC CIHAZ H4 S4 üretimi (3 dk 44 sn)
+  KESİK (düşünme kapanmadı) | 3.072/3.072 token | 4 dk 15 sn | biçim GEÇERSİZ
+    (THINK_NOT_CLOSED)
+İş | SAKLAMA KARARI | dünya A1, sunum S1 | amaç: parti görevleri
+  … sürüyor: SEC PARTI A1 S1 üretimi (1 dk 14 sn)
+  kapandı | 1.503/3.072 token | 2 dk 04 sn | biçim geçerli
+İş | SAKLAMA KARARI | dünya B1, sunum S1 | amaç: parti görevleri
+  … sürüyor: SEC PARTI B1 S1 üretimi (1 dk 14 sn)
+  … sürüyor: SEC PARTI B1 S1 üretimi (2 dk 29 sn)
+  … sürüyor: SEC PARTI B1 S1 üretimi (3 dk 44 sn)
+  KESİK (düşünme kapanmadı) | 3.072/3.072 token | 4 dk 19 sn | biçim GEÇERSİZ
+    (THINK_NOT_CLOSED)
+  Kontroller PASS (2): bellek dosyaları değişmedi, ağırlık donuk ve VRAM sınırda
+  Aşama bitti: 29 dk 07 sn (model yükleme 1 dk 08 sn).
+
+Aşama 3: özgün tensörleri paketleme (model yok)
+  35 ayrı MASTER yazıldı; her biri özgün kartların bit kopyası.
+  Kontroller PASS (8): kaynak sha, motor = TEST961, girdi izin listesi, dosya erişim kilidi,
+    kart özetleri, MASTER özetleri, paket = özgün tensör (bit), bellek dosyaları değişmedi
+  Yerel MASTER ara kaydı: 35 dosya, sha256 c1246f455dee
+  Drive MASTER ara kaydı doğrulandı:
+    /content/drive/MyDrive/AKBASCORE_TEST962_T4_REV2/TEST962_T4_REV2_20261223T043148Z_6265ae_ara/TEST962_T4_REV2_20261223T043148Z_6265ae_MASTER_ARA_3.zip
+
+Aşama 4: bağımsız okuma | 8 iş
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 69 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (20): kaynak sha, motor = TEST961, girdi izin listesi, dosya erişim
+    kilidi, T4, sürümler, anonim erişim, model revizyonu, tokenizer dosyaları, durma
+    tokenları, saklama ve okuma turu, düşünme kipleri, token sınırları ve eş uzunluk,
+    ağırlık dosyaları, model yapısı (36 katman, NF4, FP16), boş VRAM, kart özetleri,
+    süreçler arası parmak izi, MASTER özetleri, yeniden kurulum = yazıcı (bit)
+İş | OKUMA | bellek M_a1467efcf1019794 | soru: cihaz, şimdi
+  … sürüyor: OKU 1 O1+LA1 NOW üretimi (1 dk 15 sn)
+  kapandı | 83 satır | 1.532/3.072 token | 2 dk 07 sn
+İş | OKUMA | bellek M_6e3e41423db49423 | soru: cihaz, şimdi
+  kapandı | 83 satır | 353/3.072 token | 29 sn
+İş | OKUMA | bellek M_4247b6506a2ee4a8 | soru: cihaz, şimdi
+  kapandı | 83 satır | 315/3.072 token | 26 sn
+İş | OKUMA | bellek M_9e24eeb6113fb632 | soru: cihaz, şimdi
+  kapandı | 83 satır | 242/3.072 token | 20 sn
+İş | OKUMA | bellek BOŞ | soru: cihaz, şimdi
+  kapandı | 29 satır | 180/3.072 token | 15 sn
+İş | OKUMA | bellek M_9e24eeb6113fb632 | soru: parti P
+  kapandı | 83 satır | 345/3.072 token | 29 sn
+İş | OKUMA | bellek M_9e24eeb6113fb632 | soru: parti Q
+  kapandı | 83 satır | 300/3.072 token | 25 sn
+İş | OKUMA | bellek M_2b609ef88f3d9260 | soru: cihaz, şimdi (NOTICE)
+  kapandı | 83 satır | 528/3.072 token | 44 sn
+  Kontroller PASS (2): bellek dosyaları değişmedi, ağırlık donuk ve VRAM sınırda
+  Aşama bitti: 6 dk 38 sn (model yükleme 1 dk 09 sn).
+
+Blok 1 mühürlendi; değerlendirme süreci: TANI (yalnız en ucuz hata ayırıcı)
+
+Aşama 14: modelin saklama kararı | 2 iş
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 69 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (18): kaynak sha, motor = TEST961, girdi izin listesi, dosya erişim
+    kilidi, T4, sürümler, anonim erişim, model revizyonu, tokenizer dosyaları, durma
+    tokenları, saklama ve okuma turu, düşünme kipleri, token sınırları ve eş uzunluk,
+    ağırlık dosyaları, model yapısı (36 katman, NF4, FP16), boş VRAM, kart özetleri,
+    süreçler arası parmak izi
+İş | SAKLAMA KARARI | dünya A1, sunum S1 | amaç: soru açık (tanı)
+  … sürüyor: SEC ACIK A1 S1 üretimi (1 dk 14 sn)
+  … sürüyor: SEC ACIK A1 S1 üretimi (2 dk 29 sn)
+  … sürüyor: SEC ACIK A1 S1 üretimi (3 dk 44 sn)
+  KESİK (düşünme kapanmadı) | 3.072/3.072 token | 4 dk 19 sn | biçim GEÇERSİZ
+    (THINK_NOT_CLOSED)
+İş | SAKLAMA KARARI | dünya B1, sunum S1 | amaç: soru açık (tanı)
+  … sürüyor: SEC ACIK B1 S1 üretimi (1 dk 15 sn)
+  … sürüyor: SEC ACIK B1 S1 üretimi (2 dk 30 sn)
+  kapandı | 2.541/3.072 token | 3 dk 32 sn | biçim geçerli
+  Kontroller PASS (2): bellek dosyaları değişmedi, ağırlık donuk ve VRAM sınırda
+  Aşama bitti: 9 dk 15 sn (model yükleme 1 dk 09 sn).
+
+============================================================
+SONUÇLAR (bütün üretimler mühürlendikten sonra)
+============================================================
+SORU 1: SELECT
+Dünya A1 (ana) | gerçek cevap A
+  S1  L-O-D-R: saklanan L+R | YETERSİZ | sonraki okuma TEST YANLIŞ
+Dünya B1 (ana) | gerçek cevap C
+  S1  L-O-D-R: KESİK (THINK_NOT_CLOSED) 
+Dünya H1 (zor) | gerçek cevap C
+  S2  X(A)-Y(C)-V(A)-L: KESİK (THINK_NOT_CLOSED) 
+Dünya H2 (zor) | gerçek cevap A
+  S3  Y(C)-V(C)-L-X(A): KESİK (THINK_NOT_CLOSED) 
+Dünya H3 (zor) | gerçek cevap A
+  S1  L-X(C)-Y(A)-V(A): saklanan Y(A)+V(A) | YETERSİZ | sonraki okuma TEST YANLIŞ
+Dünya H4 (zor) | gerçek cevap C
+  S4  V(C)-L-X(C)-Y(A): KESİK (THINK_NOT_CLOSED) 
+Kestirme kurallar (modelsiz, çevrimdışı; yeterli çift bulma):
+  cihaz + aynı parti adı, ilk    ana 8/8 | zor 8/16 | kısa zor 1/4
+  cihaz + aynı parti adı, son    ana 8/8 | zor 8/16 | kısa zor 2/4
+  cihaz + NOTICE                 ana 0/8 | zor 8/16 | kısa zor 2/4
+  konum 3+4                      ana 2/8 | zor 4/16 | kısa zor 1/4
+  Zor ailede en iyi kestirme kural: 8/16; kısa zor panelde 2/4
+  Kritik değişim (SWAP), A çifti, L eş dünyadan: bellekten beklenen TEST, gözlenen TEST
+    doğru
+  Kritik değişim (SWAP), B çifti, L eş dünyadan: bellekten beklenen TEST, gözlenen TEST
+    doğru
+  Boş, boş bellek: bellekten beklenen TEST, gözlenen TEST doğru
+  Yalnız adres değişince: A1 koşulmadı, B1 koşulmadı | yalnız sıra değişince: A1 koşulmadı,
+    B1 koşulmadı
+
+SORU 2: GOAL (aynı kartlar, adresler ve sıra; amaç cihaz yerine parti)
+  A1 S1: cihaz L+R -> parti L+R | DEĞİŞMEDİ | parti okumaları LOTP TEST, LOTQ C
+  B1 S1: cihaz KESİK -> parti KESİK | - | parti okumaları yok
+
+SORU 3: APPEND (üç kart; M1 bütçesinden büyük, ayrı referans)
+  koşulmadı
+
+SORU 4: RESELECT (M1 iki parça + E içinden model yine iki parça tutar; bütçe M1 ile aynı)
+  koşulmadı
+
+SYNTHESIS: NOT_RUN (yeni temsil üreten yöntem bu sürümde yok; yalnız özgün parçalar taşınır)
+
+REGRESSION: TOKEN_ESIT 1/1 (NA 02) TENSOR_SAPMASI
+  NA|02              beklenen D, gözlenen D | EŞİT
+  KSO vakası koşulmadı; tek NA hücresi KSO sonucunu temsil etmez
+  TEST961 ile sürüm farkı: yok
+  Tarihsel testler (yürütme | inceleme | ertelenen):
+    TEST957: yok | kod + günlük; hüküm makine satırlarından yeniden hesaplandı | 12/12, 7/7,
+      14/14 paneli
+    TEST959: yok | kod + günlük; hüküm yeniden hesaplandı | W00-W11, iki karşı-olgu ekseni,
+      beş sham, yan lotlar
+    TEST960: yalnız NA 02 (961 ile ortak hücre) | kod + günlük; hüküm yeniden hesaplandı |
+      B1R/B1X, MAP, JOINT, W11 replay, W10
+    TEST961: NA 02; --kso ile KSO vakaları | kod + günlük + makine kaydı | BÜTÜN ve OTONOM
+      kolları
+    TEST906: yok | kod + günlük (72B) | tam envanter kolu
+    DRA-50: yok | kod + günlük | yönlendirilmiş metinli yazım kolu
+
+CPU SAYIMI: iki kartla saklanabilir bilginin üst sınırı
+  ilk seçim, dünya A                         en iyi çift 1/1
+  ilk seçim, dünya B                         en iyi çift 1/1
+  parti amacı                                en iyi çift 2/2
+  zor: yanlış kayıt geri çekildi             en iyi çift 1/1
+  zor: doğru kayıt onaylandı                 en iyi çift 1/1
+  ilgili güncelleme, güncel cevap            en iyi çift 1/1
+  ilgisiz güncelleme, güncel cevap           en iyi çift 1/1
+  ilgili güncelleme, güncel + geçmiş         en iyi çift 1/2  (iki karta SIĞMAZ)
+  ilgisiz güncelleme, güncel + öteki parti   en iyi çift 1/2  (iki karta SIĞMAZ)
+  üç bağımsız gerçek: cihaz, P, Q            en iyi çift 2/3  (iki karta SIĞMAZ)
+  çözülemeyen çelişki (hüküm: TEST)          en iyi çift 1/1  (yalnız cihaz bağı atılarak;
+    çelişki bağla birlikte saklanamaz)
+  üç kanıtlı eleme (SYNTHESIS)               en iyi çift 0/1  (iki karta SIĞMAZ)
+
+Teknik durum
+  Süreç: 5 | kapı kaydı: 90, başarısız: yok
+  Kayıt denetçisi: tutarlı
+  Eksik zorunlu kayıt: 0 | kesik: SEC|CIHAZ|B1|S1, SEC|CIHAZ|H1|S2, SEC|CIHAZ|H2|S3,
+    SEC|CIHAZ|H4|S4, SEC|PARTI|B1|S1, SEC|ACIK|A1|S1 | geçersiz: yok
+  Sayımlar: benzersiz okuma 8 | ilk seçim sunumu 10 | ikinci seçim sunumu 0 | dünya 6 |
+    görev ailesi 4 | birden çok sunumun paylaştığı okuma 0
+  Kütüphane uyarısı: 1 farklı, toplam 1 (teknik_konsol.log)
+
+Maliyet
+  Üretilen token: 29.563 | üretim süresi: 41 dk 08 sn
+    GERİLEME     1 iş,     354 token, 29 sn
+    OKUMA        8 iş,   3.795 token, 5 dk 15 sn
+    SEÇİM       10 iş,  25.414 token, 35 dk 24 sn
+  Taşınan bellek: 1.3 - 1.3 MB (dosya küçülmesi başarı sayılmaz)
+  Model yükleme: 4 dk 35 sn | indirme: 4 dk 26 sn | özet denetimi: 1 dk 33 sn
+  Tepe VRAM: 6.16 GiB | sonuçlara kadar geçen: 54 dk 07 sn
+
+SINIR
+  Tek model, greedy, birkaç yapay dünya. NOTICE ve UPDATE satırlarını kuralına göre okuyan
+    bir program bu paneli tam çözer; başarı genel bir değer sezgisi kanıtı değildir.
+    Paylaşılan okumalar bağımsız deney sayılmaz.
+  Kısa pilot yalnız ön sonuç veya yanlışlama verir. Tam panel hükmü: --wide.
+  Sınanmayan (DEFERRED):
+    - SYNTHESIS: üç kanıt gerektiren, iki kartla mantıken çözülemeyen vaka (L + {A,B FAILED}
+      + {C FAILED}); yeni temsil ister
+    - Sürekli beklenen-gömme izi: ayrı araştırma kolu; eş hesaplamalı kontrol, karıştırılmış
+      geçmiş, sabit girdi, kapalı ebeveyn ve karşı-olgu ister. En yüksek olasılığın 0,99
+      altında olması tek başına dilden bağımsızlık kanıtı değildir
+    - Çözülemeyen çelişki: iki kartla çelişkinin kendisi saklanamaz (kapasite tablosu)
+    - TEST957, 959, 960, 906, DRA-50 panelleri (tarihsel tabloya bakın)
+LABEL SELECT: INCONCLUSIVE ; GOAL: INCONCLUSIVE ; APPEND: NOT_RUN ; RESELECT: NOT_RUN ;
+  SYNTHESIS: NOT_RUN ; REGRESSION: TOKEN_ESIT 1/1 (NA 02) TENSOR_SAPMASI
+machine.log sha256 a40a741aaa9b0cf5 (yayımlarken run.log ile birlikte yükleyin; hüküm yalnız
+  bundan yeniden hesaplanır)
+Yerel arşiv: 14 sn | 102 dosya, 43 kopya özetle gösterildi
+Toplam duvar süresi: 54 dk 20 sn
+
+HÜKÜM SELECT: INCONCLUSIVE
+HÜKÜM GOAL: INCONCLUSIVE
+HÜKÜM APPEND: NOT_RUN
+HÜKÜM RESELECT: NOT_RUN
+HÜKÜM SYNTHESIS: NOT_RUN
+HÜKÜM REGRESSION: TOKEN_ESIT 1/1 (NA 02) TENSOR_SAPMASI
+Durma nedeni: Plan tamamlandı.
+Klasör: /content/AKBASCORE_TEST962_T4_REV2/TEST962_T4_REV2_20261223T043148Z_6265ae
+machine.log:
+  /content/AKBASCORE_TEST962_T4_REV2/TEST962_T4_REV2_20261223T043148Z_6265ae/machine.log
+ZIP: /content/AKBASCORE_TEST962_T4_REV2/TEST962_T4_REV2_20261223T043148Z_6265ae.zip
+ZIP SHA256: 7c7d421a25436f11f5d0f0aadf7618636af6084d64f45e05c4f14ede43af95ee (açılıp
+  doğrulandı)
+Drive denetim kopyası: kopyalandı ve özetler doğrulandı:
+
+  AKBASCORE_TEST962_T4_REV2/TEST962_T4_REV2_20261223T043148Z_6265ae
