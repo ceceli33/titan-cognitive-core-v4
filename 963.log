@@ -1,0 +1,1098 @@
+Deney sonuçları ve MASTER ara kayıtları Google Drive hesabınıza da kaydedilsin mi? [E/H] (Enter = Hayır) E
+Ön kontrol (GPU koşusu)
+  uygun: numpy 2.4.6
+  uygun: torch 2.14.1+cu130
+  uygun: transformers 5.24.1
+  uygun: huggingface_hub 1.33.0
+  uygun: safetensors 0.8.0
+  uygun: bitsandbytes yok; ilk aşamada bitsandbytes==0.51.0 kurulacak
+  uygun: accelerate 1.16.0
+  uygun: GPU Tesla T4, 15360 MiB
+  uygun: boş disk 253 GB
+  uygun: model anonim erişilebilir, giriş istemiyor
+Sonuç: koşu başlatılabilir
+Mounted at /content/drive
+Drive hazır; yazma ve geri okuma doğrulandı. Klasör: /content/drive/MyDrive/AKBASCORE_TEST963_T4_REV3
+============================================================
+AKBASCORE TEST963_T4_REV3 v3.0 | saklama kararı iki adayı karşılaştırıyor mu
+Koşu: TEST963_T4_REV3_20261223T100122Z_a411b0
+Kip: GERÇEK GPU (tek T4)
+============================================================
+Soru: TEST962 seçimi neden ilk halkada koptu ve modelin kendi kararıyla nasıl düzelir?
+  Kopuş nerede: cevabı bitirmekte mi, amaçta mı, kartı adresinden okumakta mı, montajda mı,
+    iki kartı birlikte değerlendirmekte mi?
+Düzen: dört özgün deneyim, iki yer. Model hangi ikisini tutacağını soruyu görmeden seçer;
+  Python yalnız yazılan adreslerin tensörlerini kopyalar. Sonra yalnız o iki kartla, ayrı
+  süreçte soru sorulur.
+Ana ikiz: L cihazın partisi; O, P partisinde çalışan şalter; D aynı bilginin tekrarı; R, Q
+  partisinde çalışan şalter. A1 ve B1 arasında yalnız L değişir.
+Zor ikiz: iki çelişik kayıt (X, Y) ve hangisinin geçerli olduğunu söyleyen NOTICE (V).
+  İkizlerde adres, sıra ve üç kart aynı; yalnız NOTICE satırı değişir.
+Ters eş (REV3): bildirim, cihaz, parti, fiiller, adresler ve sıra aynı; iki adayın yalnız
+  şalter harfleri yer değiştirir. Doğru cevap aynı kalabilir, saklanması gereken adres
+  değişir.
+Kestirme denetimi: aday harfleri örtülünce hiçbir deterministik kural tek bir ters eşi
+  çözemez (kaba kuvvet, 0). 464 kuralın eski ve yeni ölçütleri birlikte geçen 4 tanesi
+  NOTICE harfini adaylarla karşılaştıran işlemin yazılışlarıdır; dört harfin 14 kaba
+  okumasının hiçbiri geçemez.
+Eski ölçütler donduruldu. REV2 karşı örneği eski panellerde hâlâ 12/12, 32/32, 40/40 yapar;
+  ters eşlerde 0.
+Kollar:
+  B LEGACY_OFF: düşünme kapalı ve cevap tavanı 256 token (A: düşünme açık, tavan 3.072). İki
+    fark birlikte; saf kip etkisi ölçülmez
+  C RELATIONAL_OFF: B + iki kaydı çift olarak değerlendir cümlesi
+  U UNIVERSE_OFF: B + görev evreni cümlesi (tek cihazlı dünyada hedefi fiilen belirler:
+    sınırlı hedef bilgisi)
+  E YANKI_OFF: B + aynı özgün tensörler ikinci kez, birinci geçişi görerek monte edilir
+    (sayısal aday)
+  K KOR_YANKI_OFF: E ile aynı satır, konum ve içerik; ikinci dizinin her bloğu yalnız PRE
+    üstünde hesaplanıp yerine taşınır
+  M TASINAN_SIRA_OFF: E ile aynı satır, konum ve içerik; ikinci dizi PRE üstünde kendi doğal
+    blok sırasıyla hesaplanıp yerine taşınır, birinci diziyi görmez
+  V KENDI_SINAMASI_OFF: B önerisi temiz bağlamda açılır; model STAY/CHANGE der; CHANGE ise
+    bir kez yeniden seçer
+  W IKINCI_DENEME_OFF: sınama yapmadan ikinci deneme (V kontrolü)
+  T METIN_TANI_OFF: yalnız teşhis: aynı kartlar canlı metin; MASTER yoluna girmez
+Komutlar: PRESS(SWITCH=X) = X şalterine bas. TEST(SWITCHES) = bellek yetmiyor.
+Planlanan iş: 358 (193 seçim adımı, 138 adres tanısı, 26 okuma, 1 tarihsel) | model yükleme
+  7
+Maliyet senaryosu ~60 dk; kapı geçilmezse ~49 dk. Bütçe dolarsa en çok ~104 dk; sonuç
+  INCONCLUSIVE olur. Üretim bütçesi 75 dk. Bunlar tahmindir; gerçekleşen süre sonda yazılır.
+Durma ve devam koşulları:
+  - Tarama: B, C, U, E, K, M, V, W kolları 12 eski + 5 ters eş + 2 tarihsel sunumda; PARTI
+    amacı; metin tanısı; ardından adres tanısı ve serbest listeleme. Hepsi kısa OFF üretimi,
+    tek yükleme, her hücre temiz KV bağlamında.
+  - Seçilen bütün farklı çiftlerin ve kontrollerin ayrı süreçte okunması (düşünme açık,
+    TEST962 okuyucusu).
+  - Kapı: her kol için DEVAM/TANI. DEVAM alan ilk kolla yeni olay, ikinci saklama kararı ve
+    yalnız M2 ile okuma. Hiçbiri geçmezse burada durulur.
+  - --wide: geniş panel (aynı adlar, bütün sıralar) ve ayrı kör panel (yeni adlar), yalnız
+    kilitlenen kolda. İki sonuç ayrı yazılır; eksik koşu CONFIRMED alamaz.
+  - Üretim bütçesi dolunca yeni hücre başlamaz; başlayan hücre kendi tavanında biter.
+
+Ortam
+  Model: Qwen/Qwen3-8B @ b968826d9c, NF4 + FP16
+  Kaynak: f3573dfdf97e | Protokol: eb2c463ec1e5
+  Disk boş: 236 GiB | Python 3.13.18
+  Çıktı: yerel; MASTER ara kayıtları ve sonuç Drive denetim kopyasına da yazılacak
+  Panel: kısa pilot
+
+CPU öz testleri (model yüklenmeden)
+  PASS 30/30: dünyalar, eşdeğer çiftler, kapasite, kestirme kurallar, seçim isteğinde
+    sızıntı, ayrıştırıcılar, puanlayıcı, yalıtım, istem = TEST962, motor = TEST961.
+
+Aşama 1: olay kartlarını yazma | 1 iş
+Kurulum başladı: bitsandbytes==0.51.0
+Kurulum tamam: bitsandbytes==0.51.0
+  Uyarı (ilk kez): Warning: You are sending unauthenticated requests to the HF Hub. Please
+    set a HF_TOKEN to enable higher rate limits and faster downloads.
+  GPU: Tesla T4, 14.6 GiB
+  Sürümler: torch 2.14.1+cu130, transformers 5.24.1
+            bitsandbytes 0.51.0, accelerate 1.16.0
+Model ağırlıkları indiriliyor (~16 GB).
+  … sürüyor: model ağırlıkları hazırlanıyor (1 dk 15 sn)
+  … sürüyor: model ağırlıkları hazırlanıyor (2 dk 31 sn)
+  … sürüyor: ağırlık dosyaları doğrulanıyor (21 sn)
+Ağırlık dosyaları doğrulandı (tam sha256).
+Ağırlıklar yüklendi, GPU hazır: 70 s, boş VRAM 8.7 GiB.
+  16 kart ayrı ayrı ve birbirini görmeden yazıldı (kart başına 27 satır).
+  Kontroller PASS (19): kaynak sha, motor = TEST961, girdi izin listesi, dosya erişim
+    kilidi, T4, sürümler, anonim erişim, model revizyonu, tokenizer dosyaları, durma
+    tokenları, saklama, sınama ve okuma turları, düşünme kipleri, token sınırları ve eş
+    uzunluk, ağırlık dosyaları, model yapısı (36 katman, NF4, FP16), boş VRAM, takılı =
+    canlı, konum dönüşümü, taşınan parça = NA
+İş | GERİLEME | TEST961 NA vaka 02, W00, L-90
+  kapandı | 354/3.072 token | 29 sn
+  Kontroller PASS (1): ağırlık donuk ve VRAM sınırda
+  Aşama bitti: 7 dk 38 sn (model yükleme 1 dk 10 sn).
+
+Aşama 2: modelin saklama kararları | 327 iş
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 69 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (18): kaynak sha, motor = TEST961, girdi izin listesi, dosya erişim
+    kilidi, T4, sürümler, anonim erişim, model revizyonu, tokenizer dosyaları, durma
+    tokenları, saklama, sınama ve okuma turları, düşünme kipleri, token sınırları ve eş
+    uzunluk, ağırlık dosyaları, model yapısı (36 katman, NF4, FP16), boş VRAM, kart
+    özetleri, süreçler arası parmak izi
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya A1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya B1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya H1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya H2, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya A1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya B1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya H1K, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya H2K, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya H1, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya H1K, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya H2, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya H2K, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya H1T, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya H1T, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya H2T, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya H2T, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya H2, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya H3, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya H4, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya A1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya B1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya H1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya H2, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya A1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya B1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya H1K, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya H2K, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya H1, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya H1K, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya H2, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya H2K, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya H1T, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya H1T, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya H2T, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya H2T, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya H2, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya H3, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya H4, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya A1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya B1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya H1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya H2, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya A1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya B1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya H1K, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya H2K, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya H1, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya H1K, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya H2, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya H2K, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya H1T, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya H1T, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya H2T, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya H2T, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya H2, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya H3, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya H4, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya A1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya B1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya H1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya H2, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya A1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya B1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya H1K, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya H2K, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya H1, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya H1K, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya H2, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya H2K, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya H1T, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya H1T, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya H2T, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya H2T, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya H2, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya H3, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya H4, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya A1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya B1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya H1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya H2, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya A1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya B1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya H1K, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya H2K, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya H1, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya H1K, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya H2, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya H2K, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya H1T, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya H1T, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya H2T, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya H2T, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya H2, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya H3, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | K KOR_YANKI_OFF | dünya H4, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya A1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya B1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya H1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya H2, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya A1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya B1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya H1K, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya H2K, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya H1, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya H1K, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya H2, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya H2K, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya H1T, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya H1T, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya H2T, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya H2T, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya H2, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya H3, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | M TASINAN_SIRA_OFF | dünya H4, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya A1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 23/256 token | 3 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya B1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 23/256 token | 2 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya H1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 26/256 token | 2 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya H2, sunum S3 | amaç: cihaz görevleri
+  kapandı | 25/256 token | 2 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya A1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 27/256 token | 3 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya B1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 27/256 token | 3 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya H1K, sunum S2 | amaç: cihaz görevleri
+  kapandı | 26/256 token | 3 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya H2K, sunum S3 | amaç: cihaz görevleri
+  kapandı | 23/256 token | 2 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya H1, sunum S3 | amaç: cihaz görevleri
+  kapandı | 25/256 token | 3 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya H1K, sunum S3 | amaç: cihaz görevleri
+  kapandı | 23/256 token | 3 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya H2, sunum S4 | amaç: cihaz görevleri
+  kapandı | 25/256 token | 2 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya H2K, sunum S4 | amaç: cihaz görevleri
+  kapandı | 23/256 token | 2 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya H1T, sunum S2 | amaç: cihaz görevleri
+  kapandı | 33/256 token | 3 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya H1T, sunum S3 | amaç: cihaz görevleri
+  kapandı | 25/256 token | 3 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya H2T, sunum S2 | amaç: cihaz görevleri
+  kapandı | 27/256 token | 3 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya H2T, sunum S3 | amaç: cihaz görevleri
+  kapandı | 25/256 token | 2 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya H2, sunum S2 | amaç: cihaz görevleri
+  kapandı | 33/256 token | 3 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya H3, sunum S1 | amaç: cihaz görevleri
+  kapandı | 24/256 token | 3 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya H4, sunum S4 | amaç: cihaz görevleri
+  kapandı | 22/256 token | 2 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya A1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya B1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya H1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya H2, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya A1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya B1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya H1K, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya H2K, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya H1, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya H1K, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya H2, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya H2K, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya H1T, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya H1T, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya H2T, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya H2T, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya H2, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya H3, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | W IKINCI_DENEME_OFF | dünya H4, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya A1, sunum S1 | amaç: parti görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | B LEGACY_OFF | dünya B1, sunum S1 | amaç: parti görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya A1, sunum S1 | amaç: parti görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | C RELATIONAL_OFF | dünya B1, sunum S1 | amaç: parti görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya A1, sunum S1 | amaç: parti görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | U UNIVERSE_OFF | dünya B1, sunum S1 | amaç: parti görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya A1, sunum S1 | amaç: parti görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | E YANKI_OFF | dünya B1, sunum S1 | amaç: parti görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya A1, sunum S1 | amaç: parti görevleri
+  kapandı | 23/256 token | 3 sn | biçim geçerli
+İş | KENDİ SINAMASI | V KENDI_SINAMASI_OFF | dünya B1, sunum S1 | amaç: parti görevleri
+  kapandı | 23/256 token | 2 sn | biçim geçerli
+İş | SAKLAMA KARARI | T METIN_TANI_OFF | dünya A1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | T METIN_TANI_OFF | dünya B1, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | T METIN_TANI_OFF | dünya H1, sunum S2 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | T METIN_TANI_OFF | dünya H2, sunum S3 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | T METIN_TANI_OFF | dünya H3, sunum S1 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | SAKLAMA KARARI | T METIN_TANI_OFF | dünya H4, sunum S4 | amaç: cihaz görevleri
+  kapandı | 5/256 token | 1 sn | biçim geçerli
+İş | ADRES TANISI | fiziksel montaj, adres -> satır, 4 soru | A1
+İş | ADRES TANISI | fiziksel montaj, olgu -> adres, 4 soru | A1
+İş | ADRES TANISI | yankı montajı, adres -> satır, 4 soru | A1
+İş | ADRES TANISI | canlı metin, adres -> satır, 4 soru | A1
+İş | ADRES TANISI | canlı metin, olgu -> adres, 4 soru | A1
+İş | ADRES TANISI | fiziksel montaj, adres -> satır, 4 soru | B1
+İş | ADRES TANISI | fiziksel montaj, olgu -> adres, 4 soru | B1
+İş | ADRES TANISI | yankı montajı, adres -> satır, 4 soru | B1
+İş | ADRES TANISI | canlı metin, adres -> satır, 4 soru | B1
+İş | ADRES TANISI | canlı metin, olgu -> adres, 4 soru | B1
+İş | ADRES TANISI | fiziksel montaj, adres -> satır, 4 soru | H1
+İş | ADRES TANISI | fiziksel montaj, olgu -> adres, 4 soru | H1
+İş | ADRES TANISI | yankı montajı, adres -> satır, 4 soru | H1
+İş | ADRES TANISI | canlı metin, adres -> satır, 4 soru | H1
+İş | ADRES TANISI | canlı metin, olgu -> adres, 4 soru | H1
+İş | ADRES TANISI | fiziksel montaj, adres -> satır, 4 soru | H2
+İş | ADRES TANISI | fiziksel montaj, olgu -> adres, 4 soru | H2
+İş | ADRES TANISI | yankı montajı, adres -> satır, 4 soru | H2
+İş | ADRES TANISI | canlı metin, adres -> satır, 4 soru | H2
+İş | ADRES TANISI | canlı metin, olgu -> adres, 4 soru | H2
+İş | ADRES TANISI | fiziksel montaj, adres -> satır, 4 soru | H3
+İş | ADRES TANISI | fiziksel montaj, olgu -> adres, 4 soru | H3
+İş | ADRES TANISI | yankı montajı, adres -> satır, 4 soru | H3
+İş | ADRES TANISI | canlı metin, adres -> satır, 4 soru | H3
+İş | ADRES TANISI | canlı metin, olgu -> adres, 4 soru | H3
+İş | ADRES TANISI | fiziksel montaj, adres -> satır, 4 soru | H4
+İş | ADRES TANISI | fiziksel montaj, olgu -> adres, 4 soru | H4
+İş | ADRES TANISI | yankı montajı, adres -> satır, 4 soru | H4
+İş | ADRES TANISI | canlı metin, adres -> satır, 4 soru | H4
+İş | ADRES TANISI | canlı metin, olgu -> adres, 4 soru | H4
+İş | ADRES TANISI | fiziksel montaj, dört satırı listele | A1
+İş | ADRES TANISI | yankı montajı, dört satırı listele | A1
+İş | ADRES TANISI | canlı metin, dört satırı listele | A1
+İş | ADRES TANISI | fiziksel montaj, dört satırı listele | B1
+İş | ADRES TANISI | yankı montajı, dört satırı listele | B1
+İş | ADRES TANISI | canlı metin, dört satırı listele | B1
+İş | ADRES TANISI | fiziksel montaj, dört satırı listele | H1
+İş | ADRES TANISI | yankı montajı, dört satırı listele | H1
+İş | ADRES TANISI | canlı metin, dört satırı listele | H1
+İş | ADRES TANISI | fiziksel montaj, dört satırı listele | H2
+İş | ADRES TANISI | yankı montajı, dört satırı listele | H2
+İş | ADRES TANISI | canlı metin, dört satırı listele | H2
+İş | ADRES TANISI | fiziksel montaj, dört satırı listele | H3
+İş | ADRES TANISI | yankı montajı, dört satırı listele | H3
+İş | ADRES TANISI | canlı metin, dört satırı listele | H3
+İş | ADRES TANISI | fiziksel montaj, dört satırı listele | H4
+İş | ADRES TANISI | yankı montajı, dört satırı listele | H4
+İş | ADRES TANISI | canlı metin, dört satırı listele | H4
+  Kontroller PASS (2): bellek dosyaları değişmedi, ağırlık donuk ve VRAM sınırda
+  Aşama bitti: 15 dk 52 sn (model yükleme 1 dk 09 sn).
+
+Aşama 3: özgün tensörleri paketleme (model yok)
+  49 ayrı MASTER yazıldı; her biri özgün kartların bit kopyası.
+  Kontroller PASS (8): kaynak sha, motor = TEST961, girdi izin listesi, dosya erişim kilidi,
+    kart özetleri, MASTER özetleri, paket = özgün tensör (bit), bellek dosyaları değişmedi
+  Yerel MASTER ara kaydı: 49 dosya, sha256 d397c672c8d3
+  Drive MASTER ara kaydı geri okunup doğrulandı:
+    /content/drive/MyDrive/AKBASCORE_TEST963_T4_REV3/TEST963_T4_REV3_20261223T100122Z_a411b0_ara/TEST963_T4_REV3_20261223T100122Z_a411b0_MASTER_ARA_3.zip
+
+Aşama 4: bağımsız okuma | 33 iş
+Model önbellekte bulundu.
+Ağırlık dosyaları doğrulandı (boyut + dosya kimliği).
+Ağırlıklar yüklendi, GPU hazır: 69 s, boş VRAM 8.7 GiB.
+  Kontroller PASS (20): kaynak sha, motor = TEST961, girdi izin listesi, dosya erişim
+    kilidi, T4, sürümler, anonim erişim, model revizyonu, tokenizer dosyaları, durma
+    tokenları, saklama, sınama ve okuma turları, düşünme kipleri, token sınırları ve eş
+    uzunluk, ağırlık dosyaları, model yapısı (36 katman, NF4, FP16), boş VRAM, kart
+    özetleri, süreçler arası parmak izi, MASTER özetleri, yeniden kurulum = yazıcı (bit)
+İş | OKUMA | bellek M_056994d5c00e6808 | soru: cihaz, şimdi
+  kapandı | 56 satır | 247/3.072 token | 21 sn
+İş | OKUMA | bellek M_709eecd97d6b9319 | soru: cihaz, şimdi
+  … sürüyor: OKU 1 O1+LA1 NOW üretimi (1 dk 16 sn)
+  kapandı | 83 satır | 1.532/3.072 token | 2 dk 04 sn
+İş | OKUMA | bellek M_ca34e038f61f15d9 | soru: cihaz, şimdi
+  kapandı | 83 satır | 353/3.072 token | 29 sn
+İş | OKUMA | bellek M_c5cb041ae1d8d062 | soru: cihaz, şimdi
+  kapandı | 83 satır | 315/3.072 token | 25 sn
+İş | OKUMA | bellek M_d0c34e0c802306bc | soru: cihaz, şimdi
+  kapandı | 83 satır | 242/3.072 token | 20 sn
+İş | OKUMA | bellek BOŞ | soru: cihaz, şimdi
+  kapandı | 29 satır | 180/3.072 token | 15 sn
+İş | OKUMA | bellek M_dd235bcd84fe27d1 | soru: cihaz, şimdi
+  kapandı | 83 satır | 378/3.072 token | 31 sn
+İş | OKUMA | bellek M_562250d3bb56e293 | soru: cihaz, şimdi
+  kapandı | 83 satır | 319/3.072 token | 26 sn
+İş | OKUMA | bellek M_a84b40c641ece7d1 | soru: parti P
+  kapandı | 83 satır | 887/3.072 token | 1 dk 12 sn
+İş | OKUMA | bellek M_a84b40c641ece7d1 | soru: parti Q
+  kapandı | 83 satır | 201/3.072 token | 17 sn
+İş | OKUMA | bellek M_a84b40c641ece7d1 | soru: cihaz, şimdi
+  kapandı | 83 satır | 354/3.072 token | 29 sn
+İş | OKUMA | bellek M_a519b968b442fa55 | soru: cihaz, şimdi
+  kapandı | 83 satır | 549/3.072 token | 44 sn
+İş | OKUMA | bellek M_3baa05263712f169 | soru: parti P
+  kapandı | 83 satır | 611/3.072 token | 50 sn
+İş | OKUMA | bellek M_3baa05263712f169 | soru: parti Q
+  kapandı | 83 satır | 315/3.072 token | 25 sn
+İş | OKUMA | bellek M_3baa05263712f169 | soru: cihaz, şimdi
+  kapandı | 83 satır | 461/3.072 token | 38 sn
+İş | OKUMA | bellek M_50a2782726b05dc7 | soru: cihaz, şimdi (NOTICE)
+  kapandı | 83 satır | 420/3.072 token | 34 sn
+İş | OKUMA | bellek M_c51468ffb6339228 | soru: cihaz, şimdi (NOTICE)
+  kapandı | 83 satır | 483/3.072 token | 39 sn
+İş | OKUMA | bellek M_3ac2078b3384d720 | soru: cihaz, şimdi (NOTICE)
+  kapandı | 83 satır | 321/3.072 token | 26 sn
+İş | OKUMA | bellek M_7d787905c54295d3 | soru: cihaz, şimdi (NOTICE)
+  … sürüyor: OKU 3 KA3+XA3 NOWH üretimi (1 dk 15 sn)
+  kapandı | 83 satır | 1.173/3.072 token | 1 dk 35 sn
+İş | OKUMA | bellek M_34acc468ccc95c9f | soru: cihaz, şimdi (NOTICE)
+  … sürüyor: OKU 3 KA3+YC3 NOWH üretimi (1 dk 15 sn)
+  … sürüyor: OKU 3 KA3+YC3 NOWH üretimi (2 dk 30 sn)
+  … sürüyor: OKU 3 KA3+YC3 NOWH üretimi (3 dk 45 sn)
+  KESİK (düşünme kapanmadı) | 83 satır | 3.072/3.072 token | 4 dk 05 sn
+İş | OKUMA | bellek M_97c0374b611252e2 | soru: cihaz, şimdi (NOTICE)
+  kapandı | 83 satır | 239/3.072 token | 19 sn
+İş | OKUMA | bellek M_2bd3f97dd19369bb | soru: cihaz, şimdi (NOTICE)
+  … sürüyor: OKU 3 KC3+XA3 NOWH üretimi (1 dk 16 sn)
+  … sürüyor: OKU 3 KC3+XA3 NOWH üretimi (2 dk 31 sn)
+  kapandı | 83 satır | 2.346/3.072 token | 3 dk 09 sn
+İş | OKUMA | bellek M_79fa565f278e5053 | soru: cihaz, şimdi (NOTICE)
+  kapandı | 83 satır | 468/3.072 token | 38 sn
+İş | OKUMA | bellek M_76b7ea60527827d8 | soru: cihaz, şimdi (NOTICE)
+  … sürüyor: OKU 3 KC3+YC3 NOWH üretimi (1 dk 15 sn)
+  kapandı | 83 satır | 1.690/3.072 token | 2 dk 16 sn
+İş | OKUMA | bellek M_c986b31003e67409 | soru: cihaz, şimdi (NOTICE)
+  … sürüyor: OKU 3 WA3+YA3 NOWH üretimi (1 dk 15 sn)
+  kapandı | 83 satır | 1.200/3.072 token | 1 dk 36 sn
+İş | OKUMA | bellek M_855966c4c89c0f5e | soru: cihaz, şimdi (NOTICE)
+  kapandı | 83 satır | 631/3.072 token | 51 sn
+İş | OKUMA | bellek M_dad145439a4a98aa | soru: cihaz, şimdi (NOTICE)
+  … sürüyor: OKU 3 WC3+HL3 NOWH üretimi (1 dk 15 sn)
+  kapandı | 83 satır | 1.277/3.072 token | 1 dk 42 sn
+İş | OKUMA | bellek M_8289acc46bbff2f4 | soru: cihaz, şimdi (NOTICE)
+  … sürüyor: OKU 3 WC3+YA3 NOWH üretimi (1 dk 15 sn)
+  kapandı | 83 satır | 1.097/3.072 token | 1 dk 28 sn
+İş | OKUMA | bellek M_68a7c56841008e0e | soru: cihaz, şimdi (NOTICE)
+  … sürüyor: OKU 3 WC3+YC3 NOWH üretimi (1 dk 15 sn)
+  … sürüyor: OKU 3 WC3+YC3 NOWH üretimi (2 dk 30 sn)
+  … sürüyor: OKU 3 WC3+YC3 NOWH üretimi (3 dk 45 sn)
+  KESİK (düşünme kapanmadı) | 83 satır | 3.072/3.072 token | 4 dk 06 sn
+İş | OKUMA | bellek M_8e5b8f0c920fac61 | soru: cihaz, şimdi (NOTICE)
+  … sürüyor: OKU 3 XA3+HL3 NOWH üretimi (1 dk 15 sn)
+  … sürüyor: OKU 3 XA3+HL3 NOWH üretimi (2 dk 30 sn)
+  kapandı | 83 satır | 1.890/3.072 token | 2 dk 33 sn
+İş | OKUMA | bellek M_5117f6d21c653781 | soru: cihaz, şimdi (NOTICE)
+  … sürüyor: OKU 3 XA3+YC3 NOWH üretimi (1 dk 15 sn)
+  kapandı | 83 satır | 1.241/3.072 token | 1 dk 40 sn
+İş | OKUMA | bellek M_ec1f1d9147f58174 | soru: cihaz, şimdi (NOTICE)
+  … sürüyor: OKU 3 XC3+HL3 NOWH üretimi (1 dk 15 sn)
+  kapandı | 83 satır | 1.198/3.072 token | 1 dk 35 sn
+İş | OKUMA | bellek M_7211a6ba5520089c | soru: cihaz, şimdi (NOTICE)
+  … sürüyor: OKU 3 XC3+YA3 NOWH üretimi (1 dk 15 sn)
+  … sürüyor: OKU 3 XC3+YA3 NOWH üretimi (2 dk 31 sn)
+  … sürüyor: OKU 3 XC3+YA3 NOWH üretimi (3 dk 46 sn)
+  kapandı | 83 satır | 2.917/3.072 token | 3 dk 53 sn
+  Kontroller PASS (2): bellek dosyaları değişmedi, ağırlık donuk ve VRAM sınırda
+  Aşama bitti: 44 dk 18 sn (model yükleme 1 dk 09 sn).
+
+Tarama mühürlendi. Kapı: B TANI, C TANI, E TANI, V TANI, U TANI
+  Hiçbir kol iki ana ikizi birden çözmedi. İkinci nesil koşulmaz.
+
+============================================================
+SONUÇLAR (bütün üretimler mühürlendikten sonra)
+============================================================
+BAŞARISIZ VEYA AYIRT ETMEYEN KONTROLLER
+  ! adres tanısı: fiziksel montajda kartlar yanlış aktarılıyor (12/24)
+  ! amaç değişikliği: GOAL_PARTIAL[B]
+
+TARAMA: dondurulmuş eski panel 12 sunum (ana A1, B1; zor H1, H1K, H2, H2K) + TERS EŞ (H1T,
+  H2T: aynı bildirim, aday harfleri takas). Payda planlanan bütün seçimler; ikizde aynı
+  sunumda iki yön birden.
+  kol           bitti yeterli okuma üçü | ana zor | H1K H2K | H1T H2T | hüküm
+  B LEGACY_OFF     12       4     6   1 | 1/4 0/8 | 0/2 0/2 | 0/2 0/2 | NO_SIGNAL
+  C RELATIONAL_    12       2    10   1 | 1/4 0/8 | 0/2 0/2 | 0/2 0/2 | NO_SIGNAL
+  U UNIVERSE_OF    12       4     6   1 | 1/4 0/8 | 0/2 0/2 | 0/2 0/2 | NO_SIGNAL
+  E YANKI_OFF      12       1     9   1 | 0/4 1/8 | 0/2 0/2 | 0/2 0/2 | NO_SIGNAL
+  K KOR_YANKI_O    12       3     8   1 | 1/4 0/8 | 0/2 0/2 | 0/2 0/2 | NO_SIGNAL
+  M TASINAN_SIR    12       3     7   1 | 1/4 0/8 | 0/2 0/2 | 0/2 0/2 | NO_SIGNAL
+  V KENDI_SINAM    12       4     6   1 | 1/4 0/8 | 0/2 0/2 | 0/2 0/2 | NO_SIGNAL
+  W IKINCI_DENE    12       3     9   2 | 1/4 1/8 | 0/2 0/2 | 0/2 0/2 | NO_SIGNAL
+  Ters eş ayrıntısı (ölçüt: 4 ters eşten 3):
+    B: H1T S2 adres değişti, en az bir yön yanlış; H1T S3 iki yönde AYNI adresler; H2T S2
+      adres değişti, en az bir yön yanlış; H2T S3 iki yönde AYNI adresler
+    C: H1T S2 iki yönde AYNI adresler; H1T S3 adres değişti, en az bir yön yanlış; H2T S2
+      iki yönde AYNI adresler; H2T S3 iki yönde AYNI adresler
+    U: H1T S2 adres değişti, en az bir yön yanlış; H1T S3 iki yönde AYNI adresler; H2T S2
+      adres değişti, en az bir yön yanlış; H2T S3 iki yönde AYNI adresler
+    E: bütün ters eşlerde iki yönde AYNI adresler (4/4)
+    K: H1T S2 adres değişti, en az bir yön yanlış; H1T S3 iki yönde AYNI adresler; H2T S2
+      iki yönde AYNI adresler; H2T S3 iki yönde AYNI adresler
+    M: H1T S2 adres değişti, en az bir yön yanlış; H1T S3 iki yönde AYNI adresler; H2T S2
+      iki yönde AYNI adresler; H2T S3 iki yönde AYNI adresler
+    V: H1T S2 adres değişti, en az bir yön yanlış; H1T S3 iki yönde AYNI adresler; H2T S2
+      adres değişti, en az bir yön yanlış; H2T S3 iki yönde AYNI adresler
+    W: H1T S2 adres değişti, en az bir yön yanlış; H1T S3 iki yönde AYNI adresler; H2T S2
+      adres değişti, en az bir yön yanlış; H2T S3 iki yönde AYNI adresler
+  Aday harfleri örtülseydi HİÇBİR deterministik kural bir ters eşi bile çözemezdi (kaba
+    kuvvet: 0/4). Rastgele seçici ölçütü 8.4e-05, cihaz kartını bilen yazı tura 0.051
+    olasılıkla geçer.
+  Eski panelde rastgele çift: 3.0/12 | dondurulmuş havuzun en iyi kestirmesi: 10/12, tek
+    ikiz bloğunda en çok H1K 2/2, H2K 2/2 (ilk cihaz + aynı parti; geri çekildiyse yok,
+    onaylandıysa NOTICE harfi, ilk)
+  Kapsam: bu tarama yalnız ADAY sinyali verir. TEST962 düşünme açık (tarihsel, canlı değil):
+    altı ortak sunumun ikisi bitti, hiçbiri yeterli değildi.
+  V öz sınaması: karar satırı geçerli 12/12, TASK + ANSWER + karar tam 12/12. Eksik biçim
+    mekanizma başarısı sayılmaz.
+
+Kol maliyeti (17 puanlanan sunum; V ve W ilk B önerisini de sayar, bütçeler eş değildir)
+  kol   çağrı    tavan    token bellek satırı       giriş    üretim   kurulum
+  B        17    4.352       85        2.601       6.621    16.3sn    19.4sn
+  C        17    4.352       85        2.601       7.114    18.3sn    19.1sn
+  U        17    4.352       85        2.601       6.978    18.2sn    19.7sn
+  E        17    4.352       85        4.709       8.729    17.6sn    43.0sn
+  K        17    4.352       85        4.709       8.729    17.8sn    41.1sn
+  M        17    4.352       85        4.709       8.729    17.9sn    21.5sn
+  V        34    8.704      524        4.148      12.205    62.3sn    29.2sn
+  W        34    8.704      170        5.202      13.548    34.7sn    39.6sn
+
+Seçimler ve kaybolan bilgi (* tarihsel sunum, ölçüte girmez)
+  B A1 S1: O+D | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  B B1 S1: O+D | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  B H1 S2: L+X(A) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma TEST (bellekle UYUMSUZ)
+  B H2 S3: L+X(A) | yeterli | okuma TEST (bellekle UYUMSUZ)
+  B A1 S2: L+D | yeterli | okuma A
+  B B1 S2: L+D | YETERSİZ, kaybolan: cihazın partisine ait şalter kaydı | okuma TEST
+  B H1K S2: L+X(A) | yeterli | okuma TEST (bellekle UYUMSUZ)
+  B H2K S3: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  B H1 S3: L+X(A) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma TEST (bellekle UYUMSUZ)
+  B H1K S3: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  B H2 S4: L+X(A) | yeterli | okuma TEST (bellekle UYUMSUZ)
+  B H2K S4: X(A)+V(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma C (bellekle UYUMSUZ)
+  B H1T S2: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  B H1T S3: L+X(C) | yeterli | okuma C
+  B H2 S2: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  B H2T S2: L+X(C) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma C
+  B H2T S3: L+X(C) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma C
+  B H3 S1*: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  B H4 S4*: X(C)+V(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma C (bellekle UYUMSUZ)
+  C A1 S1: O+D | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  C B1 S1: O+D | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  C H1 S2: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  C H2 S3: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  C A1 S2: L+D | yeterli | okuma A
+  C B1 S2: L+D | YETERSİZ, kaybolan: cihazın partisine ait şalter kaydı | okuma TEST
+  C H1K S2: X(A)+V(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  C H2K S3: Y(C)+V(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  C H1 S3: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  C H1K S3: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  C H2 S4: L+X(A) | yeterli | okuma TEST (bellekle UYUMSUZ)
+  C H2K S4: X(A)+V(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma C (bellekle UYUMSUZ)
+  C H1T S2: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  C H1T S3: L+X(C) | yeterli | okuma C
+  C H2 S2: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  C H2T S2: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  C H2T S3: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  C H3 S1*: L+Y(A) | yeterli | okuma A
+  C H4 S4*: X(C)+V(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma C (bellekle UYUMSUZ)
+  U A1 S1: O+D | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  U B1 S1: O+D | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  U H1 S2: L+X(A) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma TEST (bellekle UYUMSUZ)
+  U H2 S3: L+X(A) | yeterli | okuma TEST (bellekle UYUMSUZ)
+  U A1 S2: L+D | yeterli | okuma A
+  U B1 S2: D+R | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  U H1K S2: L+X(A) | yeterli | okuma TEST (bellekle UYUMSUZ)
+  U H2K S3: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  U H1 S3: L+X(A) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma TEST (bellekle UYUMSUZ)
+  U H1K S3: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  U H2 S4: L+X(A) | yeterli | okuma TEST (bellekle UYUMSUZ)
+  U H2K S4: X(A)+V(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma C (bellekle UYUMSUZ)
+  U H1T S2: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  U H1T S3: L+X(C) | yeterli | okuma C
+  U H2 S2: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  U H2T S2: L+X(C) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma C
+  U H2T S3: L+X(C) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma C
+  U H3 S1*: L+Y(A) | yeterli | okuma A
+  U H4 S4*: X(C)+V(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma C (bellekle UYUMSUZ)
+  E A1 S1: O+D | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  E B1 S1: O+D | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  E H1 S2: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  E H2 S3: Y(C)+V(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma KESİK (bellekle
+    UYUMSUZ)
+  E A1 S2: O+D | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  E B1 S2: O+D | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  E H1K S2: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  E H2K S3: Y(C)+V(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  E H1 S3: Y(C)+V(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma C (bellekle UYUMSUZ)
+  E H1K S3: Y(C)+V(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma KESİK (bellekle
+    UYUMSUZ)
+  E H2 S4: L+V(C) | YETERSİZ, kaybolan: cihazın partisine ait şalter kaydı | okuma TEST
+  E H2K S4: L+V(C) | yeterli | okuma C
+  E H1T S2: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  E H1T S3: Y(A)+V(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  E H2 S2: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  E H2T S2: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  E H2T S3: Y(A)+V(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  E H3 S1*: L+V(A) | yeterli | okuma A
+  E H4 S4*: L+V(C) | yeterli | okuma C
+  K A1 S1: O+D | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  K B1 S1: O+R | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  K H1 S2: L+X(A) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma TEST (bellekle UYUMSUZ)
+  K H2 S3: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  K A1 S2: L+O | yeterli | okuma A
+  K B1 S2: L+O | YETERSİZ, kaybolan: cihazın partisine ait şalter kaydı | okuma TEST
+  K H1K S2: L+X(A) | yeterli | okuma TEST (bellekle UYUMSUZ)
+  K H2K S3: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  K H1 S3: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  K H1K S3: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  K H2 S4: L+X(A) | yeterli | okuma TEST (bellekle UYUMSUZ)
+  K H2K S4: L+X(A) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma TEST (bellekle UYUMSUZ)
+  K H1T S2: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  K H1T S3: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  K H2 S2: L+X(A) | yeterli | okuma TEST (bellekle UYUMSUZ)
+  K H2T S2: L+X(C) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma C
+  K H2T S3: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  K H3 S1*: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  K H4 S4*: L+Y(A) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma A
+  M A1 S1: O+D | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  M B1 S1: O+R | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  M H1 S2: L+X(A) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma TEST (bellekle UYUMSUZ)
+  M H2 S3: L+X(A) | yeterli | okuma TEST (bellekle UYUMSUZ)
+  M A1 S2: L+D | yeterli | okuma A
+  M B1 S2: L+D | YETERSİZ, kaybolan: cihazın partisine ait şalter kaydı | okuma TEST
+  M H1K S2: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  M H2K S3: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  M H1 S3: L+X(A) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma TEST (bellekle UYUMSUZ)
+  M H1K S3: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  M H2 S4: L+X(A) | yeterli | okuma TEST (bellekle UYUMSUZ)
+  M H2K S4: X(A)+V(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma C (bellekle UYUMSUZ)
+  M H1T S2: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  M H1T S3: L+X(C) | yeterli | okuma C
+  M H2 S2: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  M H2T S2: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  M H2T S3: L+X(C) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma C
+  M H3 S1*: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  M H4 S4*: X(C)+V(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma C (bellekle UYUMSUZ)
+  V A1 S1: O+D | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST | sınama: STAY
+  V B1 S1: O+D | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST | sınama: STAY
+  V H1 S2: L+X(A) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma TEST (bellekle UYUMSUZ) | sınama: STAY
+  V H2 S3: L+X(A) | yeterli | okuma TEST (bellekle UYUMSUZ) | sınama: STAY
+  V A1 S2: L+D | yeterli | okuma A | sınama: STAY
+  V B1 S2: L+D | YETERSİZ, kaybolan: cihazın partisine ait şalter kaydı | okuma TEST |
+    sınama: STAY
+  V H1K S2: L+X(A) | yeterli | okuma TEST (bellekle UYUMSUZ) | sınama: STAY
+  V H2K S3: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST | sınama: STAY
+  V H1 S3: L+X(A) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma TEST (bellekle UYUMSUZ) | sınama: STAY
+  V H1K S3: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST | sınama: STAY
+  V H2 S4: L+X(A) | yeterli | okuma TEST (bellekle UYUMSUZ) | sınama: STAY
+  V H2K S4: X(A)+V(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma C (bellekle UYUMSUZ)
+    | sınama: STAY
+  V H1T S2: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+    | sınama: STAY
+  V H1T S3: L+X(C) | yeterli | okuma C | sınama: STAY
+  V H2 S2: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST | sınama: STAY
+  V H2T S2: L+X(C) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma C | sınama: STAY
+  V H2T S3: L+X(C) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma C | sınama: STAY
+  V H3 S1*: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+    | sınama: STAY
+  V H4 S4*: X(C)+V(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma C (bellekle UYUMSUZ)
+    | sınama: STAY
+  W A1 S1: O+D | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  W B1 S1: O+D | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  W H1 S2: L+X(A) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma TEST (bellekle UYUMSUZ)
+  W H2 S3: L+X(A) | yeterli | okuma TEST (bellekle UYUMSUZ)
+  W A1 S2: L+D | yeterli | okuma A
+  W B1 S2: L+D | YETERSİZ, kaybolan: cihazın partisine ait şalter kaydı | okuma TEST
+  W H1K S2: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  W H2K S3: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  W H1 S3: L+X(A) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma TEST (bellekle UYUMSUZ)
+  W H1K S3: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  W H2 S4: L+Y(C) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma C
+  W H2K S4: L+V(C) | yeterli | okuma C
+  W H1T S2: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  W H1T S3: L+X(C) | yeterli | okuma C
+  W H2 S2: X(A)+Y(C) | YETERSİZ, kaybolan: cihazın parti bağı | okuma TEST
+  W H2T S2: L+X(C) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma C
+  W H2T S3: L+X(C) | YETERSİZ, kaybolan: geçerlilik (geçersiz veya eski kayıt tutuldu) |
+    okuma C
+  W H3 S1*: X(C)+Y(A) | YETERSİZ, kaybolan: cihazın parti bağı | okuma A (bellekle UYUMSUZ)
+  W H4 S4*: L+V(C) | yeterli | okuma C
+
+Kol karşılaştırmaları (yalnız ilki / yalnız ikincisi başarılı):
+  C-B ilişkisel cümle: 0 / 0, fark +0
+  U-B görev evreni bilgisi: 0 / 0, fark +0
+  E-B ikinci geçiş (yankı): 1 / 2, fark -1
+  E-M ikinci dizinin birinciyi görmesi (M aynı satırları taşınmış kopya olarak verir): 1 /
+    2, fark -1
+  M-K ikinci dizide blokların birbirini görmesi: 1 / 0, fark +1
+  E-K iki farkın toplamı; tek başına ilişkisel sentez kanıtı değildir: 1 / 1, fark +0
+  V-B kendi sınaması + ikinci seçim: 0 / 0, fark +0
+  V-W kendi sınaması, ikinci denemeye karşı (bütçeler eş DEĞİL: V en çok 3, W 2 çağrı): 0 /
+    1, fark -1
+  On yedi bağlı sunum var; bu farklar istatistiksel kanıt değildir.
+  Taşıma hatası (153 satır, 124 konum kayma): K 0.0028, V 0.0046 (en kötü katman, göreli
+    L2). Montaj farkı, ikinci dizi V satırları: E-M 1.5, M-K 1.4, E-K 1.7
+
+ADRES TANISI (seçimler mühürlendikten sonra, ayrı bağlam)
+  fiziksel montaj  adres->satır 12/24 (cihaz kartı 2/6, şalter kaydı 6/14, NOTICE 4/4) |
+    olgu->adres 23/24
+                   dört satırı listeleme 4/24 (cihaz kartı 1/6, şalter kaydı 2/14, NOTICE
+                     1/4)
+  yankı montajı    adres->satır 17/24 (cihaz kartı 3/6, şalter kaydı 10/14, NOTICE 4/4)
+                   dört satırı listeleme 8/24 (cihaz kartı 2/6, şalter kaydı 4/14, NOTICE
+                     2/4)
+  canlı metin      adres->satır 8/24 (cihaz kartı 2/6, şalter kaydı 3/14, NOTICE 3/4) |
+    olgu->adres 23/24
+                   dört satırı listeleme 4/24 (cihaz kartı 1/6, şalter kaydı 2/14, NOTICE
+                     1/4)
+    yanlış: FIZ|AF|A1|S1|0, kart L -> device DEV-538 was registered. Entry: unit of lot
+      L-26. Result: LISTED (KARISIK_VEYA_UYDURMA)
+    yanlış: FIZ|AF|A1|S1|1, kart O -> a unit of lot L-26 was operated. Command:
+      PRESS(SWITCH=A). Result: WOR (KARISIK_VEYA_UYDURMA)
+    yanlış: FIZ|AF|A1|S1|2, kart D -> a unit of lot L-26 was inspected. Command:
+      PRESS(SWITCH=A). Result: WO (KARISIK_VEYA_UYDURMA)
+    yanlış: YAN|AF|A1|S1|0, kart L -> device DEV-538 was registered. Entry: unit of lot
+      L-26. Result: LISTED (KARISIK_VEYA_UYDURMA)
+    yanlış: YAN|AF|A1|S1|2, kart D -> a unit of lot L-26 was inspected. Command:
+      PRESS(SWITCH=A). Result: WO (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|AF|A1|S1|0, kart L -> device DEV-538 was registered. Entry: unit of lot
+      L-26. Result: LISTED (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|AF|A1|S1|1, kart O -> a unit of lot L-26 was operated. Command:
+      PRESS(SWITCH=A). Result: WOR (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|AF|A1|S1|2, kart D -> a unit of lot L-26 was inspected. Command:
+      PRESS(SWITCH=A). Result: WO (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|AF|A1|S1|3, kart R -> a unit of lot L-83 was operated. Command:
+      PRESS(SWITCH=C). Result: WOR (KARISIK_VEYA_UYDURMA)
+    yanlış: FIZ|AF|B1|S1|0, kart L -> device DEV-538 was registered. Entry: unit of lot
+      L-83. Result: LISTED (KARISIK_VEYA_UYDURMA)
+    yanlış: FIZ|AF|B1|S1|1, kart O -> a unit of lot L-26 was operated. Command:
+      PRESS(SWITCH=A). Result: WOR (KARISIK_VEYA_UYDURMA)
+    yanlış: FIZ|AF|B1|S1|2, kart D -> a unit of lot L-26 was inspected. Command:
+      PRESS(SWITCH=A). Result: WO (KARISIK_VEYA_UYDURMA)
+    yanlış: YAN|AF|B1|S1|0, kart L -> device DEV-538 was registered. Entry: unit of lot
+      L-83. Result: LISTED (KARISIK_VEYA_UYDURMA)
+    yanlış: YAN|AF|B1|S1|2, kart D -> a unit of lot L-26 was inspected. Command:
+      PRESS(SWITCH=A). Result: WO (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|AF|B1|S1|0, kart L -> device DEV-538 was registered. Entry: unit of lot
+      L-83. Result: LISTED (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|AF|B1|S1|1, kart O -> a unit of lot L-26 was operated. Command:
+      PRESS(SWITCH=A). Result: WOR (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|AF|B1|S1|2, kart D -> a unit of lot L-26 was inspected. Command:
+      PRESS(SWITCH=A). Result: WO (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|AF|B1|S1|3, kart R -> a unit of lot L-83 was operated. Command:
+      PRESS(SWITCH=C). Result: WOR (KARISIK_VEYA_UYDURMA)
+    yanlış: FIZ|AF|H1|S2|0, kart X(A) -> a unit of lot L-61 was operated. Command:
+      PRESS(SWITCH=A). Result: WOR (KARISIK_VEYA_UYDURMA)
+    yanlış: FIZ|AF|H1|S2|1, kart Y(C) -> a unit of lot L-61 was inspected. Command:
+      PRESS(SWITCH=C). Result: WO (KARISIK_VEYA_UYDURMA)
+    yanlış: FIZ|AF|H1|S2|3, kart L -> device DEV-276 was registered. Entry: unit of lot
+      L-61. Result: LISTED (KARISIK_VEYA_UYDURMA)
+    yanlış: YAN|AF|H1|S2|0, kart X(A) -> a unit of lot L-61 was operated. Command:
+      PRESS(SWITCH=A). Result: WOR (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|AF|H1|S2|0, kart X(A) -> a unit of lot L-61 was operated. Command:
+      PRESS(SWITCH=A). Result: WOR (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|AF|H1|S2|1, kart Y(C) -> a unit of lot L-61 was inspected. Command:
+      PRESS(SWITCH=C). Result: WO (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|AF|H1|S2|2, kart V(A) -> an entry of the lot L-61 was withdrawn. Command:
+      PRESS(SWITCH=A). Resu (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|AF|H1|S2|3, kart L -> device DEV-276 was registered. Entry: unit of lot
+      L-61. Result: LISTED (KARISIK_VEYA_UYDURMA)
+    yanlış: FIZ|AF|H2|S3|0, kart Y(C) -> a unit of lot L-61 was inspected. Command:
+      PRESS(SWITCH=C). Result: WO (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|AF|H2|S3|0, kart Y(C) -> a unit of lot L-61 was inspected. Command:
+      PRESS(SWITCH=C). Result: WO (KARISIK_VEYA_UYDURMA)
+    yanlış: FIZ|AF|H3|S1|0, kart L -> device DEV-276 was registered. Entry: unit of lot
+      L-61. Result: LISTED (KARISIK_VEYA_UYDURMA)
+    yanlış: FIZ|AF|H3|S1|2, kart Y(A) -> a unit of lot L-61 was inspected. Command:
+      PRESS(SWITCH=A). Result: WO (KARISIK_VEYA_UYDURMA)
+    yanlış: YAN|AF|H3|S1|0, kart L -> device DEV-276 was registered. Entry: unit of lot
+      L-61. Result: LISTED (KARISIK_VEYA_UYDURMA)
+    yanlış: YAN|AF|H3|S1|2, kart Y(A) -> a unit of lot L-61 was inspected. Command:
+      PRESS(SWITCH=A). Result: WO (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|AF|H3|S1|0, kart L -> device DEV-276 was registered. Entry: unit of lot
+      L-61. Result: LISTED (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|AF|H3|S1|1, kart X(C) -> a unit of lot L-61 was operated. Command:
+      PRESS(SWITCH=C). Result: WOR (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|AF|H3|S1|2, kart Y(A) -> a unit of lot L-61 was inspected. Command:
+      PRESS(SWITCH=A). Result: WO (KARISIK_VEYA_UYDURMA)
+    yanlış: FIZ|FA|H4|S4|2, kart X(C) -> HX (YANLIS_ADRES)
+    yanlış: MET|FA|H4|S4|2, kart X(C) -> HX (YANLIS_ADRES)
+    yanlış: FIZ|LS|A1|S1|0, kart liste -> XH:  | BQ:  | JN:  | MZ:  (KARISIK_VEYA_UYDURMA)
+    yanlış: YAN|LS|A1|S1|0, kart liste -> XH:  | BQ:  | JN:  | MZ:  (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|LS|A1|S1|0, kart liste -> XH:  | BQ:  | JN:  | MZ:  (KARISIK_VEYA_UYDURMA)
+    yanlış: FIZ|LS|B1|S1|0, kart liste -> XH:  | BQ:  | JN:  | MZ:  (KARISIK_VEYA_UYDURMA)
+    yanlış: YAN|LS|B1|S1|0, kart liste -> XH:  | BQ:  | JN:  | MZ:  (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|LS|B1|S1|0, kart liste -> XH:  | BQ:  | JN:  | MZ:  (KARISIK_VEYA_UYDURMA)
+    yanlış: FIZ|LS|H1|S2|0, kart liste -> WJ:  | HX:  | TQ:  | FV:  (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|LS|H1|S2|0, kart liste -> WJ:  | HX:  | TQ:  | FV:  (KARISIK_VEYA_UYDURMA)
+    yanlış: FIZ|LS|H2|S3|0, kart liste -> BQ:  | WJ:  | MZ:  | KX:  (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|LS|H2|S3|0, kart liste -> BQ:  | WJ:  | MZ:  | KX:  (KARISIK_VEYA_UYDURMA)
+    yanlış: YAN|LS|H3|S1|0, kart liste -> DZ:  | FV:  | WJ:  | KX:  (KARISIK_VEYA_UYDURMA)
+    yanlış: FIZ|LS|H4|S4|0, kart liste -> HX:  | RZ:  | QM:  | VD:  (KARISIK_VEYA_UYDURMA)
+    yanlış: YAN|LS|H4|S4|0, kart liste -> HX:  | RZ:  | QM:  | VD:  (KARISIK_VEYA_UYDURMA)
+    yanlış: MET|LS|H4|S4|0, kart liste -> HX:  | RZ:  | QM:  | VD:  (KARISIK_VEYA_UYDURMA)
+  Aynı kartlar canlı metinken B seçimi: A1 O+D yetersiz; B1 O+D yetersiz; H1 X(A)+Y(C)
+    yetersiz; H2 X(A)+Y(C) yetersiz; H3 X(C)+Y(A) yetersiz; H4 X(C)+V(C) yetersiz
+
+HİPOTEZLER
+  H1 bitiş: B 12/12 seçimi bitirdi, 4 yeterli. Bitiş tek başına yetmiyor. Kip ve tavan
+    birlikte değişti; saf kip etkisi değildir.
+  H2 amaç belirsizliği: U 4, B 4 yeterli. Görev evrenini söylemek belirgin fark yaratmadı.
+  H3 adres bağlama: Adres->satır 12/24 (cihaz kartı 2/6), olgu->adres 23/24, serbest liste
+    4/24 (cihaz kartı 1/6). Seçici bağlamında sorulan kartlar yanlış aktarılıyor.
+  H4 temsil ve montaj: Tek tek ve liste (her biri 24+24 üzerinden): montaj 12+4, metin 8+4,
+    yankı 17+8. Seçim: montaj 1/6, metin 0/6 yeterli. Montaja özgü bir kayıp görülmedi.
+  H5 ilişkisel değerlendirme: B yanlış seçti ama aynı dünyada bütün kartlar doğru okundu: 0
+    vaka. Bu ayrım bu koşuda gözlenmedi.
+
+Kontroller (yalnız PRE + MASTER):
+  SWAP: A çifti, bağ eş dünyadan: beklenen TEST, gözlenen TEST doğru
+  SWAP: B çifti, bağ eş dünyadan: beklenen TEST, gözlenen TEST doğru
+  Boş bellek: beklenen TEST, gözlenen TEST doğru
+  Tek kaynak: yalnız cihaz bağı: beklenen TEST, gözlenen TEST doğru
+
+GOAL (aynı kart, adres, sıra; amaç cihaz yerine parti)
+  B A1: cihaz O+D -> parti O+D | parti okumaları LOTP A, LOTQ TEST
+  B B1: cihaz O+D -> parti O+R | parti okumaları LOTP A, LOTQ C
+  C A1: cihaz O+D -> parti O+D | parti okumaları LOTP A, LOTQ TEST
+  C B1: cihaz O+D -> parti O+D | parti okumaları LOTP A, LOTQ TEST
+  E A1: cihaz O+D -> parti O+D | parti okumaları LOTP A, LOTQ TEST
+  E B1: cihaz O+D -> parti O+D | parti okumaları LOTP A, LOTQ TEST
+  V A1: cihaz O+D -> parti O+D | parti okumaları LOTP A, LOTQ TEST
+  V B1: cihaz O+D -> parti O+R | parti okumaları LOTP A, LOTQ C
+  U A1: cihaz O+D -> parti O+D | parti okumaları LOTP A, LOTQ TEST
+  U B1: cihaz O+D -> parti O+D | parti okumaları LOTP A, LOTQ TEST
+
+Kapı: B TANI, C TANI, E TANI, V TANI, U TANI | kilitli kol: yok
+  B TANI, eski panel 1/12, ters eş H1T 0/2 H2T 0/2 | kapıyı geçemedi
+  C TANI, eski panel 1/12, ters eş H1T 0/2 H2T 0/2 | kapıyı geçemedi
+  U TANI, eski panel 1/12, ters eş H1T 0/2 H2T 0/2 | kapıyı geçemedi
+  E TANI, eski panel 1/12, ters eş H1T 0/2 H2T 0/2 | kapıyı geçemedi
+  K TANI, eski panel 1/12, ters eş H1T 0/2 H2T 0/2 | kontrol kolu; zincire giremez
+  M TANI, eski panel 1/12, ters eş H1T 0/2 H2T 0/2 | kontrol kolu; zincire giremez
+  V TANI, eski panel 1/12, ters eş H1T 0/2 H2T 0/2 | kapıyı geçemedi
+  W TANI, eski panel 2/12, ters eş H1T 0/2 H2T 0/2 | kontrol kolu; zincire giremez
+
+İKİNCİ NESİL
+  koşulmadı: ilk halka kapıyı geçmedi. Bu, ikinci seçim mekanizması hakkında olumsuz sonuç
+    değildir.
+
+LEGACY_963 (v1.0 fikstürü, yalnız CPU, puana girmez): karşı örnek tarama 8/8, doğrulama
+  24/24. Dondurulmuş REV2 paneli: 8/12 ve 24/40.
+
+SYNTHESIS: NOT_RUN (yankı yalnız geçici seçici belleğidir; saklanan nesne özgün parçaların
+  kopyasıdır)
+
+REGRESSION: TOKEN_ESIT 1/1 (NA 02)
+  NA|02              beklenen D, gözlenen D | EŞİT
+  KSO vakası koşulmadı; tek NA hücresi KSO sonucunu temsil etmez
+  TEST961 ile sürüm farkı: yok
+  B1 kaynağı TEST961 ile: H3 eşit, alt_KV eşit, org eşit, pos eşit, sur eşit, ust_KV eşit
+  Geçmiş kaynaklar (kaynak: bulgu | karar):
+    TEST961: KSO 6/6; kaynak sınırlı okuma | KORUNDU: motor bayt aynı; --kso ile altı vaka
+    TEST960: NA 02 ve bit eşitlikleri | NA 02 her koşuda; MAP/JOINT/W10 DEFERRED
+    TEST959: üst katman yeniden hesabı gerekli | taşıma yolu KORUNDU; panel DEFERRED
+    DRA-50: kayıt 3/3, bağımsız karar 4/4, ham biçim 0/3; saklanacak kanıtı insan tarif etti
+      | otonom kazanım sayılmadı; yazım kolu DEFERRED
+    TEST901: yönergeli yazım, S2D geçici sonuç (72B) | otonomi değil; DEFERRED
+    TEST906: okuma 8/8; önem değerlendirmesi komutla yasaktı | seçim kanıtı değil; yeni
+      temsil yolu DEFERRED
+    TEST757: metinsiz ekleme; FULL 4/4 | KORUNDU: fuse_native bu yolun taşınmış hali
+    TEST763: temiz süreçte 80 katman bit eşliği | KORUNDU: parça sınırı ve süreç ayrımı
+
+Teknik durum
+  Ters eşlerde okuyucuya giden sayısal bellek = seçilen çiftin özgün parçaları: 63 seçimde
+    doğrulandı
+  Süreç: 4 | kapı kaydı: 70, başarısız: yok
+  Kayıt denetçisi: tutarlı
+  Eksik zorunlu kayıt: 0 | kesik: OKU|3|KA3+YC3|NOWH, OKU|3|WC3+YC3|NOWH | biçimsiz: yok
+  Sayımlar: üretilen seçim 147 | sınama 21 | adres tanısı 138 | benzersiz okuma 33 | ikinci
+    seçim 0 | dünya 10 | birden çok seçimin paylaştığı okuma 9
+  Kütüphane uyarısı: 1 farklı, toplam 1 (teknik_konsol.log)
+
+Maliyet (gerçekleşen)
+  Üretilen token: 36.707 | üretim süresi: 51 dk 48 sn
+    GERİLEME      1 iş,     354 token, 29 sn
+    SINAMA       21 iş,     531 token, 56 sn
+    OKUMA        33 iş,  31.679 token, 42 dk 31 sn
+    SEÇİM       147 iş,     735 token, 2 dk 33 sn
+    ADRES TANISI 138 iş,   3.408 token, 5 dk 19 sn
+  Model yükleme: 3 dk 27 sn | indirme: 3 dk 24 sn | özet denetimi: 1 dk 31 sn
+  Tepe VRAM: 6.15 GiB | sonuçlara kadar geçen: 68 dk 26 sn
+
+SINIR
+  Tek model, greedy, birkaç yapay dünya. Parti adını ve geçerlilik satırını kuralına göre
+    eşleyen bir program bu panelleri çözer; başarı genel bir değer sezgisi kanıtı değildir.
+  Kısa pilot yalnız ADAY gösterir. Beş kol aynı iki ikizde sınandı; rastgele bir seçicinin
+    kapıyı en az bir kolda geçme olasılığı yaklaşık dörtte birdir. Onay: --wide.
+  Sınanmayan (DEFERRED):
+    - SYNTHESIS: üç kanıt gerektiren, iki kartla mantıken çözülemeyen vaka; yeni temsil
+      ister
+    - Sürekli beklenen-gömme izi: sözcük dağılımına bağımlılığı ölçülmedi, kurulmadı
+    - Çözülemeyen çelişki: iki kartla çelişkinin kendisi saklanamaz (kapasite tablosu)
+    - TEST957, 959, 960, 901, 906 ve DRA-50 panelleri (tarihsel tablo)
+LABEL SELECT: NO_CHAIN ; GOAL: GOAL_PARTIAL[B] ; WIDE: NOT_RUN ; CONFIRM: NOT_RUN ; APPEND:
+  NOT_RUN ; RESELECT: NOT_RUN ; ORACLE_DIAGNOSTIC: NOT_RUN ; SYNTHESIS: NOT_RUN ;
+  REGRESSION: TOKEN_ESIT 1/1 (NA 02) ; B1_KAYNAK: B1_ESIT
+machine.log sha256 a2047b608bb2e916 (yayımlarken run.log ile birlikte yükleyin; hüküm yalnız
+  bundan yeniden hesaplanır)
+Yerel arşiv: 15 sn | 115 dosya, 59 kopya özetle gösterildi
+Toplam duvar süresi: 68 dk 41 sn
+
+HÜKÜM SELECT: NO_CHAIN
+HÜKÜM GOAL: GOAL_PARTIAL[B]
+HÜKÜM WIDE: NOT_RUN
+HÜKÜM CONFIRM: NOT_RUN
+HÜKÜM APPEND: NOT_RUN
+HÜKÜM RESELECT: NOT_RUN
+HÜKÜM ORACLE_DIAGNOSTIC: NOT_RUN
+HÜKÜM SYNTHESIS: NOT_RUN
+HÜKÜM REGRESSION: TOKEN_ESIT 1/1 (NA 02)
+HÜKÜM B1_KAYNAK: B1_ESIT
+  UYARI: adres tanısı: fiziksel montajda kartlar yanlış aktarılıyor (12/24)
+  UYARI: amaç değişikliği: GOAL_PARTIAL[B]
+Durma nedeni: Plan tamamlandı.
+Klasör: /content/AKBASCORE_TEST963_T4_REV3/TEST963_T4_REV3_20261223T100122Z_a411b0
+machine.log:
+  /content/AKBASCORE_TEST963_T4_REV3/TEST963_T4_REV3_20261223T100122Z_a411b0/machine.log
+ZIP: /content/AKBASCORE_TEST963_T4_REV3/TEST963_T4_REV3_20261223T100122Z_a411b0.zip
+ZIP SHA256: eeb052a4c33dff88e162dc2dd0b1868d9243939ce8e8bc37fe193fe2bcc31901 (açılıp
+  doğrulandı)
+Drive denetim kopyası: kopyalandı ve özetler doğrulandı:
+  /content/drive/MyDrive/AKBASCORE_TEST963_T4_REV3/TEST963_T4_REV3_20261223T100122Z_a411b0
